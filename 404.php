@@ -1,0 +1,1 @@
+<?php get_header(); ?><main class="site-main"><div class="container page-content not-found"><p class="eyebrow">OH, LITTLE DETOUR</p><h1>We couldn't find that page.</h1><p>The page may have moved or the link may be incorrect.</p><a class="button button-primary" href="<?php echo esc_url(home_url('/')); ?>">Back to home</a></div></main><?php get_footer(); ?>
