@@ -1,58 +1,22 @@
 
-name: TASNAFI Theme Deployment
+name: TASNAFI SSH Diagnostic
 
 on:
-  push:
-    branches:
-      - main
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  deploy:
-    name: Deploy TASNAFI to cPanel
+  ssh-test:
+    name: Test TASNAFI cPanel SSH
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Validate theme files
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          test -f style.css
-          test -f functions.php
-          test -f header.php
-          test -f footer.php
-          test -f front-page.php
-          test -d assets
-
-          echo "TASNAFI theme validation successful."
-
-      - name: Validate deployment secrets
-        shell: bash
-        env:
-          CPANEL_HOST: ${{ secrets.CPANEL_HOST }}
-          CPANEL_USER: ${{ secrets.CPANEL_USER }}
-          SSH_KEY: ${{ secrets.CPANEL_SSH_KEY }}
-        run: |
-          set -euo pipefail
-
-          [[ -n "$CPANEL_HOST" ]] || { echo "CPANEL_HOST is missing"; exit 1; }
-          [[ -n "$CPANEL_USER" ]] || { echo "CPANEL_USER is missing"; exit 1; }
-          [[ -n "$SSH_KEY" ]] || { echo "CPANEL_SSH_KEY is missing"; exit 1; }
-
-          echo "Deployment secrets validated."
-
-      - name: Configure SSH
+      - name: Configure SSH key
         shell: bash
         env:
           SSH_KEY: ${{ secrets.CPANEL_SSH_KEY }}
-          CPANEL_HOST: ${{ secrets.CPANEL_HOST }}
         run: |
           set -euo pipefail
 
@@ -64,12 +28,9 @@ jobs:
 
           ssh-keygen -y -f "$HOME/.ssh/tasnafi_deploy" > /dev/null
 
-          ssh-keyscan -p 1004 "$CPANEL_HOST" >> "$HOME/.ssh/known_hosts"
-          chmod 600 "$HOME/.ssh/known_hosts"
+          echo "SSH private key is valid."
 
-          echo "SSH key configured successfully."
-
-      - name: Test cPanel SSH
+      - name: Inspect SSH settings
         shell: bash
         env:
           CPANEL_HOST: ${{ secrets.CPANEL_HOST }}
@@ -77,17 +38,25 @@ jobs:
         run: |
           set -euo pipefail
 
-          echo "Checking SSH executable..."
+          echo "SSH executable:"
           command -v ssh
+
+          echo "SSH version:"
           ssh -V
 
-          echo "Testing cPanel connection..."
+          echo "Checking connection settings..."
 
-          ssh -p 1004 -i "$HOME/.ssh/tasnafi_deploy" -o BatchMode=yes -o StrictHostKeyChecking=yes -o IdentitiesOnly=yes -o ConnectTimeout=20 "${CPANEL_USER}@${CPANEL_HOST}" "whoami && hostname -f"
+          [[ -n "$CPANEL_HOST" ]]
+          [[ -n "$CPANEL_USER" ]]
 
-          echo "SSH connection successful."
+          [[ "$CPANEL_HOST" != -* ]]
+          [[ "$CPANEL_USER" != -* ]]
 
-      - name: Deploy TASNAFI to staging
+          printf 'Host: <%s>\n' "$CPANEL_HOST"
+          printf 'User: <%s>\n' "$CPANEL_USER"
+          echo "Port: 1004"
+
+      - name: Test SSH authentication
         shell: bash
         env:
           CPANEL_HOST: ${{ secrets.CPANEL_HOST }}
@@ -95,24 +64,8 @@ jobs:
         run: |
           set -euo pipefail
 
-          TARGET="/home/freelan1/public_html/tasnafi/wp-content/themes/tasnafi-staging"
+          ssh-keyscan -p 1004 "$CPANEL_HOST" >> "$HOME/.ssh/known_hosts"
 
-          echo "Deploying TASNAFI theme..."
+          ssh -p 1004 -i "$HOME/.ssh/tasnafi_deploy" "${CPANEL_USER}@${CPANEL_HOST}" "whoami && hostname -f"
 
-          tar --exclude='.git' -czf - . | ssh -p 1004 -i "$HOME/.ssh/tasnafi_deploy" -o BatchMode=yes -o StrictHostKeyChecking=yes -o IdentitiesOnly=yes "${CPANEL_USER}@${CPANEL_HOST}" "mkdir -p '$TARGET' && tar -xzf - -C '$TARGET'"
-
-          echo "TASNAFI staging deployment completed."
-
-      - name: Verify TASNAFI deployment
-        shell: bash
-        env:
-          CPANEL_HOST: ${{ secrets.CPANEL_HOST }}
-          CPANEL_USER: ${{ secrets.CPANEL_USER }}
-        run: |
-          set -euo pipefail
-
-          TARGET="/home/freelan1/public_html/tasnafi/wp-content/themes/tasnafi-staging"
-
-          ssh -p 1004 -i "$HOME/.ssh/tasnafi_deploy" -o BatchMode=yes -o StrictHostKeyChecking=yes -o IdentitiesOnly=yes "${CPANEL_USER}@${CPANEL_HOST}" "test -f '$TARGET/style.css' && test -f '$TARGET/functions.php' && echo 'TASNAFI deployment verified successfully.'"
-
-          echo "All deployment steps completed."
+          echo "TASNAFI SSH authentication successful."
