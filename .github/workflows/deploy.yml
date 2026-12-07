@@ -20,8 +20,9 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Validate theme files
+        shell: bash
         run: |
-          set -eu
+          set -euo pipefail
 
           test -f style.css
           test -f functions.php
@@ -30,96 +31,88 @@ jobs:
           test -f front-page.php
           test -d assets
 
-          echo "TASNAFI theme files validated."
+          echo "TASNAFI theme validation successful."
 
       - name: Validate deployment secrets
+        shell: bash
         env:
           CPANEL_HOST: ${{ secrets.CPANEL_HOST }}
           CPANEL_USER: ${{ secrets.CPANEL_USER }}
           SSH_KEY: ${{ secrets.CPANEL_SSH_KEY }}
         run: |
-          set -eu
+          set -euo pipefail
 
-          test -n "$CPANEL_HOST"
-          test -n "$CPANEL_USER"
-          test -n "$SSH_KEY"
+          [[ -n "$CPANEL_HOST" ]] || { echo "CPANEL_HOST is missing"; exit 1; }
+          [[ -n "$CPANEL_USER" ]] || { echo "CPANEL_USER is missing"; exit 1; }
+          [[ -n "$SSH_KEY" ]] || { echo "CPANEL_SSH_KEY is missing"; exit 1; }
 
-          echo "Deployment secrets are available."
+          echo "Deployment secrets validated."
 
       - name: Configure SSH
+        shell: bash
         env:
           SSH_KEY: ${{ secrets.CPANEL_SSH_KEY }}
           CPANEL_HOST: ${{ secrets.CPANEL_HOST }}
         run: |
-          set -eu
+          set -euo pipefail
 
           mkdir -p "$HOME/.ssh"
+          chmod 700 "$HOME/.ssh"
 
           printf '%s\n' "$SSH_KEY" > "$HOME/.ssh/tasnafi_deploy"
-
           chmod 600 "$HOME/.ssh/tasnafi_deploy"
 
-          ssh-keyscan -p 1004 "$CPANEL_HOST" >> "$HOME/.ssh/known_hosts"
+          ssh-keygen -y -f "$HOME/.ssh/tasnafi_deploy" > /dev/null
 
+          ssh-keyscan -p 1004 "$CPANEL_HOST" >> "$HOME/.ssh/known_hosts"
           chmod 600 "$HOME/.ssh/known_hosts"
 
-          echo "SSH configured successfully."
+          echo "SSH key configured successfully."
 
       - name: Test cPanel SSH
+        shell: bash
         env:
           CPANEL_HOST: ${{ secrets.CPANEL_HOST }}
           CPANEL_USER: ${{ secrets.CPANEL_USER }}
         run: |
-          set -eu
+          set -euo pipefail
 
-          echo "Testing cPanel SSH connection..."
+          echo "Checking SSH executable..."
+          command -v ssh
+          ssh -V
 
-          /usr/bin/ssh \
-            -p 1004 \
-            -i "$HOME/.ssh/tasnafi_deploy" \
-            -o BatchMode=yes \
-            -o StrictHostKeyChecking=yes \
-            -o IdentitiesOnly=yes \
-            -o ConnectTimeout=20 \
-            "${CPANEL_USER}@${CPANEL_HOST}" \
-            "whoami && hostname -f"
+          echo "Testing cPanel connection..."
+
+          ssh -p 1004 -i "$HOME/.ssh/tasnafi_deploy" -o BatchMode=yes -o StrictHostKeyChecking=yes -o IdentitiesOnly=yes -o ConnectTimeout=20 "${CPANEL_USER}@${CPANEL_HOST}" "whoami && hostname -f"
 
           echo "SSH connection successful."
 
       - name: Deploy TASNAFI to staging
+        shell: bash
         env:
           CPANEL_HOST: ${{ secrets.CPANEL_HOST }}
           CPANEL_USER: ${{ secrets.CPANEL_USER }}
         run: |
-          set -eu
+          set -euo pipefail
+
+          TARGET="/home/freelan1/public_html/tasnafi/wp-content/themes/tasnafi-staging"
 
           echo "Deploying TASNAFI theme..."
 
-          tar --exclude='.git' -czf - . | /usr/bin/ssh \
-            -p 1004 \
-            -i "$HOME/.ssh/tasnafi_deploy" \
-            -o BatchMode=yes \
-            -o StrictHostKeyChecking=yes \
-            -o IdentitiesOnly=yes \
-            "${CPANEL_USER}@${CPANEL_HOST}" \
-            "mkdir -p /home/freelan1/public_html/tasnafi/wp-content/themes/tasnafi-staging && tar -xzf - -C /home/freelan1/public_html/tasnafi/wp-content/themes/tasnafi-staging"
+          tar --exclude='.git' -czf - . | ssh -p 1004 -i "$HOME/.ssh/tasnafi_deploy" -o BatchMode=yes -o StrictHostKeyChecking=yes -o IdentitiesOnly=yes "${CPANEL_USER}@${CPANEL_HOST}" "mkdir -p '$TARGET' && tar -xzf - -C '$TARGET'"
 
-          echo "TASNAFI deployment completed."
+          echo "TASNAFI staging deployment completed."
 
       - name: Verify TASNAFI deployment
+        shell: bash
         env:
           CPANEL_HOST: ${{ secrets.CPANEL_HOST }}
           CPANEL_USER: ${{ secrets.CPANEL_USER }}
         run: |
-          set -eu
+          set -euo pipefail
 
-          /usr/bin/ssh \
-            -p 1004 \
-            -i "$HOME/.ssh/tasnafi_deploy" \
-            -o BatchMode=yes \
-            -o StrictHostKeyChecking=yes \
-            -o IdentitiesOnly=yes \
-            "${CPANEL_USER}@${CPANEL_HOST}" \
-            "test -f /home/freelan1/public_html/tasnafi/wp-content/themes/tasnafi-staging/style.css && test -f /home/freelan1/public_html/tasnafi/wp-content/themes/tasnafi-staging/functions.php && echo 'TASNAFI deployment verified successfully.'"
+          TARGET="/home/freelan1/public_html/tasnafi/wp-content/themes/tasnafi-staging"
+
+          ssh -p 1004 -i "$HOME/.ssh/tasnafi_deploy" -o BatchMode=yes -o StrictHostKeyChecking=yes -o IdentitiesOnly=yes "${CPANEL_USER}@${CPANEL_HOST}" "test -f '$TARGET/style.css' && test -f '$TARGET/functions.php' && echo 'TASNAFI deployment verified successfully.'"
 
           echo "All deployment steps completed."
