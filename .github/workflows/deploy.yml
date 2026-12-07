@@ -12,16 +12,20 @@ permissions:
 
 jobs:
   deploy:
-    name: Deploy to cPanel Staging
+    name: Deploy TASNAFI to cPanel
     runs-on: ubuntu-latest
 
     steps:
+      # 1. Checkout repository
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      # 2. Validate theme files
       - name: Validate theme files
         run: |
           set -eu
+
+          echo "Checking TASNAFI theme files..."
 
           test -f style.css
           test -f functions.php
@@ -36,6 +40,7 @@ jobs:
 
           echo "Theme validation successful."
 
+      # 3. Validate GitHub Secrets
       - name: Validate deployment secrets
         env:
           CPANEL_HOST: ${{ secrets.CPANEL_HOST }}
@@ -51,17 +56,15 @@ jobs:
           test -n "$SSH_KEY"
 
           case "$CPANEL_PORT" in
-            *[!0-9]*)
-              echo "ERROR: CPANEL_PORT must contain digits only."
+            *[!0-9]*|"")
+              echo "Invalid CPANEL_PORT"
               exit 1
               ;;
           esac
 
-          echo "Host: $CPANEL_HOST"
-          echo "User: $CPANEL_USER"
-          echo "Port: $CPANEL_PORT"
-          echo "Deployment secrets validation successful."
+          echo "Deployment secrets validated."
 
+      # 4. Configure SSH
       - name: Configure SSH
         env:
           SSH_KEY: ${{ secrets.CPANEL_SSH_KEY }}
@@ -76,15 +79,15 @@ jobs:
 
           chmod 600 "$HOME/.ssh/tasnafi_deploy"
 
+          ssh-keygen -y -f "$HOME/.ssh/tasnafi_deploy" > /dev/null
+
           ssh-keyscan -p "$CPANEL_PORT" -H "$CPANEL_HOST" >> "$HOME/.ssh/known_hosts"
 
           chmod 600 "$HOME/.ssh/known_hosts"
 
-          ssh-keygen -y -f "$HOME/.ssh/tasnafi_deploy" > /dev/null
+          echo "SSH configuration completed."
 
-          echo "SSH key configured successfully."
-
-
+      # 5. Test cPanel SSH
       - name: Test cPanel SSH
         env:
           CPANEL_HOST: ${{ secrets.CPANEL_HOST }}
@@ -94,20 +97,24 @@ jobs:
           set -eu
 
           echo "Checking SSH executable..."
-          command -v ssh
           /usr/bin/ssh -V
 
-          echo "Checking connection to cPanel..."
-          echo "Host: $CPANEL_HOST"
-          echo "Port: $CPANEL_PORT"
-          echo "User: $CPANEL_USER"
+          echo "Connecting to cPanel..."
 
-          /usr/bin/ssh -p "$CPANEL_PORT" -i "$HOME/.ssh/tasnafi_deploy" -o BatchMode=yes -o StrictHostKeyChecking=yes -o IdentitiesOnly=yes -o ConnectTimeout=20 "${CPANEL_USER}@${CPANEL_HOST}" "whoami && hostname -f"
+          /usr/bin/ssh \
+            -p "$CPANEL_PORT" \
+            -i "$HOME/.ssh/tasnafi_deploy" \
+            -oBatchMode=yes \
+            -oStrictHostKeyChecking=yes \
+            -oIdentitiesOnly=yes \
+            -oConnectTimeout=20 \
+            "${CPANEL_USER}@${CPANEL_HOST}" \
+            "whoami && hostname -f"
 
           echo "SSH connection successful."
 
-
-      - name: Deploy to staging
+      # 6. Deploy theme to staging
+      - name: Deploy TASNAFI to staging
         env:
           CPANEL_HOST: ${{ secrets.CPANEL_HOST }}
           CPANEL_USER: ${{ secrets.CPANEL_USER }}
@@ -115,13 +122,13 @@ jobs:
         run: |
           set -eu
 
-          echo "Deploying TASNAFI theme..."
+          echo "Preparing TASNAFI deployment..."
 
           tar \
             --exclude='.git' \
             --exclude='.github' \
             -czf - . |
-          ssh \
+          /usr/bin/ssh \
             -p "$CPANEL_PORT" \
             -i "$HOME/.ssh/tasnafi_deploy" \
             -oBatchMode=yes \
@@ -133,7 +140,8 @@ jobs:
 
           echo "TASNAFI staging deployment completed."
 
-      - name: Verify deployment
+      # 7. Verify deployment
+      - name: Verify TASNAFI deployment
         env:
           CPANEL_HOST: ${{ secrets.CPANEL_HOST }}
           CPANEL_USER: ${{ secrets.CPANEL_USER }}
@@ -141,9 +149,9 @@ jobs:
         run: |
           set -eu
 
-          echo "Verifying deployed theme files..."
+          echo "Verifying deployed theme..."
 
-          ssh \
+          /usr/bin/ssh \
             -p "$CPANEL_PORT" \
             -i "$HOME/.ssh/tasnafi_deploy" \
             -oBatchMode=yes \
