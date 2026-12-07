@@ -88,18 +88,28 @@ jobs:
           echo "SSH configuration completed."
 
       # 5. Test cPanel SSH
+      
       - name: Test cPanel SSH
-        env:
-          CPANEL_HOST: ${{ secrets.CPANEL_HOST }}
-          CPANEL_USER: ${{ secrets.CPANEL_USER }}
-          CPANEL_PORT: ${{ secrets.CPANEL_PORT }}
         run: |
           set -eu
 
           echo "Checking SSH executable..."
           /usr/bin/ssh -V
 
-          echo "Connecting to cPanel..."
+          echo "Testing cPanel connection..."
+
+          /usr/bin/ssh \
+            -p 1004 \
+            -i "$HOME/.ssh/tasnafi_deploy" \
+            -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes \
+            -o IdentitiesOnly=yes \
+            -o ConnectTimeout=20 \
+            freelan1@jamuna-bd-cp3.hostever.com \
+            "whoami && hostname -f"
+
+          echo "SSH connection successful."
+
 
           /usr/bin/ssh \
             -p "$CPANEL_PORT" \
