@@ -1,0 +1,68 @@
+
+name: TASNAFI Theme Deployment
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tasnafi-deployment
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy to cPanel Staging
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate theme files
+        run: |
+          test -f style.css
+          test -f functions.php
+          test -f header.php
+          test -f front-page.php
+          test -d assets
+          
+          for file in *.php; do
+            php -l "$file"
+          done
+
+      - name: Configure SSH
+        env:
+          SSH_KEY: ${{ secrets.CPANEL_SSH_KEY }}
+          HOST: ${{ secrets.CPANEL_HOST }}
+          PORT: ${{ secrets.CPANEL_PORT }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/tasnafi_deploy
+          chmod 600 ~/.ssh/tasnafi_deploy
+          ssh-keyscan -p "$PORT" "$HOST" >> ~/.ssh/known_hosts
+
+      - name: Deploy to staging
+        env:
+          HOST: ${{ secrets.CPANEL_HOST }}
+          USER: ${{ secrets.CPANEL_USER }}
+          PORT: ${{ secrets.CPANEL_PORT }}
+        run: |
+          rsync -az --delete \
+            --exclude='.git/' \
+            -e "ssh -i ~/.ssh/tasnafi_deploy -p $PORT" \
+            ./ "$USER@$HOST:/home/$USER/public_html/tasnafi/wp-content/themes/tasnafi-staging/"
+
+      - name: Verify deployment
+        env:
+          HOST: ${{ secrets.CPANEL_HOST }}
+          USER: ${{ secrets.CPANEL_USER }}
+          PORT: ${{ secrets.CPANEL_PORT }}
+        run: |
+          ssh -i ~/.ssh/tasnafi_deploy -p "$PORT" \
+            "$USER@$HOST" \
+            'test -f /home/freelan1/public_html/tasnafi/wp-content/themes/tasnafi-staging/style.css && echo "Staging deployment successful"'
