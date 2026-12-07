@@ -30,7 +30,7 @@ jobs:
           test -f header.php
           test -f front-page.php
           test -d assets
-          
+
           for file in *.php; do
             php -l "$file"
           done
@@ -46,16 +46,30 @@ jobs:
           chmod 600 ~/.ssh/tasnafi_deploy
           ssh-keyscan -p "$PORT" "$HOST" >> ~/.ssh/known_hosts
 
+      - name: Test cPanel SSH
+        env:
+          HOST: ${{ secrets.CPANEL_HOST }}
+          USER: ${{ secrets.CPANEL_USER }}
+          PORT: ${{ secrets.CPANEL_PORT }}
+        run: |
+          ssh -i ~/.ssh/tasnafi_deploy \
+            -p "$PORT" \
+            -o BatchMode=yes \
+            "$USER@$HOST" \
+            'whoami && hostname -f'
+
       - name: Deploy to staging
         env:
           HOST: ${{ secrets.CPANEL_HOST }}
           USER: ${{ secrets.CPANEL_USER }}
           PORT: ${{ secrets.CPANEL_PORT }}
         run: |
-          rsync -az --delete \
-            --exclude='.git/' \
-            -e "ssh -i ~/.ssh/tasnafi_deploy -p $PORT" \
-            ./ "$USER@$HOST:/home/$USER/public_html/tasnafi/wp-content/themes/tasnafi-staging/"
+          tar --exclude='.git' -czf - . | \
+          ssh -i ~/.ssh/tasnafi_deploy \
+            -p "$PORT" \
+            -o BatchMode=yes \
+            "$USER@$HOST" \
+            'mkdir -p /home/freelan1/public_html/tasnafi/wp-content/themes/tasnafi-staging && tar -xzf - -C /home/freelan1/public_html/tasnafi/wp-content/themes/tasnafi-staging'
 
       - name: Verify deployment
         env:
@@ -63,6 +77,8 @@ jobs:
           USER: ${{ secrets.CPANEL_USER }}
           PORT: ${{ secrets.CPANEL_PORT }}
         run: |
-          ssh -i ~/.ssh/tasnafi_deploy -p "$PORT" \
+          ssh -i ~/.ssh/tasnafi_deploy \
+            -p "$PORT" \
+            -o BatchMode=yes \
             "$USER@$HOST" \
-            'test -f /home/freelan1/public_html/tasnafi/wp-content/themes/tasnafi-staging/style.css && echo "Staging deployment successful"'
+            'test -f /home/freelan1/public_html/tasnafi/wp-content/themes/tasnafi-staging/style.css && echo "TASNAFI staging deployment successful"'
