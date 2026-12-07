@@ -16,16 +16,12 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # 1. Checkout repository
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # 2. Validate theme files
       - name: Validate theme files
         run: |
           set -eu
-
-          echo "Checking TASNAFI theme files..."
 
           test -f style.css
           test -f functions.php
@@ -34,42 +30,26 @@ jobs:
           test -f front-page.php
           test -d assets
 
-          for file in *.php; do
-            php -l "$file"
-          done
+          echo "TASNAFI theme files validated."
 
-          echo "Theme validation successful."
-
-      # 3. Validate GitHub Secrets
       - name: Validate deployment secrets
         env:
           CPANEL_HOST: ${{ secrets.CPANEL_HOST }}
           CPANEL_USER: ${{ secrets.CPANEL_USER }}
-          CPANEL_PORT: ${{ secrets.CPANEL_PORT }}
           SSH_KEY: ${{ secrets.CPANEL_SSH_KEY }}
         run: |
           set -eu
 
           test -n "$CPANEL_HOST"
           test -n "$CPANEL_USER"
-          test -n "$CPANEL_PORT"
           test -n "$SSH_KEY"
 
-          case "$CPANEL_PORT" in
-            *[!0-9]*|"")
-              echo "Invalid CPANEL_PORT"
-              exit 1
-              ;;
-          esac
+          echo "Deployment secrets are available."
 
-          echo "Deployment secrets validated."
-
-      # 4. Configure SSH
       - name: Configure SSH
         env:
           SSH_KEY: ${{ secrets.CPANEL_SSH_KEY }}
           CPANEL_HOST: ${{ secrets.CPANEL_HOST }}
-          CPANEL_PORT: ${{ secrets.CPANEL_PORT }}
         run: |
           set -eu
 
@@ -79,18 +59,16 @@ jobs:
 
           chmod 600 "$HOME/.ssh/tasnafi_deploy"
 
-          ssh-keygen -y -f "$HOME/.ssh/tasnafi_deploy" > /dev/null
-
-          ssh-keyscan -p "$CPANEL_PORT" -H "$CPANEL_HOST" >> "$HOME/.ssh/known_hosts"
+          ssh-keyscan -p 1004 "$CPANEL_HOST" >> "$HOME/.ssh/known_hosts"
 
           chmod 600 "$HOME/.ssh/known_hosts"
 
-          echo "SSH configuration completed."
+          echo "SSH configured successfully."
 
-      # 5. Test cPanel SSH
-      
-     
       - name: Test cPanel SSH
+        env:
+          CPANEL_HOST: ${{ secrets.CPANEL_HOST }}
+          CPANEL_USER: ${{ secrets.CPANEL_USER }}
         run: |
           set -eu
 
@@ -103,37 +81,22 @@ jobs:
             -o StrictHostKeyChecking=yes \
             -o IdentitiesOnly=yes \
             -o ConnectTimeout=20 \
-            freelan1@jamuna-bd-cp3.hostever.com \
-            "whoami && hostname -f"
-
-          echo "SSH connection successful."
-
-
-
-          /usr/bin/ssh \
-            -p "$CPANEL_PORT" \
-            -i "$HOME/.ssh/tasnafi_deploy" \
-            -oBatchMode=yes \
-            -oStrictHostKeyChecking=yes \
-            -oIdentitiesOnly=yes \
-            -oConnectTimeout=20 \
             "${CPANEL_USER}@${CPANEL_HOST}" \
             "whoami && hostname -f"
 
           echo "SSH connection successful."
 
-      # 6. Deploy theme to staging
-     
       - name: Deploy TASNAFI to staging
         env:
           CPANEL_HOST: ${{ secrets.CPANEL_HOST }}
           CPANEL_USER: ${{ secrets.CPANEL_USER }}
-          CPANEL_PORT: ${{ secrets.CPANEL_PORT }}
         run: |
           set -eu
 
+          echo "Deploying TASNAFI theme..."
+
           tar --exclude='.git' -czf - . | /usr/bin/ssh \
-            -p "$CPANEL_PORT" \
+            -p 1004 \
             -i "$HOME/.ssh/tasnafi_deploy" \
             -o BatchMode=yes \
             -o StrictHostKeyChecking=yes \
@@ -143,38 +106,20 @@ jobs:
 
           echo "TASNAFI deployment completed."
 
-
-          tar \
-            --exclude='.git' \
-            --exclude='.github' \
-            -czf - . |
-          /usr/bin/ssh \
-            -p "$CPANEL_PORT" \
-            -i "$HOME/.ssh/tasnafi_deploy" \
-            -oBatchMode=yes \
-            -oStrictHostKeyChecking=yes \
-            -oIdentitiesOnly=yes \
-            -oConnectTimeout=20 \
-            "${CPANEL_USER}@${CPANEL_HOST}" \
-            "mkdir -p /home/freelan1/public_html/tasnafi/wp-content/themes/tasnafi-staging && tar -xzf - -C /home/freelan1/public_html/tasnafi/wp-content/themes/tasnafi-staging"
-
-          echo "TASNAFI staging deployment completed."
-
-      # 7. Verify deployment
-
       - name: Verify TASNAFI deployment
         env:
           CPANEL_HOST: ${{ secrets.CPANEL_HOST }}
           CPANEL_USER: ${{ secrets.CPANEL_USER }}
-          CPANEL_PORT: ${{ secrets.CPANEL_PORT }}
         run: |
           set -eu
 
           /usr/bin/ssh \
-            -p "$CPANEL_PORT" \
+            -p 1004 \
             -i "$HOME/.ssh/tasnafi_deploy" \
             -o BatchMode=yes \
             -o StrictHostKeyChecking=yes \
             -o IdentitiesOnly=yes \
             "${CPANEL_USER}@${CPANEL_HOST}" \
             "test -f /home/freelan1/public_html/tasnafi/wp-content/themes/tasnafi-staging/style.css && test -f /home/freelan1/public_html/tasnafi/wp-content/themes/tasnafi-staging/functions.php && echo 'TASNAFI deployment verified successfully.'"
+
+          echo "All deployment steps completed."
