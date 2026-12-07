@@ -84,6 +84,7 @@ jobs:
 
           echo "SSH key configured successfully."
 
+
       - name: Test cPanel SSH
         env:
           CPANEL_HOST: ${{ secrets.CPANEL_HOST }}
@@ -92,19 +93,19 @@ jobs:
         run: |
           set -eu
 
-          echo "Testing cPanel SSH connection..."
+          echo "Checking SSH executable..."
+          command -v ssh
+          /usr/bin/ssh -V
 
-          ssh \
-            -p "$CPANEL_PORT" \
-            -i "$HOME/.ssh/tasnafi_deploy" \
-            -oBatchMode=yes \
-            -oStrictHostKeyChecking=yes \
-            -oIdentitiesOnly=yes \
-            -oConnectTimeout=20 \
-            "${CPANEL_USER}@${CPANEL_HOST}" \
-            "whoami && hostname -f"
+          echo "Checking connection to cPanel..."
+          echo "Host: $CPANEL_HOST"
+          echo "Port: $CPANEL_PORT"
+          echo "User: $CPANEL_USER"
+
+          /usr/bin/ssh -p "$CPANEL_PORT" -i "$HOME/.ssh/tasnafi_deploy" -o BatchMode=yes -o StrictHostKeyChecking=yes -o IdentitiesOnly=yes -o ConnectTimeout=20 "${CPANEL_USER}@${CPANEL_HOST}" "whoami && hostname -f"
 
           echo "SSH connection successful."
+
 
       - name: Deploy to staging
         env:
