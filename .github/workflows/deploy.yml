@@ -21,7 +21,8 @@ jobs:
 
       - name: Validate theme files
         run: |
-          set -e
+          set -eu
+
           test -f style.css
           test -f functions.php
           test -f header.php
@@ -35,18 +36,53 @@ jobs:
 
           echo "Theme validation successful."
 
+      - name: Validate deployment secrets
+        env:
+          CPANEL_HOST: ${{ secrets.CPANEL_HOST }}
+          CPANEL_USER: ${{ secrets.CPANEL_USER }}
+          CPANEL_PORT: ${{ secrets.CPANEL_PORT }}
+          SSH_KEY: ${{ secrets.CPANEL_SSH_KEY }}
+        run: |
+          set -eu
+
+          test -n "$CPANEL_HOST"
+          test -n "$CPANEL_USER"
+          test -n "$CPANEL_PORT"
+          test -n "$SSH_KEY"
+
+          case "$CPANEL_PORT" in
+            *[!0-9]*)
+              echo "ERROR: CPANEL_PORT must contain digits only."
+              exit 1
+              ;;
+          esac
+
+          echo "Host: $CPANEL_HOST"
+          echo "User: $CPANEL_USER"
+          echo "Port: $CPANEL_PORT"
+          echo "Deployment secrets validation successful."
+
       - name: Configure SSH
         env:
           SSH_KEY: ${{ secrets.CPANEL_SSH_KEY }}
           CPANEL_HOST: ${{ secrets.CPANEL_HOST }}
           CPANEL_PORT: ${{ secrets.CPANEL_PORT }}
         run: |
-          set -e
+          set -eu
+
           mkdir -p "$HOME/.ssh"
+
           printf '%s\n' "$SSH_KEY" > "$HOME/.ssh/tasnafi_deploy"
+
           chmod 600 "$HOME/.ssh/tasnafi_deploy"
-          ssh-keyscan -p "$CPANEL_PORT" "$CPANEL_HOST" >> "$HOME/.ssh/known_hosts"
+
+          ssh-keyscan -p "$CPANEL_PORT" -H "$CPANEL_HOST" >> "$HOME/.ssh/known_hosts"
+
           chmod 600 "$HOME/.ssh/known_hosts"
+
+          ssh-keygen -y -f "$HOME/.ssh/tasnafi_deploy" > /dev/null
+
+          echo "SSH key configured successfully."
 
       - name: Test cPanel SSH
         env:
@@ -55,8 +91,20 @@ jobs:
           CPANEL_PORT: ${{ secrets.CPANEL_PORT }}
         run: |
           set -eu
-          echo "Testing SSH connection..."
-          ssh -p "$CPANEL_PORT" -i "$HOME/.ssh/tasnafi_deploy" -o BatchMode=yes -o StrictHostKeyChecking=yes "${CPANEL_USER}@${CPANEL_HOST}" "whoami && hostname -f"
+
+          echo "Testing cPanel SSH connection..."
+
+          ssh \
+            -p "$CPANEL_PORT" \
+            -i "$HOME/.ssh/tasnafi_deploy" \
+            -oBatchMode=yes \
+            -oStrictHostKeyChecking=yes \
+            -oIdentitiesOnly=yes \
+            -oConnectTimeout=20 \
+            "${CPANEL_USER}@${CPANEL_HOST}" \
+            "whoami && hostname -f"
+
+          echo "SSH connection successful."
 
       - name: Deploy to staging
         env:
@@ -64,10 +112,25 @@ jobs:
           CPANEL_USER: ${{ secrets.CPANEL_USER }}
           CPANEL_PORT: ${{ secrets.CPANEL_PORT }}
         run: |
-          set -e
-          tar --exclude='.git' -czf - . | ssh -p "$CPANEL_PORT" -i "$HOME/.ssh/tasnafi_deploy" -o BatchMode=yes -o StrictHostKeyChecking=yes "${CPANEL_USER}@${CPANEL_HOST}" "mkdir -p /home/freelan1/public_html/tasnafi/wp-content/themes/tasnafi-staging && tar -xzf - -C /home/freelan1/public_html/tasnafi/wp-content/themes/tasnafi-staging"
+          set -eu
 
-          echo "Staging deployment completed."
+          echo "Deploying TASNAFI theme..."
+
+          tar \
+            --exclude='.git' \
+            --exclude='.github' \
+            -czf - . |
+          ssh \
+            -p "$CPANEL_PORT" \
+            -i "$HOME/.ssh/tasnafi_deploy" \
+            -oBatchMode=yes \
+            -oStrictHostKeyChecking=yes \
+            -oIdentitiesOnly=yes \
+            -oConnectTimeout=20 \
+            "${CPANEL_USER}@${CPANEL_HOST}" \
+            "mkdir -p /home/freelan1/public_html/tasnafi/wp-content/themes/tasnafi-staging && tar -xzf - -C /home/freelan1/public_html/tasnafi/wp-content/themes/tasnafi-staging"
+
+          echo "TASNAFI staging deployment completed."
 
       - name: Verify deployment
         env:
@@ -75,5 +138,16 @@ jobs:
           CPANEL_USER: ${{ secrets.CPANEL_USER }}
           CPANEL_PORT: ${{ secrets.CPANEL_PORT }}
         run: |
-          set -e
-          ssh -p "$CPANEL_PORT" -i "$HOME/.ssh/tasnafi_deploy" -o BatchMode=yes -o StrictHostKeyChecking=yes "${CPANEL_USER}@${CPANEL_HOST}" "test -f /home/freelan1/public_html/tasnafi/wp-content/themes/tasnafi-staging/style.css && test -f /home/freelan1/public_html/tasnafi/wp-content/themes/tasnafi-staging/functions.php && echo 'TASNAFI staging deployment verified successfully.'"
+          set -eu
+
+          echo "Verifying deployed theme files..."
+
+          ssh \
+            -p "$CPANEL_PORT" \
+            -i "$HOME/.ssh/tasnafi_deploy" \
+            -oBatchMode=yes \
+            -oStrictHostKeyChecking=yes \
+            -oIdentitiesOnly=yes \
+            -oConnectTimeout=20 \
+            "${CPANEL_USER}@${CPANEL_HOST}" \
+            "test -f /home/freelan1/public_html/tasnafi/wp-content/themes/tasnafi-staging/style.css && test -f /home/freelan1/public_html/tasnafi/wp-content/themes/tasnafi-staging/functions.php && echo 'TASNAFI deployment verified successfully.'"
