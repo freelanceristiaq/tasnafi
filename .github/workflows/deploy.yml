@@ -89,14 +89,12 @@ jobs:
 
       # 5. Test cPanel SSH
       
+     
       - name: Test cPanel SSH
         run: |
           set -eu
 
-          echo "Checking SSH executable..."
-          /usr/bin/ssh -V
-
-          echo "Testing cPanel connection..."
+          echo "Testing cPanel SSH connection..."
 
           /usr/bin/ssh \
             -p 1004 \
@@ -109,6 +107,7 @@ jobs:
             "whoami && hostname -f"
 
           echo "SSH connection successful."
+
 
 
           /usr/bin/ssh \
@@ -124,6 +123,7 @@ jobs:
           echo "SSH connection successful."
 
       # 6. Deploy theme to staging
+     
       - name: Deploy TASNAFI to staging
         env:
           CPANEL_HOST: ${{ secrets.CPANEL_HOST }}
@@ -132,7 +132,17 @@ jobs:
         run: |
           set -eu
 
-          echo "Preparing TASNAFI deployment..."
+          tar --exclude='.git' -czf - . | /usr/bin/ssh \
+            -p "$CPANEL_PORT" \
+            -i "$HOME/.ssh/tasnafi_deploy" \
+            -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes \
+            -o IdentitiesOnly=yes \
+            "${CPANEL_USER}@${CPANEL_HOST}" \
+            "mkdir -p /home/freelan1/public_html/tasnafi/wp-content/themes/tasnafi-staging && tar -xzf - -C /home/freelan1/public_html/tasnafi/wp-content/themes/tasnafi-staging"
+
+          echo "TASNAFI deployment completed."
+
 
           tar \
             --exclude='.git' \
@@ -151,6 +161,7 @@ jobs:
           echo "TASNAFI staging deployment completed."
 
       # 7. Verify deployment
+
       - name: Verify TASNAFI deployment
         env:
           CPANEL_HOST: ${{ secrets.CPANEL_HOST }}
@@ -159,14 +170,11 @@ jobs:
         run: |
           set -eu
 
-          echo "Verifying deployed theme..."
-
           /usr/bin/ssh \
             -p "$CPANEL_PORT" \
             -i "$HOME/.ssh/tasnafi_deploy" \
-            -oBatchMode=yes \
-            -oStrictHostKeyChecking=yes \
-            -oIdentitiesOnly=yes \
-            -oConnectTimeout=20 \
+            -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes \
+            -o IdentitiesOnly=yes \
             "${CPANEL_USER}@${CPANEL_HOST}" \
             "test -f /home/freelan1/public_html/tasnafi/wp-content/themes/tasnafi-staging/style.css && test -f /home/freelan1/public_html/tasnafi/wp-content/themes/tasnafi-staging/functions.php && echo 'TASNAFI deployment verified successfully.'"
