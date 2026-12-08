@@ -458,3 +458,35 @@ function tasnafi_product_gallery_classes($classes) {
     return $classes;
 }
 add_filter('body_class', 'tasnafi_product_gallery_classes');
+
+
+
+/* TASNAFI — Product SKU below title */
+
+if ( ! function_exists( 'tasnafi_sku_under_title' ) ) {
+
+    function tasnafi_sku_under_title() {
+        global $product;
+
+        if ( ! $product instanceof WC_Product ) {
+            return;
+        }
+
+        $sku = $product->get_sku();
+
+        if ( ! $sku ) {
+            return;
+        }
+
+        echo '<div class="tasnafi-product-sku">';
+        echo '<strong>SKU:</strong> ';
+        echo esc_html( $sku );
+        echo '</div>';
+    }
+}
+
+add_action(
+    'woocommerce_single_product_summary',
+    'tasnafi_sku_under_title',
+    6
+);
