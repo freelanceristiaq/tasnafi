@@ -2277,7 +2277,16 @@ body.single-product .related.products > ul.products > li.product {
 }
 
 
-/* TASNAFI: Related Products Title Spacing Only */
-.single-product .related.products > h2 {
-    margin-bottom: 40px !important;
+/* TASNAFI - Related Products Title to Cards Spacing */
+body.single-product section.related.products ul.products,
+body.single-product section.related.products .products,
+body.single-product section.related.products .swiper,
+body.single-product section.related.products .swiper-container,
+body.single-product section.related.products .slick-list {
+    margin-top: 40px !important;
+}
+
+/* Keep title spacing consistent */
+body.single-product section.related.products > h2 {
+    margin-bottom: 0 !important;
 }
