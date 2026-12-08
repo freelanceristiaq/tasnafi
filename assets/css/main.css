@@ -2626,3 +2626,135 @@ body.single-product section.related.products[data-tasnafi-carousel="ready"] .tas
         font-size: 10px !important;
     }
 }
+
+/* =====================================================
+   TASNAFI — PRODUCT GALLERY
+   Desktop: Vertical thumbnails + main image
+   Mobile: Horizontal thumbnails below main image
+===================================================== */
+
+body.single-product div.product div.images
+.woocommerce-product-gallery {
+    display: grid !important;
+    grid-template-columns: 88px minmax(0, 1fr);
+    grid-template-rows: auto;
+    align-items: start;
+    column-gap: 14px;
+    width: 100% !important;
+    position: relative;
+    box-sizing: border-box;
+}
+
+/* Main image */
+body.single-product .woocommerce-product-gallery .flex-viewport {
+    grid-column: 2;
+    grid-row: 1;
+    width: 100% !important;
+    margin: 0 !important;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+body.single-product .woocommerce-product-gallery
+.woocommerce-product-gallery__wrapper {
+    margin: 0 !important;
+}
+
+body.single-product .woocommerce-product-gallery
+.woocommerce-product-gallery__image img {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+/* Vertical thumbnail column */
+body.single-product .woocommerce-product-gallery
+ol.flex-control-thumbs {
+    grid-column: 1;
+    grid-row: 1;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch;
+    gap: 10px;
+    width: 100% !important;
+    max-height: 620px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+}
+
+body.single-product .woocommerce-product-gallery
+ol.flex-control-thumbs li {
+    float: none !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+body.single-product .woocommerce-product-gallery
+ol.flex-control-thumbs img {
+    display: block;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border: 1px solid #E7E9ED;
+    border-radius: 12px;
+    opacity: .72;
+    cursor: pointer;
+    transition: opacity .2s ease, border-color .2s ease;
+}
+
+body.single-product .woocommerce-product-gallery
+ol.flex-control-thumbs img:hover {
+    opacity: 1;
+}
+
+body.single-product .woocommerce-product-gallery
+ol.flex-control-thumbs img.flex-active {
+    opacity: 1;
+    border: 2px solid #FF5A00;
+}
+
+/* Keep zoom button above image */
+body.single-product .woocommerce-product-gallery
+.woocommerce-product-gallery__trigger {
+    z-index: 10;
+}
+
+/* Mobile gallery */
+@media (max-width: 767px) {
+    body.single-product div.product div.images
+    .woocommerce-product-gallery {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 12px;
+    }
+
+    body.single-product .woocommerce-product-gallery .flex-viewport {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    body.single-product .woocommerce-product-gallery
+    ol.flex-control-thumbs {
+        grid-column: 1;
+        grid-row: 2;
+        flex-direction: row !important;
+        gap: 10px;
+        max-height: none;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding-bottom: 4px !important;
+    }
+
+    body.single-product .woocommerce-product-gallery
+    ol.flex-control-thumbs li {
+        flex: 0 0 76px !important;
+        width: 76px !important;
+    }
+}
