@@ -2118,3 +2118,23 @@ body.single-product .related.products > ul.products > li.product {
     }
 }
 
+
+/* TASNAFI - Final Product Info Position Fix */
+
+.single-product .tasnafi-product-info-row {
+    position: static !important;
+    left: auto !important;
+    transform: none !important;
+
+    width: 100% !important;
+    max-width: 1200px !important;
+
+    margin: 40px auto 50px !important;
+    box-sizing: border-box;
+}
+
+/* Keep both panels equal */
+.single-product .tasnafi-product-info-row > section {
+    min-width: 0;
+    width: 100% !important;
+}
