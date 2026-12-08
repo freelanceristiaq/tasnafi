@@ -126,7 +126,27 @@ add_action('woocommerce_after_main_content', 'tasnafi_woocommerce_wrapper_after'
 function tasnafi_woocommerce_breadcrumbs() {
     if (function_exists('woocommerce_breadcrumb')) woocommerce_breadcrumb();
 }
-add_action('woocommerce_before_main_content', 'tasnafi_woocommerce_breadcrumbs', 20);
+
+
+/* TASNAFI — Product breadcrumb below header */
+
+remove_action(
+    'woocommerce_before_main_content',
+    'woocommerce_breadcrumb',
+    20
+);
+
+remove_action(
+    'woocommerce_before_main_content',
+    'tasnafi_woocommerce_breadcrumbs',
+    20
+);
+
+add_action(
+    'woocommerce_before_single_product',
+    'tasnafi_woocommerce_breadcrumbs',
+    5
+);
 
 
 
