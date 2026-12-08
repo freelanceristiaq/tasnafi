@@ -389,17 +389,3 @@ jQuery(function ($) {
 })();
 
 
-
-(() => {
-  const gallery = document.querySelector('.woocommerce-product-gallery');
-  const wrapper = gallery?.querySelector('.woocommerce-product-gallery__wrapper');
-
-  return {
-    galleryFound: !!gallery,
-    flexViewportFound: !!gallery?.querySelector('.flex-viewport'),
-    flexsliderInitialized: !!gallery?.classList.contains('flexslider'),
-    galleryImageCount: wrapper?.querySelectorAll('.woocommerce-product-gallery__image').length || 0,
-    thumbnailCount: gallery?.querySelectorAll('.flex-control-thumbs li').length || 0,
-    wcGalleryScript: !!document.querySelector('script[src*="wc-single-product"]')
-  };
-})();
