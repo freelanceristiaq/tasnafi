@@ -2276,17 +2276,7 @@ body.single-product .related.products > ul.products > li.product {
     }
 }
 
-
-/* TASNAFI - Related Products Title to Cards Spacing */
-body.single-product section.related.products ul.products,
-body.single-product section.related.products .products,
-body.single-product section.related.products .swiper,
-body.single-product section.related.products .swiper-container,
-body.single-product section.related.products .slick-list {
+/* TASNAFI - Exact Related Products Tile Spacing */
+body.single-product section.related.products[data-tasnafi-carousel="ready"] > ul.products.columns-4 {
     margin-top: 40px !important;
-}
-
-/* Keep title spacing consistent */
-body.single-product section.related.products > h2 {
-    margin-bottom: 0 !important;
 }
