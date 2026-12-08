@@ -289,3 +289,263 @@
         transition: none !important;
     }
 }
+
+
+
+/* =========================================
+   TASNAFI - Premium Single Product Page
+========================================= */
+
+.single-product div.product {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+    gap: 55px;
+    align-items: start;
+    max-width: 1200px;
+    margin: 55px auto !important;
+}
+
+/* Product gallery */
+.single-product div.product .woocommerce-product-gallery {
+    width: 100% !important;
+    float: none !important;
+    position: sticky;
+    top: 35px;
+}
+
+.single-product .woocommerce-product-gallery__wrapper {
+    border-radius: 18px;
+    overflow: hidden;
+    background: #FFF7EF;
+}
+
+.single-product .woocommerce-product-gallery__image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    border-radius: 18px;
+}
+
+.single-product .flex-control-thumbs {
+    display: flex;
+    gap: 12px;
+    margin-top: 14px !important;
+}
+
+.single-product .flex-control-thumbs li {
+    width: 75px !important;
+    border: 1px solid #E7E9ED;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+/* Product summary */
+.single-product div.product .summary {
+    width: 100% !important;
+    float: none !important;
+}
+
+.single-product .product_title {
+    color: #0B1320;
+    font-family: 'Nunito', sans-serif;
+    font-size: clamp(27px, 3vw, 38px);
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+.single-product .summary .price {
+    color: #FF5A00 !important;
+    font-size: 25px !important;
+    font-weight: 800 !important;
+    margin: 20px 0 !important;
+}
+
+.single-product .summary .price del {
+    color: #999 !important;
+    font-size: 17px;
+    opacity: .7;
+}
+
+.single-product .summary .price ins {
+    color: #FF5A00 !important;
+    text-decoration: none;
+}
+
+.single-product .woocommerce-product-details__short-description {
+    color: #667085;
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 20px 0;
+}
+
+/* Stock status */
+.single-product .summary .stock {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.single-product .summary .stock.in-stock {
+    color: #25834B;
+}
+
+/* Variation selectors */
+.single-product .variations {
+    width: 100%;
+    margin: 20px 0 !important;
+}
+
+.single-product .variations td,
+.single-product .variations th {
+    display: block;
+    text-align: left;
+    padding: 7px 0 !important;
+}
+
+.single-product .variations label {
+    color: #0B1320;
+    font-weight: 800;
+}
+
+.single-product .variations select {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 14px;
+    border: 1px solid #E7E9ED;
+    border-radius: 9px;
+    background: #fff;
+    color: #0B1320;
+}
+
+/* Quantity */
+.single-product .quantity .qty {
+    width: 75px !important;
+    min-height: 48px;
+    border: 1px solid #E7E9ED;
+    border-radius: 9px;
+    color: #0B1320;
+    font-weight: 700;
+}
+
+/* Add to cart */
+.single-product .single_add_to_cart_button {
+    min-height: 48px;
+    padding: 12px 28px !important;
+    border: 0 !important;
+    border-radius: 30px !important;
+    background: #FF5A00 !important;
+    color: #fff !important;
+    font-size: 14px !important;
+    font-weight: 800 !important;
+    transition: .25s ease;
+}
+
+.single-product .single_add_to_cart_button:hover {
+    background: #0B1320 !important;
+    transform: translateY(-2px);
+}
+
+/* Product meta */
+.single-product .product_meta {
+    padding-top: 20px;
+    border-top: 1px solid #E7E9ED;
+    color: #667085;
+    font-size: 13px;
+    line-height: 2;
+}
+
+/* Product tabs */
+.single-product .woocommerce-tabs {
+    max-width: 1200px;
+    margin: 65px auto !important;
+}
+
+.single-product .woocommerce-tabs ul.tabs {
+    padding: 0 !important;
+    border-bottom: 1px solid #E7E9ED;
+}
+
+.single-product .woocommerce-tabs ul.tabs li {
+    border: 0 !important;
+    background: transparent !important;
+}
+
+.single-product .woocommerce-tabs ul.tabs li a {
+    color: #667085;
+    font-weight: 800 !important;
+}
+
+.single-product .woocommerce-tabs ul.tabs li.active a {
+    color: #FF5A00 !important;
+}
+
+.single-product .woocommerce-Tabs-panel {
+    color: #667085;
+    line-height: 1.8;
+    padding: 25px 0 !important;
+}
+
+/* Related products */
+.single-product .related {
+    max-width: 1200px;
+    margin: 60px auto !important;
+}
+
+.single-product .related > h2 {
+    color: #0B1320;
+    font-family: 'Nunito', sans-serif;
+    font-size: 27px;
+    font-weight: 900;
+    margin-bottom: 25px;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .single-product div.product {
+        gap: 30px;
+        margin: 35px 20px !important;
+    }
+
+    .single-product .woocommerce-tabs,
+    .single-product .related {
+        margin-left: 20px !important;
+        margin-right: 20px !important;
+    }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+    .single-product div.product {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+        margin: 22px 15px !important;
+    }
+
+    .single-product div.product .woocommerce-product-gallery {
+        position: static;
+    }
+
+    .single-product .product_title {
+        font-size: 27px;
+    }
+
+    .single-product .summary .price {
+        font-size: 23px !important;
+    }
+
+    .single-product .single_add_to_cart_button {
+        flex: 1;
+    }
+
+    .single-product .woocommerce-tabs,
+    .single-product .related {
+        margin: 40px 15px !important;
+    }
+
+    .single-product .flex-control-thumbs li {
+        width: 60px !important;
+    }
+}
