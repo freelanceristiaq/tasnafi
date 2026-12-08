@@ -2275,3 +2275,9 @@ body.single-product .related.products > ul.products > li.product {
         gap: 16px !important;
     }
 }
+
+
+/* TASNAFI: Related Products Title Spacing Only */
+.single-product .related.products > h2 {
+    margin-bottom: 40px !important;
+}
