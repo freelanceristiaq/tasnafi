@@ -144,3 +144,148 @@
         font-size: 11px !important;
     }
 }
+
+
+
+/* ==========================================
+   TASNAFI - Premium Product Card Effects
+========================================== */
+
+/* Smooth card interaction */
+.favorites-section .woocommerce ul.products li.product {
+    position: relative;
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease,
+        border-color .3s ease;
+}
+
+/* Premium hover */
+@media (hover: hover) and (pointer: fine) {
+    .favorites-section .woocommerce ul.products li.product:hover {
+        transform: translateY(-7px);
+        border-color: #FFE1D4;
+        box-shadow: 0 16px 35px rgba(11, 19, 32, .12);
+    }
+
+    .favorites-section .woocommerce ul.products li.product:hover a img {
+        transform: scale(1.045);
+    }
+}
+
+/* Image zoom */
+.favorites-section .woocommerce ul.products li.product a img {
+    transition: transform .45s ease;
+    transform-origin: center;
+}
+
+/* Sale badge */
+.favorites-section .woocommerce ul.products li.product .onsale {
+    top: 12px !important;
+    right: 12px !important;
+    left: auto !important;
+    min-height: auto !important;
+    min-width: auto !important;
+    padding: 6px 11px !important;
+    border-radius: 30px !important;
+    background: #FF5A00 !important;
+    color: #fff !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    line-height: 1.2 !important;
+}
+
+/* Button animation */
+.favorites-section .woocommerce ul.products li.product .button {
+    transition:
+        background .25s ease,
+        transform .25s ease,
+        box-shadow .25s ease !important;
+}
+
+.favorites-section .woocommerce ul.products li.product .button:hover {
+    background: #FF5A00 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(255, 90, 0, .2);
+}
+
+/* Keyboard accessibility */
+.favorites-section .woocommerce ul.products li.product a:focus-visible,
+.favorites-section .woocommerce ul.products li.product .button:focus-visible {
+    outline: 2px solid #FF5A00;
+    outline-offset: 4px;
+}
+
+/* Tablet refinement */
+@media (max-width: 1024px) {
+    .favorites-section .woocommerce ul.products {
+        gap: 20px 15px !important;
+    }
+}
+
+/* Mobile refinement */
+@media (max-width: 767px) {
+    .favorites-section .woocommerce ul.products {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 14px 10px !important;
+    }
+
+    .favorites-section .woocommerce ul.products li.product {
+        border-radius: 11px;
+        padding-bottom: 14px !important;
+    }
+
+    .favorites-section .woocommerce ul.products li.product a img {
+        aspect-ratio: 1 / 1;
+        margin-bottom: 11px !important;
+    }
+
+    .favorites-section .woocommerce ul.products li.product .woocommerce-loop-product__title {
+        font-size: 13px !important;
+        line-height: 1.4 !important;
+        padding: 0 10px !important;
+    }
+
+    .favorites-section .woocommerce ul.products li.product .price {
+        font-size: 13px !important;
+        padding: 0 10px !important;
+        margin-bottom: 11px !important;
+    }
+
+    .favorites-section .woocommerce ul.products li.product .button {
+        margin: 0 10px !important;
+        padding: 9px 12px !important;
+        font-size: 11px !important;
+    }
+
+    .favorites-section .woocommerce ul.products li.product .onsale {
+        top: 8px !important;
+        right: 8px !important;
+        padding: 5px 8px !important;
+        font-size: 10px !important;
+    }
+}
+
+/* Very small mobile screens */
+@media (max-width: 380px) {
+    .favorites-section .woocommerce ul.products {
+        gap: 12px 8px !important;
+    }
+
+    .favorites-section .woocommerce ul.products li.product .woocommerce-loop-product__title {
+        font-size: 12px !important;
+    }
+
+    .favorites-section .woocommerce ul.products li.product .button {
+        padding: 8px 10px !important;
+    }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .favorites-section .woocommerce ul.products li.product,
+    .favorites-section .woocommerce ul.products li.product a img,
+    .favorites-section .woocommerce ul.products li.product .button {
+        transition: none !important;
+    }
+}
