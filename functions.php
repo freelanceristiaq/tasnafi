@@ -1,4 +1,4 @@
-<?php
+php
 if (!defined('ABSPATH')) exit;
 
 define('TASNAFI_VERSION', '1.2.0');
@@ -458,3 +458,30 @@ function tasnafi_product_gallery_classes($classes) {
     return $classes;
 }
 add_filter('body_class', 'tasnafi_product_gallery_classes');
+
+
+
+/* =========================================
+   TASNAFI — MOVE SKU UNDER PRODUCT TITLE
+========================================= */
+
+add_action(
+    'woocommerce_single_product_summary',
+    'tasnafi_display_sku_under_title',
+    6
+);
+
+function tasnafi_display_sku_under_title() {
+    global $product;
+
+    if (!$product || !$product->get_sku()) {
+        return;
+    }
+
+    echo '<div class="tasnafi-product-sku">';
+    echo '<span class="sku-label">SKU:</span> ';
+    echo '<span class="sku-value">' .
+        esc_html($product->get_sku()) .
+        '</span>';
+    echo '</div>';
+}
