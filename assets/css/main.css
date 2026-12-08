@@ -2296,3 +2296,107 @@ body.single-product section.related.products[data-tasnafi-carousel="ready"] > ul
 .single-product .related.products .tasnafi-carousel-controls {
     margin-bottom: 0 !important;
 }
+
+
+body.single-product section.related.products[data-tasnafi-carousel="ready"] > ul.products.columns-4::-webkit-scrollbar {
+    display: none !important;
+}
+
+body.single-product section.related.products[data-tasnafi-carousel="ready"] > ul.products.columns-4 > li.product {
+    position: relative !important;
+    flex: 0 0 calc((100% - 60px) / 4) !important;
+    width: calc((100% - 60px) / 4) !important;
+    max-width: calc((100% - 60px) / 4) !important;
+    min-width: 0 !important;
+    float: none !important;
+    clear: none !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+    scroll-snap-align: start !important;
+}
+
+/* Keep the product image clipped to its own rounded corners,
+   without clipping the Sale badge positioned over it. */
+body.single-product section.related.products[data-tasnafi-carousel="ready"] > ul.products.columns-4 > li.product > a.woocommerce-LoopProduct-link {
+    position: relative !important;
+    display: block !important;
+    overflow: visible !important;
+}
+
+body.single-product section.related.products[data-tasnafi-carousel="ready"] > ul.products.columns-4 > li.product > a.woocommerce-LoopProduct-link > img {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 1 / 1 !important;
+    object-fit: cover !important;
+    border-radius: 10px !important;
+}
+
+/* Full, readable Sale! pill — no clipping or cramped padding */
+body.single-product section.related.products[data-tasnafi-carousel="ready"] > ul.products.columns-4 > li.product > span.onsale,
+body.single-product section.related.products[data-tasnafi-carousel="ready"] > ul.products.columns-4 > li.product > a.woocommerce-LoopProduct-link > span.onsale {
+    position: absolute !important;
+    top: 10px !important;
+    right: 10px !important;
+    left: auto !important;
+    bottom: auto !important;
+    z-index: 10 !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+
+    margin: 0 !important;
+    padding: 6px 12px !important;
+    border: 0 !important;
+    border-radius: 999px !important;
+
+    background: #FF5A00 !important;
+    color: #FFFFFF !important;
+    font-family: 'Nunito', sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0 !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    text-indent: 0 !important;
+    box-sizing: border-box !important;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    body.single-product section.related.products[data-tasnafi-carousel="ready"] > ul.products.columns-4 > li.product {
+        flex-basis: calc((100% - 40px) / 3) !important;
+        width: calc((100% - 40px) / 3) !important;
+        max-width: calc((100% - 40px) / 3) !important;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    body.single-product section.related.products[data-tasnafi-carousel="ready"] > ul.products.columns-4 {
+        gap: 14px !important;
+    }
+
+    body.single-product section.related.products[data-tasnafi-carousel="ready"] > ul.products.columns-4 > li.product {
+        flex-basis: 78% !important;
+        width: 78% !important;
+        max-width: 78% !important;
+    }
+
+    body.single-product section.related.products[data-tasnafi-carousel="ready"] > ul.products.columns-4 > li.product > span.onsale,
+    body.single-product section.related.products[data-tasnafi-carousel="ready"] > ul.products.columns-4 > li.product > a.woocommerce-LoopProduct-link > span.onsale {
+        top: 8px !important;
+        right: 8px !important;
+        padding: 5px 10px !important;
+        font-size: 10px !important;
+    }
+}
