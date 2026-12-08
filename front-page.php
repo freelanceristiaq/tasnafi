@@ -52,7 +52,7 @@
 <section class="favorites-section section-space"><div class="container">
   <div class="section-heading"><div><p class="eyebrow">A FEW THINGS TO LOVE</p><h2>Little favorites</h2></div><a class="text-link" href="<?php echo esc_url(function_exists('wc_get_page_permalink') ? wc_get_page_permalink('shop') : home_url('/shop/')); ?>">Shop all products <span>→</span></a></div>
   <?php if (class_exists('WooCommerce')) : ?>
-    <?php echo do_shortcode('[products limit="4" columns="4" orderby="date" order="DESC" visibility="visible"]'); ?>
+    <?php echo do_shortcode('[products limit="8" columns="4" category="tasnafi-baby-kids" orderby="date" order="DESC" visibility="visible"]'); ?>
   <?php else : ?>
     <p class="notice-inline"><?php esc_html_e('Activate WooCommerce to display products here.', 'tasnafi'); ?></p>
   <?php endif; ?>
