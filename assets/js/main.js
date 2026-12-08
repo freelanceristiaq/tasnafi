@@ -143,3 +143,159 @@
         initTasnafiCarousel();
     }
 })();
+
+
+
+jQuery(function ($) {
+    'use strict';
+
+    const colorMap = {
+        'black': '#222222',
+        'white': '#ffffff',
+        'red': '#e85b55',
+        'blue': '#4778ad',
+        'navy': '#26374d',
+        'pink': '#e9b6c2',
+        'sage': '#a8b59a',
+        'sage-green': '#a8b59a',
+        'green': '#718b68',
+        'olive': '#85865b',
+        'beige': '#e7d7bd',
+        'cream': '#f5eddf',
+        'brown': '#8b6549',
+        'grey': '#999999',
+        'gray': '#999999'
+    };
+
+    function getColor(label, value) {
+        const key = (value || label)
+            .toLowerCase()
+            .trim()
+            .replace(/_/g, '-')
+            .replace(/\s+/g, '-');
+
+        return colorMap[key] || '#dedede';
+    }
+
+    function getType(select) {
+        const name = select.attr('name') || '';
+
+        if (/attribute_(pa_)?color/i.test(name)) return 'color';
+        if (/attribute_(pa_)?size/i.test(name)) return 'size';
+
+        return null;
+    }
+
+    function updateButtons(select, wrapper) {
+        const selectedValue = select.val();
+
+        wrapper.find('.tasnafi-option-button').each(function () {
+            const button = $(this);
+            const value = button.attr('data-value');
+            const option = select.find('option').filter(function () {
+                return this.value === value;
+            });
+
+            const disabled = !option.length ||
+                option.prop('disabled') ||
+                !value;
+
+            button.prop('disabled', disabled);
+            button.attr('aria-pressed', value === selectedValue ? 'true' : 'false');
+            button.toggleClass('is-selected', value === selectedValue);
+        });
+    }
+
+    function buildSwatches(form) {
+        form.find('select').each(function () {
+            const select = $(this);
+            const type = getType(select);
+
+            if (!type || select.data('tasnafi-ready')) return;
+
+            select.data('tasnafi-ready', true);
+
+            const wrapper = $('<div>', {
+                class: 'tasnafi-variation-options tasnafi-' + type + '-options',
+                role: 'group',
+                'aria-label': type === 'color' ? 'Choose a color' : 'Choose a size'
+            });
+
+            select.find('option').each(function () {
+                const option = $(this);
+                const value = option.val();
+                const label = option.text().trim();
+
+                if (!value) return;
+
+                const button = $('<button>', {
+                    type: 'button',
+                    class: 'tasnafi-option-button',
+                    'data-value': value,
+                    'aria-pressed': 'false',
+                    title: label
+                });
+
+                if (type === 'color') {
+                    button.addClass('tasnafi-color-button');
+
+                    const dot = $('<span>', {
+                        class: 'tasnafi-color-dot',
+                        'aria-hidden': 'true'
+                    }).css('--tasnafi-swatch-color', getColor(label, value));
+
+                    button.append(dot);
+                    button.append(
+                        $('<span>', {
+                            class: 'tasnafi-option-label',
+                            text: label
+                        })
+                    );
+                } else {
+                    button.addClass('tasnafi-size-button').text(label);
+                }
+
+                button.on('click', function () {
+                    if (button.prop('disabled')) return;
+
+                    select.val(value).trigger('change');
+                    updateButtons(select, wrapper);
+                });
+
+                wrapper.append(button);
+            });
+
+            if (!wrapper.children().length) return;
+
+            select.after(wrapper);
+            select.addClass('tasnafi-native-variation-select');
+
+            updateButtons(select, wrapper);
+
+            select.on('change', function () {
+                updateButtons(select, wrapper);
+            });
+        });
+    }
+
+    $('.variations_form').each(function () {
+        const form = $(this);
+
+        buildSwatches(form);
+
+        form.on(
+            'woocommerce_update_variation_values reset_data found_variation hide_variation',
+            function () {
+                form.find('select').each(function () {
+                    const select = $(this);
+                    const wrapper = select.next('.tasnafi-variation-options');
+
+                    if (wrapper.length) {
+                        updateButtons(select, wrapper);
+                    }
+                });
+            }
+        );
+    });
+});
+
