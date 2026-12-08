@@ -3539,3 +3539,142 @@ body.single-product .woocommerce-product-gallery
         max-height: 62px !important;
     }
 }
+
+
+/* =========================================
+   TASNAFI — VERTICAL PRODUCT GALLERY
+========================================= */
+
+body.single-product .woocommerce-product-gallery {
+    display: grid !important;
+    grid-template-columns: 76px minmax(0, 1fr) !important;
+    grid-template-areas: "thumbs main" !important;
+    align-items: start !important;
+    column-gap: 14px !important;
+    width: 100% !important;
+    position: relative !important;
+}
+
+/* Main image */
+body.single-product .woocommerce-product-gallery
+.woocommerce-product-gallery__wrapper {
+    grid-area: main !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+}
+
+/* FlexSlider viewport */
+body.single-product .woocommerce-product-gallery
+.flex-viewport {
+    width: 100% !important;
+    height: auto !important;
+    overflow: hidden !important;
+}
+
+/* Thumbnail navigation */
+body.single-product .woocommerce-product-gallery
+.flex-control-nav.flex-control-thumbs {
+    grid-area: thumbs !important;
+    position: static !important;
+    display: flex !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 10px !important;
+
+    width: 76px !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+}
+
+/* Thumbnail items */
+body.single-product .woocommerce-product-gallery
+.flex-control-nav.flex-control-thumbs li {
+    flex: 0 0 76px !important;
+    width: 76px !important;
+    height: 76px !important;
+    max-width: 76px !important;
+    min-width: 76px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    float: none !important;
+}
+
+/* Thumbnail images */
+body.single-product .woocommerce-product-gallery
+.flex-control-nav.flex-control-thumbs li img {
+    display: block !important;
+    width: 76px !important;
+    height: 76px !important;
+    max-width: 76px !important;
+    object-fit: cover !important;
+    border: 1px solid #E7E9ED !important;
+    border-radius: 11px !important;
+    opacity: .7;
+    box-sizing: border-box !important;
+}
+
+body.single-product .woocommerce-product-gallery
+.flex-control-nav.flex-control-thumbs li img.flex-active {
+    opacity: 1 !important;
+    border: 2px solid #FF5A00 !important;
+}
+
+/* Sale badge on image top-left */
+body.single-product div.product {
+    position: relative !important;
+}
+
+body.single-product div.product > span.onsale {
+    position: absolute !important;
+    top: 12px !important;
+    left: 102px !important;
+    right: auto !important;
+    z-index: 20 !important;
+    margin: 0 !important;
+    padding: 7px 13px !important;
+    border-radius: 30px !important;
+    background: #FF5A00 !important;
+    color: #fff !important;
+    width: auto !important;
+    min-width: 0 !important;
+    height: auto !important;
+    line-height: 1.2 !important;
+}
+
+/* Mobile gallery */
+@media (max-width: 600px) {
+    body.single-product .woocommerce-product-gallery {
+        grid-template-columns: 58px minmax(0, 1fr) !important;
+        column-gap: 8px !important;
+    }
+
+    body.single-product .woocommerce-product-gallery
+    .flex-control-nav.flex-control-thumbs {
+        width: 58px !important;
+        gap: 7px !important;
+    }
+
+    body.single-product .woocommerce-product-gallery
+    .flex-control-nav.flex-control-thumbs li {
+        flex-basis: 58px !important;
+        width: 58px !important;
+        height: 58px !important;
+        max-width: 58px !important;
+    }
+
+    body.single-product .woocommerce-product-gallery
+    .flex-control-nav.flex-control-thumbs li img {
+        width: 58px !important;
+        height: 58px !important;
+    }
+
+    body.single-product div.product > span.onsale {
+        left: 72px !important;
+        top: 8px !important;
+    }
+}
