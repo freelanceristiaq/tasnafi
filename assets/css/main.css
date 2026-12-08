@@ -2497,3 +2497,101 @@ body.single-product .related.products ul.products > li.product {
     clear: none !important;
     margin: 0 !important;
     padding: 0 0 16px !important;
+
+
+/* =========================================================
+   TASNAFI — RELATED PRODUCTS: "LITTLE FAVORITES" LOOK
+   Append at the VERY END of assets/css/main.css.
+   Scoped only to the single-product related products section.
+========================================================= */
+
+/* Section spacing and heading */
+body.single-product .related.products {
+    position: relative !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 76px auto 64px !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+}
+
+body.single-product .related.products > h2 {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 7px !important;
+    margin: 0 0 24px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+    color: #0B1320 !important;
+    font-family: 'Nunito', sans-serif !important;
+    font-size: clamp(28px, 3vw, 36px) !important;
+    font-weight: 900 !important;
+    line-height: 1.12 !important;
+    letter-spacing: -0.7px !important;
+}
+
+/* Replace the default "Related products" label visually */
+body.single-product .related.products > h2 {
+    font-size: 0 !important;
+}
+
+body.single-product .related.products > h2::before {
+    content: "A FEW THINGS TO LOVE";
+    display: block !important;
+    color: #F15A24 !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    line-height: 1.4 !important;
+    letter-spacing: 1.8px !important;
+}
+
+body.single-product .related.products > h2::after {
+    content: "Little favorites";
+    display: block !important;
+    color: #0B1320 !important;
+    font-family: 'Nunito', sans-serif !important;
+    font-size: clamp(28px, 3vw, 36px) !important;
+    font-weight: 900 !important;
+    line-height: 1.12 !important;
+    letter-spacing: -0.7px !important;
+}
+
+/* Keep existing carousel functionality; style the product row as cards */
+body.single-product .related.products ul.products {
+    display: flex !important;
+    flex-flow: row nowrap !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 20px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 4px 3px 16px !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scroll-snap-type: x mandatory !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    box-sizing: border-box !important;
+}
+
+body.single-product .related.products ul.products::-webkit-scrollbar {
+    display: none !important;
+}
+
+body.single-product .related.products ul.products > li.product {
+    position: relative !important;
+    display: flex !important;
+    flex: 0 0 calc((100% - 60px) / 4) !important;
+    flex-direction: column !important;
+    width: calc((100% - 60px) / 4) !important;
+    max-width: calc((100% - 60px) / 4) !important;
+    min-width: 0 !important;
+    float: none !important;
+    clear: none !important;
+    margin: 0 !important;
+    padding: 0 0 16px !important;
