@@ -216,3 +216,28 @@ function tasnafi_related_products_carousel_args($args) {
 add_filter('woocommerce_output_related_products_args', 'tasnafi_related_products_carousel_args');
 
 
+/* ==========================================
+   TASNAFI - PRODUCT VARIATION SWATCH ASSETS
+========================================== */
+
+function tasnafi_variation_swatches_assets() {
+
+    if (!is_product()) {
+        return;
+    }
+
+    $file_path = get_template_directory() . '/assets/js/variation-swatches.js';
+    $file_uri  = get_template_directory_uri() . '/assets/js/variation-swatches.js';
+
+    if (file_exists($file_path)) {
+        wp_enqueue_script(
+            'tasnafi-variation-swatches',
+            $file_uri,
+            array('jquery', 'wc-add-to-cart-variation'),
+            filemtime($file_path),
+            true
+        );
+    }
+}
+add_action('wp_enqueue_scripts', 'tasnafi_variation_swatches_assets', 30);
+
