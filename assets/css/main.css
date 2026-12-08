@@ -2595,3 +2595,37 @@ body.single-product .related.products ul.products > li.product {
     clear: none !important;
     margin: 0 !important;
     padding: 0 0 16px !important;
+
+
+   /* TASNAFI — RELATED PRODUCT TITLE SPACING FIX
+   Append this AFTER the existing Little Favorites CSS in main.css.
+   Only changes title-to-price spacing inside related product cards.
+*/
+
+/* Remove the forced title height that creates the large blank gap. */
+body.single-product .related.products ul.products > li.product .woocommerce-loop-product__title {
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 12px 14px 5px !important;
+    padding: 0 !important;
+    line-height: 1.35 !important;
+}
+
+/* Keep price close to the title without changing card/button styling. */
+body.single-product .related.products ul.products > li.product .price {
+    margin: 0 14px 14px !important;
+}
+
+/* Keep multi-line titles tidy on smaller screens. */
+@media (max-width: 600px) {
+    body.single-product .related.products ul.products > li.product .woocommerce-loop-product__title {
+        min-height: 0 !important;
+        margin: 10px 12px 5px !important;
+        line-height: 1.35 !important;
+    }
+
+    body.single-product .related.products ul.products > li.product .price {
+        margin: 0 12px 12px !important;
+    }
+}
+
