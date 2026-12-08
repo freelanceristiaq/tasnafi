@@ -3707,7 +3707,7 @@ body.single-product .product_meta {
 /* TASNAFI — Premium product breadcrumb */
 
 body.single-product .woocommerce-breadcrumb {
-    width: min(100% - 40px, 1440px) !important;
+    width: min(100% - 40px, 1100px) !important;
     margin: 0 auto 26px !important;
     padding: 18px 0 12px !important;
 
