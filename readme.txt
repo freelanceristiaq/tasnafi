@@ -1,5 +1,5 @@
 TASNAFI Complete WordPress Theme
-Version: 1.0.0
+Version: 1.2.0
 
 INSTALLATION
 1. In WordPress, go to Appearance > Themes > Add New > Upload Theme.
@@ -23,3 +23,29 @@ The design follows the TASNAFI reference screenshot: announcement bar, centered 
 
 IMPORTANT
 This theme is a custom theme package and has not been tested on your hosting environment. Back up your website before installing. Test on a staging site first. Theme activation does not configure payment, shipping, taxes, legal policies, or product compliance.
+
+
+PREMIUM PRODUCT PAGE UPDATE
+- Preserves WooCommerce native product gallery, variation selection, price, stock, cart and reviews.
+- Styles Color and Size variation buttons using the existing TASNAFI swatch script.
+- Adds a browser-local wishlist toggle (not synced to customer accounts).
+- Shows real WooCommerce rating data only when genuine reviews exist.
+- Renames the Additional information tab to Specifications.
+- Keeps the existing related-products carousel and card styling scoped separately.
+- Product dimensions, care instructions, supplier details and review data must be entered/verified in WooCommerce; no demo claims are generated.
+
+
+TASNAFI PREMIUM PRODUCT PAGE v1.2.0
+- Reworks the product detail page to match the supplied premium reference layout.
+- Adds full-width category navigation with search, account, wishlist and cart icons.
+- Arranges the WooCommerce product gallery with vertical thumbnails on desktop and compact thumbnails on mobile.
+- Keeps native WooCommerce variations, variation images, dynamic price, stock, add-to-cart and reviews.
+- Adds demo-only Features, Dimensions and Care Instructions tabs. Replace all demo text with supplier-confirmed information before launch.
+- Adds demo dispatch estimates and trust indicators; replace these with verified delivery and returns terms before launch.
+- Shows a clearly labelled demo rating only when the product has no genuine reviews. Do not present demo content as real customer feedback.
+- Existing wishlist toggle remains browser-local and is not synced across devices or customer accounts.
+
+GITHUB DEPLOYMENT
+- This package is arranged at repository root for the existing GitHub Actions workflow.
+- Commit the files to the main branch. The workflow deploys to the configured active theme directory.
+- Do not upload the repository ZIP in WordPress when using the existing GitHub Actions deployment.
