@@ -2629,3 +2629,13 @@ body.single-product .related.products ul.products > li.product .price {
     }
 }
 
+.single-product .related ul.products li.product .woocommerce-loop-product__title {
+    min-height: 42px;
+    padding: 0 !important;
+    color: #0B1320;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px !important;
+    font-weight: 800 !important;
+    line-height: 1.5;
+    margin-left: 10px;
+}
