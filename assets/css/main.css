@@ -687,3 +687,152 @@
         font-size: 13px;
     }
 }
+
+
+
+/* ==========================================
+   TASNAFI SINGLE PRODUCT PAGE
+========================================== */
+
+/* Main product layout */
+.single-product div.product {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 35px;
+    align-items: start;
+}
+
+/* Product gallery */
+.single-product div.product div.images {
+    width: 100% !important;
+    float: none !important;
+    margin: 0 !important;
+}
+
+/* Product summary */
+.single-product div.product div.summary {
+    width: 100% !important;
+    float: none !important;
+    margin: 0 !important;
+}
+
+/* Description and Reviews full width */
+.single-product div.product .woocommerce-tabs {
+    grid-column: 1 / -1;
+    width: 100% !important;
+    float: none !important;
+    clear: both;
+    margin: 55px 0 0 !important;
+}
+
+/* Related products separate full-width section */
+.single-product .related.products {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    float: none !important;
+    clear: both !important;
+    margin: 65px 0 50px !important;
+}
+
+/* Related products heading */
+.single-product .related.products > h2 {
+    font-size: 28px;
+    font-weight: 900;
+    color: #0B1320;
+    margin: 0 0 25px;
+}
+
+/* Related products grid */
+.single-product .related.products ul.products {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Product cards */
+.single-product .related.products ul.products li.product {
+    width: 100% !important;
+    float: none !important;
+    margin: 0 !important;
+    padding: 0 0 16px !important;
+    border: 1px solid #E7E9ED;
+    border-radius: 15px;
+    overflow: hidden;
+    background: #fff;
+    box-sizing: border-box;
+}
+
+/* Product images */
+.single-product .related.products ul.products li.product img {
+    width: 100% !important;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    margin: 0 0 12px !important;
+}
+
+/* Product title */
+.single-product .related.products .woocommerce-loop-product__title {
+    padding: 0 13px !important;
+    font-size: 15px !important;
+    font-weight: 800 !important;
+    color: #0B1320 !important;
+}
+
+/* Product price */
+.single-product .related.products ul.products li.product .price {
+    padding: 0 13px;
+    color: #FF5A00 !important;
+    font-weight: 800;
+}
+
+/* Add to cart */
+.single-product .related.products ul.products li.product .button {
+    margin: 8px 13px 0 !important;
+    background: #0B1320 !important;
+    color: #fff !important;
+    border-radius: 25px !important;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .single-product .related.products ul.products {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+
+    .single-product div.product {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .single-product div.product .woocommerce-tabs {
+        grid-column: 1;
+        margin-top: 30px !important;
+    }
+
+    .single-product .related.products {
+        margin-top: 40px !important;
+    }
+
+    .single-product .related.products ul.products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px !important;
+    }
+
+    .single-product .related.products ul.products li.product {
+        border-radius: 11px;
+    }
+
+    .single-product .related.products .woocommerce-loop-product__title {
+        font-size: 13px !important;
+    }
+}
