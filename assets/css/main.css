@@ -2284,3 +2284,15 @@ body.single-product section.related.products[data-tasnafi-carousel="ready"] > ul
 .single-product .related.products > h2 {
     outline: 2px solid red !important;
 }
+
+
+/* TASNAFI - Related Products Heading Gap */
+.single-product .related.products > h2 {
+    margin-bottom: 40px !important;
+    padding-bottom: 0 !important;
+}
+
+/* Keep carousel controls unchanged */
+.single-product .related.products .tasnafi-carousel-controls {
+    margin-bottom: 0 !important;
+}
