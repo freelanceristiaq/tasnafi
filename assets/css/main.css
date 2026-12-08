@@ -1188,3 +1188,60 @@ body.single-product .woocommerce .up-sells ul.products > li.product img {
         gap: 12px !important;
     }
 }
+
+
+/*
+ * TASNAFI — FINAL WooCommerce Related Products Grid Fix
+ * Root cause: WooCommerce clearfix pseudo-elements can occupy CSS Grid cells.
+ * Append this block at the VERY END of assets/css/main.css.
+ */
+
+/* Remove WooCommerce clearfix pseudo-elements from related/up-sell grids */
+body.single-product .related.products ul.products::before,
+body.single-product .related.products ul.products::after,
+body.single-product .up-sells.products ul.products::before,
+body.single-product .up-sells.products ul.products::after,
+body.single-product .woocommerce .related ul.products::before,
+body.single-product .woocommerce .related ul.products::after,
+body.single-product .woocommerce .up-sells ul.products::before,
+body.single-product .woocommerce .up-sells ul.products::after {
+    content: none !important;
+    display: none !important;
+}
+
+/* Keep the related-products list as a full-width four-column grid */
+body.single-product .related.products ul.products,
+body.single-product .up-sells.products ul.products {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    justify-content: stretch !important;
+    align-items: start !important;
+    width: 100% !important;
+    gap: 22px !important;
+}
+
+/* Prevent WooCommerce float/width rules from affecting grid cards */
+body.single-product .related.products ul.products > li.product,
+body.single-product .up-sells.products ul.products > li.product {
+    float: none !important;
+    clear: none !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+}
+
+@media (max-width: 900px) {
+    body.single-product .related.products ul.products,
+    body.single-product .up-sells.products ul.products {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+}
+
+@media (max-width: 600px) {
+    body.single-product .related.products ul.products,
+    body.single-product .up-sells.products ul.products {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 12px !important;
+    }
+}
