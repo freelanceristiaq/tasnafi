@@ -2280,3 +2280,7 @@ body.single-product .related.products > ul.products > li.product {
 body.single-product section.related.products[data-tasnafi-carousel="ready"] > ul.products.columns-4 {
     margin-top: 40px !important;
 }
+
+.single-product .related.products > h2 {
+    outline: 2px solid red !important;
+}
