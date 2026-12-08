@@ -165,7 +165,7 @@ function tasnafi_premium_product_highlights() {
     </section>
     <?php
 }
-add_action('woocommerce_after_single_product_summary', 'tasnafi_premium_product_highlights', 5);
+add_action('woocommerce_after_single_product_summary', 'tasnafi_premium_product_highlights', 15);
 
 
 function tasnafi_product_delivery_panel() {
@@ -195,5 +195,5 @@ function tasnafi_product_delivery_panel() {
     </section>
     <?php
 }
-add_action('woocommerce_after_single_product_summary', 'tasnafi_product_delivery_panel', 6);
+add_action('woocommerce_after_single_product_summary', 'tasnafi_product_delivery_panel', 16);
 
