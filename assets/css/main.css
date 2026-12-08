@@ -3678,3 +3678,23 @@ body.single-product div.product > span.onsale {
         top: 8px !important;
     }
 }
+
+/* TASNAFI SKU under title */
+
+body.single-product .tasnafi-product-sku {
+    margin: 5px 0 14px !important;
+    color: #777E87 !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+}
+
+body.single-product .tasnafi-product-sku .sku-label {
+    font-weight: 700 !important;
+    color: #0B1320 !important;
+}
+
+/* Hide duplicate SKU in bottom product meta */
+body.single-product .product_meta .sku_wrapper {
+    display: none !important;
+}
