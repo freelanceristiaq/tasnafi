@@ -1668,3 +1668,125 @@ body.single-product .woocommerce-product-gallery .flex-control-thumbs li img.fle
         padding: 8px 14px !important;
     }
 }
+
+
+/* ==========================================
+   TASNAFI — FORCE WORKING RELATED CAROUSEL
+========================================== */
+
+/* Carousel heading and controls */
+body.single-product .site-main .product.type-product > .related.products {
+    position: relative;
+    overflow: visible !important;
+}
+
+.tasnafi-carousel-controls {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin: -8px 0 18px;
+}
+
+.tasnafi-carousel-btn {
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #E7E9ED;
+    border-radius: 50%;
+    background: #fff;
+    color: #0B1320;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.tasnafi-carousel-btn:hover:not(:disabled) {
+    background: #FF5A00;
+    border-color: #FF5A00;
+    color: #fff;
+}
+
+.tasnafi-carousel-btn:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+/* IMPORTANT: Override old Grid !important rules */
+body.single-product .site-main .product.type-product > .related.products > ul.products {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
+    align-items: stretch !important;
+    gap: 22px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 5px 3px 18px !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    touch-action: pan-x pan-y;
+    cursor: grab;
+}
+
+body.single-product .site-main .product.type-product > .related.products > ul.products::-webkit-scrollbar {
+    display: none;
+}
+
+/* Desktop: 4 visible cards */
+body.single-product .site-main .product.type-product > .related.products > ul.products > li.product {
+    flex: 0 0 calc((100% - 66px) / 4) !important;
+    width: calc((100% - 66px) / 4) !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    clear: none !important;
+    float: none !important;
+    scroll-snap-align: start;
+    box-sizing: border-box !important;
+}
+
+/* Tablet: 3 visible cards */
+@media (max-width: 900px) {
+    body.single-product .site-main .product.type-product > .related.products > ul.products > li.product {
+        flex-basis: calc((100% - 44px) / 3) !important;
+        width: calc((100% - 44px) / 3) !important;
+    }
+}
+
+/* Mobile: 1 full card + preview of next */
+@media (max-width: 600px) {
+    body.single-product .site-main .product.type-product > .related.products > ul.products {
+        gap: 14px !important;
+        padding-bottom: 16px !important;
+    }
+
+    body.single-product .site-main .product.type-product > .related.products > ul.products > li.product {
+        flex-basis: 78% !important;
+        width: 78% !important;
+    }
+
+    .tasnafi-carousel-controls {
+        margin-top: -5px;
+        margin-bottom: 14px;
+    }
+
+    .tasnafi-carousel-btn {
+        width: 38px;
+        height: 38px;
+    }
+}
+
+.tasnafi-carousel-dragging {
+    cursor: grabbing !important;
+    scroll-snap-type: none !important;
+    user-select: none;
+}
+
