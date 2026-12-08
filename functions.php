@@ -129,73 +129,82 @@ function tasnafi_woocommerce_breadcrumbs() {
 add_action('woocommerce_before_main_content', 'tasnafi_woocommerce_breadcrumbs', 20);
 
 
+
 /* ==========================================
-   TASNAFI PREMIUM PRODUCT PAGE SECTIONS
+   TASNAFI PRODUCT INFORMATION PANELS
 ========================================== */
 
-function tasnafi_premium_product_highlights() {
+function tasnafi_product_information_panels() {
     if (!is_product()) {
         return;
     }
     ?>
-    <section class="tasnafi-product-highlights">
-        <div class="tasnafi-highlight-item">
-            <span class="tasnafi-highlight-icon">♡</span>
-            <div>
-                <strong>Thoughtfully Selected</strong>
-                <p>Little essentials for everyday moments.</p>
-            </div>
-        </div>
 
-        <div class="tasnafi-highlight-item">
-            <span class="tasnafi-highlight-icon">✦</span>
-            <div>
-                <strong>Made for Little Moments</strong>
-                <p>Discover products for your little ones.</p>
-            </div>
-        </div>
+    <div class="tasnafi-product-info-row">
 
-        <div class="tasnafi-highlight-item">
-            <span class="tasnafi-highlight-icon">↗</span>
-            <div>
-                <strong>Worldwide Shopping</strong>
-                <p>Shipping options shown at checkout.</p>
+        <!-- Product Highlights -->
+        <section class="tasnafi-product-highlights">
+
+            <div class="tasnafi-highlight-item">
+                <span class="tasnafi-highlight-icon">♡</span>
+                <div>
+                    <strong>Thoughtfully Selected</strong>
+                    <p>Little essentials for everyday moments.</p>
+                </div>
             </div>
-        </div>
-    </section>
+
+            <div class="tasnafi-highlight-item">
+                <span class="tasnafi-highlight-icon">✦</span>
+                <div>
+                    <strong>Made for Little Moments</strong>
+                    <p>Discover products for your little ones.</p>
+                </div>
+            </div>
+
+            <div class="tasnafi-highlight-item">
+                <span class="tasnafi-highlight-icon">↗</span>
+                <div>
+                    <strong>Worldwide Shopping</strong>
+                    <p>Shipping options shown at checkout.</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Delivery & Returns -->
+        <section class="tasnafi-delivery-panel">
+
+            <div class="tasnafi-delivery-heading">
+                <span class="tasnafi-delivery-icon">📦</span>
+                <div>
+                    <h3>Delivery Information</h3>
+                    <p>Available shipping methods and estimated costs are displayed during checkout.</p>
+                </div>
+            </div>
+
+            <div class="tasnafi-delivery-heading">
+                <span class="tasnafi-delivery-icon">↩</span>
+                <div>
+                    <h3>Returns & Refunds</h3>
+                    <p>Please review our returns and refunds policy before placing your order.</p>
+                    <a href="<?php echo esc_url(home_url('/returns-refunds/')); ?>">
+                        View Returns Policy →
+                    </a>
+                </div>
+            </div>
+
+        </section>
+
+    </div>
+
     <?php
 }
-add_action('woocommerce_after_single_product_summary', 'tasnafi_premium_product_highlights', 15);
 
-
-function tasnafi_product_delivery_panel() {
-    if (!is_product()) {
-        return;
-    }
-    ?>
-    <section class="tasnafi-delivery-panel">
-        <div class="tasnafi-delivery-heading">
-            <span class="tasnafi-delivery-icon">📦</span>
-            <div>
-                <h3>Delivery Information</h3>
-                <p>Available shipping methods and estimated costs are displayed during checkout.</p>
-            </div>
-        </div>
-
-        <div class="tasnafi-delivery-heading">
-            <span class="tasnafi-delivery-icon">↩</span>
-            <div>
-                <h3>Returns & Refunds</h3>
-                <p>Please review our returns and refunds policy before placing your order.</p>
-                <a href="<?php echo esc_url(home_url('/returns-refunds/')); ?>">
-                    View Returns Policy →
-                </a>
-            </div>
-        </div>
-    </section>
-    <?php
-}
-add_action('woocommerce_after_single_product_summary', 'tasnafi_product_delivery_panel', 16);
+add_action(
+    'woocommerce_after_single_product_summary',
+    'tasnafi_product_information_panels',
+    15
+);
 
 
 /* TASNAFI: Show more related products for carousel */
