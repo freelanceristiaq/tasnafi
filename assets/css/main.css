@@ -35,6 +35,92 @@
     content: none !important;
 }
 
+
+
+/* ==========================================
+   TASNAFI - PREMIUM VARIATION SWATCHES
+========================================== */
+
+.single-product .tasnafi-native-variation-select {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+.single-product .tasnafi-variation-options {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin: 12px 0 20px;
+}
+
+.single-product .tasnafi-option-button {
+    cursor: pointer;
+    font-family: inherit;
+    transition: all .2s ease;
+}
+
+.single-product .tasnafi-option-button:disabled {
+    opacity: .3;
+    cursor: not-allowed;
+}
+
+.single-product .tasnafi-color-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 9px 5px 5px;
+    border: 1px solid #e7e9ed;
+    border-radius: 30px;
+    background: #fff;
+    color: #0b1320;
+    font-size: 12px;
+}
+
+.single-product .tasnafi-color-dot {
+    width: 25px;
+    height: 25px;
+    display: block;
+    border-radius: 50%;
+    background: var(--tasnafi-swatch-color);
+    border: 1px solid rgba(0,0,0,.12);
+}
+
+.single-product .tasnafi-color-button.is-selected {
+    border-color: #ff5a00;
+    box-shadow: 0 0 0 1px #ff5a00;
+}
+
+.single-product .tasnafi-size-button {
+    min-width: 48px;
+    min-height: 42px;
+    padding: 9px 14px;
+    border: 1px solid #e7e9ed;
+    border-radius: 9px;
+    background: #fff;
+    color: #0b1320;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.single-product .tasnafi-size-button.is-selected {
+    border-color: #ff5a00;
+    background: #fff7ef;
+    color: #ff5a00;
+}
+
+.single-product .tasnafi-option-button:focus-visible {
+    outline: 2px solid #ff5a00;
+    outline-offset: 3px;
+}
+
 .favorites-section .woocommerce ul.products li.product {
     float: none !important;
     width: 100% !important;
