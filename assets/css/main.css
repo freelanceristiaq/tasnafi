@@ -3633,3 +3633,19 @@ body.single-product .woocommerce-product-gallery
         height: 58px !important;
     }
 }
+
+
+body.single-product .tasnafi-product-sku {
+    margin: 4px 0 12px !important;
+    color: #777E87 !important;
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+}
+
+body.single-product .tasnafi-product-sku strong {
+    color: #0B1320 !important;
+}
+
+body.single-product .product_meta .sku_wrapper {
+    display: none !important;
+}
