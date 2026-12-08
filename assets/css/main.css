@@ -2333,7 +2333,142 @@ body.single-product section.related.products[data-tasnafi-carousel="ready"] > ul
     border-radius: 10px !important;
 }
 
-/* Full, readable Sale! pill — no clipping or cramped padding */
+/* =========================================================
+   TASNAFI — CLEAN RELATED PRODUCTS / LITTLE FAVORITES
+   Replace the existing related-products CSS block with this.
+   Do not append this inside another CSS rule.
+========================================================= */
+
+body.single-product section.related.products[data-tasnafi-carousel="ready"] {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: 1100px !important;
+    margin: 76px auto 64px !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+}
+
+/* Little Favorites heading */
+body.single-product section.related.products[data-tasnafi-carousel="ready"] > h2 {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 7px !important;
+    margin: 0 0 24px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+    font-size: 0 !important;
+    line-height: 1 !important;
+}
+
+body.single-product section.related.products[data-tasnafi-carousel="ready"] > h2::before {
+    content: "A FEW THINGS TO LOVE";
+    display: block !important;
+    color: #F15A24 !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    line-height: 1.4 !important;
+    letter-spacing: 1.8px !important;
+}
+
+body.single-product section.related.products[data-tasnafi-carousel="ready"] > h2::after {
+    content: "Little favorites";
+    display: block !important;
+    color: #0B1320 !important;
+    font-family: 'Nunito', sans-serif !important;
+    font-size: clamp(28px, 3vw, 36px) !important;
+    font-weight: 900 !important;
+    line-height: 1.12 !important;
+    letter-spacing: -0.7px !important;
+}
+
+/* Carousel track */
+body.single-product section.related.products[data-tasnafi-carousel="ready"] > ul.products.columns-4 {
+    display: flex !important;
+    flex-flow: row nowrap !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 20px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 4px 3px 16px !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scroll-snap-type: x mandatory !important;
+    scroll-behavior: smooth !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    box-sizing: border-box !important;
+}
+
+body.single-product section.related.products[data-tasnafi-carousel="ready"] > ul.products.columns-4::-webkit-scrollbar {
+    display: none !important;
+}
+
+body.single-product section.related.products[data-tasnafi-carousel="ready"] > ul.products.columns-4::before,
+body.single-product section.related.products[data-tasnafi-carousel="ready"] > ul.products.columns-4::after {
+    display: none !important;
+    content: none !important;
+}
+
+/* Product card */
+body.single-product section.related.products[data-tasnafi-carousel="ready"] > ul.products.columns-4 > li.product {
+    position: relative !important;
+    display: flex !important;
+    flex: 0 0 calc((100% - 60px) / 4) !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    width: calc((100% - 60px) / 4) !important;
+    max-width: calc((100% - 60px) / 4) !important;
+    min-width: 0 !important;
+    float: none !important;
+    clear: none !important;
+    margin: 0 !important;
+    padding: 0 0 16px !important;
+    overflow: visible !important;
+    border: 1px solid #E7E9ED !important;
+    border-radius: 16px !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 2px 8px rgba(11, 19, 32, .035) !important;
+    box-sizing: border-box !important;
+    scroll-snap-align: start !important;
+    transition: transform .25s ease, box-shadow .25s ease !important;
+}
+
+body.single-product section.related.products[data-tasnafi-carousel="ready"] > ul.products.columns-4 > li.product:hover {
+    transform: translateY(-3px) !important;
+    box-shadow: 0 10px 24px rgba(11, 19, 32, .08) !important;
+}
+
+/* Image link and image */
+body.single-product section.related.products[data-tasnafi-carousel="ready"] > ul.products.columns-4 > li.product > a.woocommerce-LoopProduct-link {
+    position: relative !important;
+    display: block !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+}
+
+body.single-product section.related.products[data-tasnafi-carousel="ready"] > ul.products.columns-4 > li.product > a.woocommerce-LoopProduct-link > img {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 1 / 1 !important;
+    object-fit: cover !important;
+    margin: 0 !important;
+    border-radius: 15px 15px 10px 10px !important;
+}
+
+/* Sale badge */
 body.single-product section.related.products[data-tasnafi-carousel="ready"] > ul.products.columns-4 > li.product > span.onsale,
 body.single-product section.related.products[data-tasnafi-carousel="ready"] > ul.products.columns-4 > li.product > a.woocommerce-LoopProduct-link > span.onsale {
     position: absolute !important;
@@ -2342,33 +2477,105 @@ body.single-product section.related.products[data-tasnafi-carousel="ready"] > ul
     left: auto !important;
     bottom: auto !important;
     z-index: 10 !important;
-
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
-
     width: auto !important;
     min-width: 0 !important;
     max-width: none !important;
     height: auto !important;
     min-height: 0 !important;
-
     margin: 0 !important;
     padding: 6px 12px !important;
     border: 0 !important;
     border-radius: 999px !important;
-
     background: #FF5A00 !important;
     color: #FFFFFF !important;
     font-family: 'Nunito', sans-serif !important;
     font-size: 11px !important;
     font-weight: 800 !important;
     line-height: 1.2 !important;
-    letter-spacing: 0 !important;
-    text-align: center !important;
     white-space: nowrap !important;
-    text-indent: 0 !important;
+    text-align: center !important;
     box-sizing: border-box !important;
+}
+
+/* IMPORTANT: title has no fixed/minimum height.
+   This removes the unwanted blank gap before the price. */
+body.single-product section.related.products[data-tasnafi-carousel="ready"] > ul.products.columns-4 > li.product .woocommerce-loop-product__title {
+    display: block !important;
+    flex: 0 0 auto !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 12px 14px 5px !important;
+    padding: 0 !important;
+    color: #0B1320 !important;
+    font-family: 'Nunito', sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 800 !important;
+    line-height: 1.35 !important;
+}
+
+/* Price directly follows title */
+body.single-product section.related.products[data-tasnafi-carousel="ready"] > ul.products.columns-4 > li.product .price {
+    display: block !important;
+    flex: 0 0 auto !important;
+    margin: 0 14px 14px !important;
+    padding: 0 !important;
+    color: #FF5A00 !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 800 !important;
+    line-height: 1.5 !important;
+}
+
+body.single-product section.related.products[data-tasnafi-carousel="ready"] > ul.products.columns-4 > li.product .price del {
+    color: #A8ADB4 !important;
+    opacity: 1 !important;
+    font-weight: 500 !important;
+    margin-right: 4px !important;
+}
+
+body.single-product section.related.products[data-tasnafi-carousel="ready"] > ul.products.columns-4 > li.product .price ins {
+    color: #FF5A00 !important;
+    text-decoration: none !important;
+}
+
+/* Button */
+body.single-product section.related.products[data-tasnafi-carousel="ready"] > ul.products.columns-4 > li.product > a.button {
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: center !important;
+    align-self: flex-start !important;
+    min-height: 42px !important;
+    margin: 0 14px !important;
+    padding: 0 19px !important;
+    border: 0 !important;
+    border-radius: 999px !important;
+    background: #0B1320 !important;
+    color: #FFFFFF !important;
+    font-family: 'Nunito', sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    line-height: 1.2 !important;
+    text-decoration: none !important;
+    box-shadow: none !important;
+}
+
+body.single-product section.related.products[data-tasnafi-carousel="ready"] > ul.products.columns-4 > li.product > a.button:hover {
+    background: #FF5A00 !important;
+    color: #FFFFFF !important;
+}
+
+/* Existing carousel arrows */
+body.single-product section.related.products[data-tasnafi-carousel="ready"] .tasnafi-carousel-controls {
+    display: flex !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+    gap: 10px !important;
+    margin: -58px 0 24px !important;
+    min-height: 40px !important;
 }
 
 /* Tablet */
@@ -2380,8 +2587,13 @@ body.single-product section.related.products[data-tasnafi-carousel="ready"] > ul
     }
 }
 
-/* Mobile */
+/* Mobile swipe */
 @media (max-width: 600px) {
+    body.single-product section.related.products[data-tasnafi-carousel="ready"] {
+        width: calc(100% - 30px) !important;
+        margin: 48px auto 44px !important;
+    }
+
     body.single-product section.related.products[data-tasnafi-carousel="ready"] > ul.products.columns-4 {
         gap: 14px !important;
     }
@@ -2392,6 +2604,20 @@ body.single-product section.related.products[data-tasnafi-carousel="ready"] > ul
         max-width: 78% !important;
     }
 
+    body.single-product section.related.products[data-tasnafi-carousel="ready"] > ul.products.columns-4 > li.product .woocommerce-loop-product__title {
+        min-height: 0 !important;
+        margin: 10px 12px 5px !important;
+        font-size: 14px !important;
+    }
+
+    body.single-product section.related.products[data-tasnafi-carousel="ready"] > ul.products.columns-4 > li.product .price {
+        margin: 0 12px 12px !important;
+    }
+
+    body.single-product section.related.products[data-tasnafi-carousel="ready"] > ul.products.columns-4 > li.product > a.button {
+        margin: 0 12px !important;
+    }
+
     body.single-product section.related.products[data-tasnafi-carousel="ready"] > ul.products.columns-4 > li.product > span.onsale,
     body.single-product section.related.products[data-tasnafi-carousel="ready"] > ul.products.columns-4 > li.product > a.woocommerce-LoopProduct-link > span.onsale {
         top: 8px !important;
@@ -2399,243 +2625,4 @@ body.single-product section.related.products[data-tasnafi-carousel="ready"] > ul
         padding: 5px 10px !important;
         font-size: 10px !important;
     }
-}
-
-/* =========================================================
-   TASNAFI — RELATED PRODUCTS: "LITTLE FAVORITES" LOOK
-   Append at the VERY END of assets/css/main.css.
-   Scoped only to the single-product related products section.
-========================================================= */
-
-/* Section spacing and heading */
-body.single-product .related.products {
-    position: relative !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    margin: 76px auto 64px !important;
-    padding: 0 !important;
-    box-sizing: border-box !important;
-}
-
-body.single-product .related.products > h2 {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: flex-start !important;
-    gap: 7px !important;
-    margin: 0 0 24px !important;
-    padding: 0 !important;
-    border: 0 !important;
-    outline: 0 !important;
-    box-shadow: none !important;
-    color: #0B1320 !important;
-    font-family: 'Nunito', sans-serif !important;
-    font-size: clamp(28px, 3vw, 36px) !important;
-    font-weight: 900 !important;
-    line-height: 1.12 !important;
-    letter-spacing: -0.7px !important;
-}
-
-/* Replace the default "Related products" label visually */
-body.single-product .related.products > h2 {
-    font-size: 0 !important;
-}
-
-body.single-product .related.products > h2::before {
-    content: "A FEW THINGS TO LOVE";
-    display: block !important;
-    color: #F15A24 !important;
-    font-family: 'Inter', sans-serif !important;
-    font-size: 10px !important;
-    font-weight: 800 !important;
-    line-height: 1.4 !important;
-    letter-spacing: 1.8px !important;
-}
-
-body.single-product .related.products > h2::after {
-    content: "Little favorites";
-    display: block !important;
-    color: #0B1320 !important;
-    font-family: 'Nunito', sans-serif !important;
-    font-size: clamp(28px, 3vw, 36px) !important;
-    font-weight: 900 !important;
-    line-height: 1.12 !important;
-    letter-spacing: -0.7px !important;
-}
-
-/* Keep existing carousel functionality; style the product row as cards */
-body.single-product .related.products ul.products {
-    display: flex !important;
-    flex-flow: row nowrap !important;
-    align-items: stretch !important;
-    justify-content: flex-start !important;
-    gap: 20px !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    margin: 0 !important;
-    padding: 4px 3px 16px !important;
-    overflow-x: auto !important;
-    overflow-y: hidden !important;
-    scroll-snap-type: x mandatory !important;
-    -webkit-overflow-scrolling: touch !important;
-    scrollbar-width: none !important;
-    box-sizing: border-box !important;
-}
-
-body.single-product .related.products ul.products::-webkit-scrollbar {
-    display: none !important;
-}
-
-body.single-product .related.products ul.products > li.product {
-    position: relative !important;
-    display: flex !important;
-    flex: 0 0 calc((100% - 60px) / 4) !important;
-    flex-direction: column !important;
-    width: calc((100% - 60px) / 4) !important;
-    max-width: calc((100% - 60px) / 4) !important;
-    min-width: 0 !important;
-    float: none !important;
-    clear: none !important;
-    margin: 0 !important;
-    padding: 0 0 16px !important;
-
-
-/* =========================================================
-   TASNAFI — RELATED PRODUCTS: "LITTLE FAVORITES" LOOK
-   Append at the VERY END of assets/css/main.css.
-   Scoped only to the single-product related products section.
-========================================================= */
-
-/* Section spacing and heading */
-body.single-product .related.products {
-    position: relative !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    margin: 76px auto 64px !important;
-    padding: 0 !important;
-    box-sizing: border-box !important;
-}
-
-body.single-product .related.products > h2 {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: flex-start !important;
-    gap: 7px !important;
-    margin: 0 0 24px !important;
-    padding: 0 !important;
-    border: 0 !important;
-    outline: 0 !important;
-    box-shadow: none !important;
-    color: #0B1320 !important;
-    font-family: 'Nunito', sans-serif !important;
-    font-size: clamp(28px, 3vw, 36px) !important;
-    font-weight: 900 !important;
-    line-height: 1.12 !important;
-    letter-spacing: -0.7px !important;
-}
-
-/* Replace the default "Related products" label visually */
-body.single-product .related.products > h2 {
-    font-size: 0 !important;
-}
-
-body.single-product .related.products > h2::before {
-    content: "A FEW THINGS TO LOVE";
-    display: block !important;
-    color: #F15A24 !important;
-    font-family: 'Inter', sans-serif !important;
-    font-size: 10px !important;
-    font-weight: 800 !important;
-    line-height: 1.4 !important;
-    letter-spacing: 1.8px !important;
-}
-
-body.single-product .related.products > h2::after {
-    content: "Little favorites";
-    display: block !important;
-    color: #0B1320 !important;
-    font-family: 'Nunito', sans-serif !important;
-    font-size: clamp(28px, 3vw, 36px) !important;
-    font-weight: 900 !important;
-    line-height: 1.12 !important;
-    letter-spacing: -0.7px !important;
-}
-
-/* Keep existing carousel functionality; style the product row as cards */
-body.single-product .related.products ul.products {
-    display: flex !important;
-    flex-flow: row nowrap !important;
-    align-items: stretch !important;
-    justify-content: flex-start !important;
-    gap: 20px !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    margin: 0 !important;
-    padding: 4px 3px 16px !important;
-    overflow-x: auto !important;
-    overflow-y: hidden !important;
-    scroll-snap-type: x mandatory !important;
-    -webkit-overflow-scrolling: touch !important;
-    scrollbar-width: none !important;
-    box-sizing: border-box !important;
-}
-
-body.single-product .related.products ul.products::-webkit-scrollbar {
-    display: none !important;
-}
-
-body.single-product .related.products ul.products > li.product {
-    position: relative !important;
-    display: flex !important;
-    flex: 0 0 calc((100% - 60px) / 4) !important;
-    flex-direction: column !important;
-    width: calc((100% - 60px) / 4) !important;
-    max-width: calc((100% - 60px) / 4) !important;
-    min-width: 0 !important;
-    float: none !important;
-    clear: none !important;
-    margin: 0 !important;
-    padding: 0 0 16px !important;
-
-
-   /* TASNAFI — RELATED PRODUCT TITLE SPACING FIX
-   Append this AFTER the existing Little Favorites CSS in main.css.
-   Only changes title-to-price spacing inside related product cards.
-*/
-
-/* Remove the forced title height that creates the large blank gap. */
-body.single-product .related.products ul.products > li.product .woocommerce-loop-product__title {
-    min-height: 0 !important;
-    height: auto !important;
-    margin: 12px 14px 5px !important;
-    padding: 0 !important;
-    line-height: 1.35 !important;
-}
-
-/* Keep price close to the title without changing card/button styling. */
-body.single-product .related.products ul.products > li.product .price {
-    margin: 0 14px 14px !important;
-}
-
-/* Keep multi-line titles tidy on smaller screens. */
-@media (max-width: 600px) {
-    body.single-product .related.products ul.products > li.product .woocommerce-loop-product__title {
-        min-height: 0 !important;
-        margin: 10px 12px 5px !important;
-        line-height: 1.35 !important;
-    }
-
-    body.single-product .related.products ul.products > li.product .price {
-        margin: 0 12px 12px !important;
-    }
-}
-
-.single-product .related ul.products li.product .woocommerce-loop-product__title {
-    min-height: 42px;
-    padding: 0 !important;
-    color: #0B1320;
-    font-family: 'Nunito', sans-serif;
-    font-size: 14px !important;
-    font-weight: 800 !important;
-    line-height: 1.5;
-    margin-left: 10px !important;
 }
