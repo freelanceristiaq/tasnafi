@@ -1139,11 +1139,6 @@ body.single-product .site-main .product.type-product > .up-sells ul.products li.
 }
 
 
-    padding: 0 !important;
-    float: none !important;
-    box-sizing: border-box !important;
-}
-
 body.single-product .related.products > ul.products > li.product,
 body.single-product .up-sells.products > ul.products > li.product,
 body.single-product .woocommerce .related ul.products > li.product,
@@ -1243,5 +1238,86 @@ body.single-product .up-sells.products ul.products > li.product {
     body.single-product .up-sells.products ul.products {
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
         gap: 12px !important;
+    }
+}
+
+
+
+/* ==========================================
+   TASNAFI — Premium Product Gallery Polish
+========================================== */
+
+/* Main product image */
+body.single-product .woocommerce-product-gallery__wrapper {
+    background: #FFF7EF;
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+body.single-product .woocommerce-product-gallery__image img {
+    border-radius: 18px;
+    transition: transform .45s ease;
+}
+
+/* Main image hover */
+@media (hover: hover) and (pointer: fine) {
+    body.single-product .woocommerce-product-gallery__image:hover img {
+        transform: scale(1.025);
+    }
+}
+
+/* Thumbnail gallery */
+body.single-product .woocommerce-product-gallery .flex-control-thumbs {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 15px !important;
+    padding: 0 !important;
+}
+
+body.single-product .woocommerce-product-gallery .flex-control-thumbs li {
+    float: none !important;
+    width: 76px !important;
+    margin: 0 !important;
+    border: 1px solid #E7E9ED;
+    border-radius: 11px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color .25s ease, box-shadow .25s ease;
+}
+
+body.single-product .woocommerce-product-gallery .flex-control-thumbs li img {
+    width: 100%;
+    display: block;
+    opacity: .72;
+    transition: opacity .25s ease;
+}
+
+body.single-product .woocommerce-product-gallery .flex-control-thumbs li img.flex-active {
+    opacity: 1;
+    outline: 2px solid #FF5A00;
+    outline-offset: -2px;
+}
+
+/* Thumbnail hover */
+@media (hover: hover) and (pointer: fine) {
+    body.single-product .woocommerce-product-gallery .flex-control-thumbs li:hover {
+        border-color: #FF5A00;
+        box-shadow: 0 5px 14px rgba(11, 19, 32, .08);
+    }
+
+    body.single-product .woocommerce-product-gallery .flex-control-thumbs li:hover img {
+        opacity: 1;
+    }
+}
+
+/* Mobile gallery */
+@media (max-width: 650px) {
+    body.single-product .woocommerce-product-gallery .flex-control-thumbs {
+        gap: 9px;
+    }
+
+    body.single-product .woocommerce-product-gallery .flex-control-thumbs li {
+        width: 62px !important;
     }
 }
