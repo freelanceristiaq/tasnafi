@@ -1446,3 +1446,50 @@ body.single-product .woocommerce-product-gallery .flex-control-thumbs li img.fle
         padding: 20px;
     }
 }
+
+
+
+/* TASNAFI — Premium section layout refinement */
+
+.single-product .tasnafi-product-highlights,
+.single-product .tasnafi-delivery-panel {
+    width: min(1100px, calc(100% - 40px));
+    max-width: 1100px;
+    box-sizing: border-box;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.single-product .tasnafi-product-highlights {
+    margin-top: 45px;
+    margin-bottom: 24px;
+    padding: 28px;
+    background: #fff7ef;
+    border: 1px solid #f1e8df;
+    border-radius: 18px;
+}
+
+.single-product .tasnafi-delivery-panel {
+    margin-top: 0;
+    margin-bottom: 55px;
+    padding: 30px;
+    background: #ffffff;
+    border: 1px solid #ececec;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(11, 19, 32, 0.04);
+}
+
+.single-product .tasnafi-highlight-item,
+.single-product .tasnafi-delivery-heading {
+    min-width: 0;
+}
+
+@media (max-width: 767px) {
+    .single-product .tasnafi-product-highlights,
+    .single-product .tasnafi-delivery-panel {
+        width: calc(100% - 30px);
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
