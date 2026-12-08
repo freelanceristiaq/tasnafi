@@ -197,3 +197,13 @@ function tasnafi_product_delivery_panel() {
 }
 add_action('woocommerce_after_single_product_summary', 'tasnafi_product_delivery_panel', 16);
 
+
+/* TASNAFI: Show more related products for carousel */
+function tasnafi_related_products_carousel_args($args) {
+    $args['posts_per_page'] = 8;
+    $args['columns'] = 4;
+    return $args;
+}
+add_filter('woocommerce_output_related_products_args', 'tasnafi_related_products_carousel_args');
+
+
