@@ -1790,3 +1790,70 @@ body.single-product .site-main .product.type-product > .related.products > ul.pr
     user-select: none;
 }
 
+
+
+/* TASNAFI FINAL FIX — PREVENT RELATED PRODUCTS WRAPPING */
+
+body.single-product .related.products ul.products,
+body.single-product section.related.products ul.products,
+body.single-product div.related.products ul.products {
+    display: flex !important;
+    flex-flow: row nowrap !important;
+    justify-content: flex-start !important;
+    align-items: stretch !important;
+    gap: 20px !important;
+
+    width: 100% !important;
+    max-width: 100% !important;
+
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+
+    padding: 8px 4px 20px !important;
+    margin: 0 !important;
+
+    scroll-behavior: smooth !important;
+    scroll-snap-type: x mandatory !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+}
+
+body.single-product .related.products ul.products::-webkit-scrollbar {
+    display: none !important;
+}
+
+body.single-product .related.products ul.products > li.product {
+    display: block !important;
+    float: none !important;
+    clear: none !important;
+
+    flex: 0 0 calc((100% - 60px) / 4) !important;
+    width: calc((100% - 60px) / 4) !important;
+    max-width: calc((100% - 60px) / 4) !important;
+    min-width: 0 !important;
+
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    scroll-snap-align: start !important;
+}
+
+@media (max-width: 900px) {
+    body.single-product .related.products ul.products > li.product {
+        flex-basis: calc((100% - 40px) / 3) !important;
+        width: calc((100% - 40px) / 3) !important;
+        max-width: calc((100% - 40px) / 3) !important;
+    }
+}
+
+@media (max-width: 600px) {
+    body.single-product .related.products ul.products {
+        gap: 14px !important;
+    }
+
+    body.single-product .related.products ul.products > li.product {
+        flex-basis: 78% !important;
+        width: 78% !important;
+        max-width: 78% !important;
+    }
+}
+
