@@ -3649,3 +3649,85 @@ body.single-product .tasnafi-product-sku strong {
 body.single-product .product_meta .sku_wrapper {
     display: none !important;
 }
+
+
+/* TASNAFI — Sale badge positioned on main image */
+
+body.single-product div.product {
+    position: relative !important;
+}
+
+body.single-product div.product > .onsale {
+    position: absolute !important;
+    top: 0 !important;
+    left: 88px !important; /* 76px thumbnail + 12px gap */
+    right: auto !important;
+    bottom: auto !important;
+    z-index: 30 !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: auto !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+
+    margin: 0 !important;
+    padding: 7px 14px !important;
+    border: 0 !important;
+    border-radius: 50px !important;
+
+    background: #FF5A00 !important;
+    color: #fff !important;
+    font-family: 'Nunito', sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    line-height: 1.3 !important;
+    white-space: nowrap !important;
+}
+
+/* Mobile thumbnail column is 58px + 8px gap */
+@media (max-width: 600px) {
+    body.single-product div.product > .onsale {
+        left: 66px !important;
+        top: 0 !important;
+        padding: 5px 10px !important;
+        font-size: 10px !important;
+    }
+}
+
+/* Hide duplicate WooCommerce product metadata */
+body.single-product .product_meta {
+    display: none !important;
+}
+
+
+/* TASNAFI — Premium product breadcrumb */
+
+body.single-product .woocommerce-breadcrumb {
+    width: min(100% - 40px, 1440px) !important;
+    margin: 0 auto 26px !important;
+    padding: 18px 0 12px !important;
+
+    color: #858B94 !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 13px !important;
+    line-height: 1.6 !important;
+}
+
+body.single-product .woocommerce-breadcrumb a {
+    color: #0B1320 !important;
+    text-decoration: none !important;
+    transition: color .2s ease !important;
+}
+
+body.single-product .woocommerce-breadcrumb a:hover {
+    color: #FF5A00 !important;
+}
+
+body.single-product .woocommerce-breadcrumb .breadcrumb-separator {
+    color: #B8BDC5 !important;
+    margin: 0 8px !important;
+}
