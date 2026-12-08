@@ -237,20 +237,32 @@ jQuery(function ($) {
                 });
 
                 if (type === 'color') {
-                    button.addClass('tasnafi-color-button');
+                    button.addClass('tasnafi-color-button tasnafi-color-image-button');
 
-                    const dot = $('<span>', {
-                        class: 'tasnafi-color-dot',
-                        'aria-hidden': 'true'
-                    }).css('--tasnafi-swatch-color', getColor(label, value));
+                    const attributeName = select.attr('name');
+                    const variations = form.data('product_variations') || [];
+                    const matchingVariation = variations.find(function (variation) {
+                        return variation.attributes && variation.attributes[attributeName] === value;
+                    });
+                    const variationImage = matchingVariation && matchingVariation.image
+                        ? (matchingVariation.image.thumb_src || matchingVariation.image.src)
+                        : '';
 
-                    button.append(dot);
-                    button.append(
-                        $('<span>', {
-                            class: 'tasnafi-option-label',
-                            text: label
-                        })
-                    );
+                    if (variationImage) {
+                        button.append($('<img>', {
+                            class: 'tasnafi-color-variation-image',
+                            src: variationImage,
+                            alt: label,
+                            loading: 'lazy'
+                        }));
+                    } else {
+                        const dot = $('<span>', {
+                            class: 'tasnafi-color-dot',
+                            'aria-hidden': 'true'
+                        }).css('--tasnafi-swatch-color', getColor(label, value));
+                        button.append(dot);
+                    }
+                    button.append($('<span>', { class: 'tasnafi-option-label', text: label }));
                 } else {
                     button.addClass('tasnafi-size-button').text(label);
                 }
@@ -299,3 +311,79 @@ jQuery(function ($) {
     });
 });
 
+
+
+
+/* =========================================================
+   TASNAFI — Local wishlist toggle
+   Stored in this browser only; no account sync is implied.
+========================================================= */
+(function () {
+    'use strict';
+
+    var storageKey = 'tasnafi_wishlist_v1';
+
+    function readWishlist() {
+        try {
+            var value = window.localStorage.getItem(storageKey);
+            var parsed = value ? JSON.parse(value) : [];
+            return Array.isArray(parsed) ? parsed.map(String) : [];
+        } catch (error) {
+            return [];
+        }
+    }
+
+    function writeWishlist(items) {
+        try {
+            window.localStorage.setItem(storageKey, JSON.stringify(items));
+        } catch (error) {
+            /* Storage may be unavailable in private browsing. */
+        }
+    }
+
+    function updateButton(button, selected) {
+        button.classList.toggle('is-saved', selected);
+        button.setAttribute('aria-pressed', selected ? 'true' : 'false');
+        button.setAttribute('aria-label', selected ? 'Remove from wishlist' : 'Add to wishlist');
+
+        var icon = button.querySelector('[aria-hidden="true"]');
+        var label = button.querySelector('.tasnafi-wishlist-label');
+
+        if (icon) icon.textContent = selected ? '♥' : '♡';
+        if (label) label.textContent = selected ? 'Saved' : 'Save';
+    }
+
+    document.addEventListener('click', function (event) {
+        var button = event.target.closest('.tasnafi-wishlist-button');
+        if (!button) return;
+
+        var productId = String(button.getAttribute('data-product-id') || '');
+        if (!productId) return;
+
+        var items = readWishlist();
+        var index = items.indexOf(productId);
+
+        if (index === -1) {
+            items.push(productId);
+        } else {
+            items.splice(index, 1);
+        }
+
+        writeWishlist(items);
+        updateButton(button, items.indexOf(productId) !== -1);
+    });
+
+    function initWishlist() {
+        var items = readWishlist();
+        document.querySelectorAll('.tasnafi-wishlist-button').forEach(function (button) {
+            var productId = String(button.getAttribute('data-product-id') || '');
+            updateButton(button, items.indexOf(productId) !== -1);
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initWishlist);
+    } else {
+        initWishlist();
+    }
+})();
