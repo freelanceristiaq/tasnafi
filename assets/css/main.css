@@ -3431,3 +3431,111 @@ body.single-product .woocommerce-product-gallery
         width: 76px !important;
     }
 }
+
+
+
+/* =====================================================
+   TASNAFI — FIX WOOCOMMERCE PRODUCT GALLERY THUMBNAILS
+   Scope: Single product gallery only
+===================================================== */
+
+body.single-product .woocommerce-product-gallery {
+    width: 100%;
+    max-width: 100%;
+}
+
+/* Thumbnail navigation row */
+body.single-product .woocommerce-product-gallery
+.flex-control-nav.flex-control-thumbs {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    gap: 12px !important;
+
+    width: 100% !important;
+    height: auto !important;
+    margin: 14px 0 0 !important;
+    padding: 0 !important;
+
+    overflow: visible !important;
+    list-style: none !important;
+}
+
+/* Individual thumbnail item */
+body.single-product .woocommerce-product-gallery
+.flex-control-nav.flex-control-thumbs li {
+    display: block !important;
+    flex: 0 0 74px !important;
+
+    width: 74px !important;
+    max-width: 74px !important;
+    min-width: 74px !important;
+    height: 74px !important;
+
+    float: none !important;
+    clear: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Thumbnail image */
+body.single-product .woocommerce-product-gallery
+.flex-control-nav.flex-control-thumbs li img {
+    display: block !important;
+
+    width: 74px !important;
+    max-width: 74px !important;
+    min-width: 74px !important;
+
+    height: 74px !important;
+    max-height: 74px !important;
+
+    object-fit: cover !important;
+    object-position: center !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    border: 1px solid #E7E9ED !important;
+    border-radius: 12px !important;
+
+    cursor: pointer !important;
+    box-sizing: border-box !important;
+    opacity: 0.65;
+    transition: opacity .2s ease, border-color .2s ease;
+}
+
+/* Active thumbnail */
+body.single-product .woocommerce-product-gallery
+.flex-control-nav.flex-control-thumbs li img.flex-active {
+    opacity: 1 !important;
+    border: 2px solid #FF5A00 !important;
+}
+
+/* Hover */
+body.single-product .woocommerce-product-gallery
+.flex-control-nav.flex-control-thumbs li img:hover {
+    opacity: 1 !important;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    body.single-product .woocommerce-product-gallery
+    .flex-control-nav.flex-control-thumbs {
+        gap: 8px !important;
+    }
+
+    body.single-product .woocommerce-product-gallery
+    .flex-control-nav.flex-control-thumbs li,
+    body.single-product .woocommerce-product-gallery
+    .flex-control-nav.flex-control-thumbs li img {
+        flex-basis: 62px !important;
+        width: 62px !important;
+        min-width: 62px !important;
+        max-width: 62px !important;
+        height: 62px !important;
+        max-height: 62px !important;
+    }
+}
