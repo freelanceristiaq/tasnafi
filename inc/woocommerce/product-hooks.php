@@ -56,7 +56,7 @@ function tasnafi_product_tab_labels($tabs) {
 add_filter('woocommerce_product_tabs', 'tasnafi_product_tab_labels', 30);
 
 
-<?php
+
 if (!defined('ABSPATH')) { exit; }
 
 /**
