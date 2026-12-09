@@ -1,3 +1,4 @@
+
 <?php
 if (!defined('ABSPATH')) { exit; }
 
@@ -8,7 +9,17 @@ if (!defined('ABSPATH')) { exit; }
 function tasnafi_assets() {
     wp_enqueue_style('tasnafi-fonts', 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Nunito:wght@400;500;600;700;800;900&display=swap', array(), null);
     wp_enqueue_style('tasnafi-style', get_stylesheet_uri(), array(), TASNAFI_VERSION);
-    wp_enqueue_style('tasnafi-main', get_template_directory_uri() . '/assets/css/main.css', array('tasnafi-style'), TASNAFI_VERSION);
+    $tasnafi_main_css_path = get_template_directory() . '/assets/css/main.css';
+    $tasnafi_main_css_version = file_exists($tasnafi_main_css_path)
+        ? (string) filemtime($tasnafi_main_css_path)
+        : TASNAFI_VERSION;
+
+    wp_enqueue_style(
+        'tasnafi-main',
+        get_template_directory_uri() . '/assets/css/main.css',
+        array('tasnafi-style'),
+        $tasnafi_main_css_version
+    );
     wp_enqueue_script('tasnafi-main', get_template_directory_uri() . '/assets/js/main.js', array('jquery'), TASNAFI_VERSION, true);
     wp_localize_script('tasnafi-main', 'tasnafiData', array('cartUrl' => function_exists('wc_get_cart_url') ? wc_get_cart_url() : '#'));
 }
