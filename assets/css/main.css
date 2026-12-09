@@ -3930,3 +3930,55 @@ body.tax-product_tag .woocommerce ul.products > li.product a.button:hover {
         font-size: 10px !important;
     }
 }
+
+
+
+/* =========================================
+   TASNAFI — WOOCOMMERCE SHOP GRID FIX
+========================================= */
+
+body.woocommerce-shop ul.products,
+body.post-type-archive-product ul.products,
+body.tax-product_cat ul.products,
+body.tax-product_tag ul.products {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 28px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+}
+
+body.woocommerce-shop ul.products li.product,
+body.post-type-archive-product ul.products li.product,
+body.tax-product_cat ul.products li.product,
+body.tax-product_tag ul.products li.product {
+    float: none !important;
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    clear: none !important;
+    min-width: 0 !important;
+}
+
+@media (max-width: 1024px) {
+    body.woocommerce-shop ul.products,
+    body.post-type-archive-product ul.products,
+    body.tax-product_cat ul.products,
+    body.tax-product_tag ul.products {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 22px !important;
+    }
+}
+
+@media (max-width: 640px) {
+    body.woocommerce-shop ul.products,
+    body.post-type-archive-product ul.products,
+    body.tax-product_cat ul.products,
+    body.tax-product_tag ul.products {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 14px !important;
+    }
+}
