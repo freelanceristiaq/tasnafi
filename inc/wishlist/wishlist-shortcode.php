@@ -33,6 +33,10 @@ function tasnafi_wishlist_shortcode() {
             echo '<ul class="products columns-3 tasnafi-wishlist-products">';
             while ($wishlist_query->have_posts()) {
                 $wishlist_query->the_post();
+                $product = wc_get_product(get_the_ID());
+                if (!$product || !$product->is_visible()) {
+                    continue;
+                }
                 wc_get_template_part('content', 'product');
             }
             echo '</ul>';
