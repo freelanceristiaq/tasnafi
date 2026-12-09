@@ -4024,3 +4024,48 @@ body.tax-product_tag ul.products {
         gap: 14px !important;
     }
 }
+
+/* =========================================
+   TASNAFI — SHOP PAGE CONTAINER ALIGNMENT
+========================================= */
+
+body.woocommerce-shop .site-main,
+body.post-type-archive-product .site-main,
+body.tax-product_cat .site-main,
+body.tax-product_tag .site-main {
+    width: 100%;
+    max-width: 1200px;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+    box-sizing: border-box;
+}
+
+/* Shop heading */
+body.woocommerce-shop .woocommerce-products-header,
+body.post-type-archive-product .woocommerce-products-header {
+    margin-bottom: 24px;
+}
+
+/* Product grid */
+body.woocommerce-shop ul.products,
+body.post-type-archive-product ul.products,
+body.tax-product_cat ul.products,
+body.tax-product_tag ul.products {
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    body.woocommerce-shop .site-main,
+    body.post-type-archive-product .site-main,
+    body.tax-product_cat .site-main,
+    body.tax-product_tag .site-main {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+    }
+}
