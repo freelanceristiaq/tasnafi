@@ -3933,252 +3933,311 @@ body.tax-product_tag .woocommerce ul.products > li.product a.button:hover {
 
 
 
-/* =========================================
-   TASNAFI — WOOCOMMERCE SHOP GRID FIX
-========================================= */
 
-body.woocommerce-shop ul.products,
-body.post-type-archive-product ul.products,
-body.tax-product_cat ul.products,
-body.tax-product_tag ul.products {
-    display: grid !important;
-    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-    gap: 28px !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    list-style: none !important;
-}
 
-body.woocommerce-shop ul.products li.product,
-body.post-type-archive-product ul.products li.product,
-body.tax-product_cat ul.products li.product,
-body.tax-product_tag ul.products li.product {
-    float: none !important;
-    width: auto !important;
-    max-width: none !important;
-    margin: 0 !important;
-    clear: none !important;
-    min-width: 0 !important;
-}
-
-@media (max-width: 1024px) {
-    body.woocommerce-shop ul.products,
-    body.post-type-archive-product ul.products,
-    body.tax-product_cat ul.products,
-    body.tax-product_tag ul.products {
-        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-        gap: 22px !important;
-    }
-}
-
-@media (max-width: 640px) {
-    body.woocommerce-shop ul.products,
-    body.post-type-archive-product ul.products,
-    body.tax-product_cat ul.products,
-    body.tax-product_tag ul.products {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 14px !important;
-    }
-}
-
-/* TASNAFI SHOP — REMOVE EMPTY GRID COLUMN */
-
-body.woocommerce-shop ul.products::before,
-body.woocommerce-shop ul.products::after,
-body.post-type-archive-product ul.products::before,
-body.post-type-archive-product ul.products::after,
-body.tax-product_cat ul.products::before,
-body.tax-product_cat ul.products::after,
-body.tax-product_tag ul.products::before,
-body.tax-product_tag ul.products::after {
-    content: none !important;
-    display: none !important;
-}
-
-body.woocommerce-shop ul.products,
-body.post-type-archive-product ul.products,
-body.tax-product_cat ul.products,
-body.tax-product_tag ul.products {
-    display: grid !important;
-    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-    gap: 28px !important;
-}
-
-@media (max-width: 1024px) {
-    body.woocommerce-shop ul.products,
-    body.post-type-archive-product ul.products,
-    body.tax-product_cat ul.products,
-    body.tax-product_tag ul.products {
-        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    }
-}
-
-@media (max-width: 640px) {
-    body.woocommerce-shop ul.products,
-    body.post-type-archive-product ul.products,
-    body.tax-product_cat ul.products,
-    body.tax-product_tag ul.products {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 14px !important;
-    }
-}
-
-/* =========================================
-   TASNAFI — SHOP PAGE CONTAINER ALIGNMENT
-========================================= */
-
-body.woocommerce-shop .site-main,
-body.post-type-archive-product .site-main,
-body.tax-product_cat .site-main,
-body.tax-product_tag .site-main {
-    width: 100%;
-    max-width: 1200px;
-    margin-left: auto !important;
-    margin-right: auto !important;
-    padding-left: 24px !important;
-    padding-right: 24px !important;
-    box-sizing: border-box;
-}
-
-/* Shop heading */
-body.woocommerce-shop .woocommerce-products-header,
-body.post-type-archive-product .woocommerce-products-header {
-    margin-bottom: 24px;
-}
-
-/* Product grid */
-body.woocommerce-shop ul.products,
-body.post-type-archive-product ul.products,
-body.tax-product_cat ul.products,
-body.tax-product_tag ul.products {
-    width: 100% !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-    box-sizing: border-box;
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-    body.woocommerce-shop .site-main,
-    body.post-type-archive-product .site-main,
-    body.tax-product_cat .site-main,
-    body.tax-product_tag .site-main {
-        padding-left: 16px !important;
-        padding-right: 16px !important;
-    }
-}
-
-/* ==========================================
-   TASNAFI — MATCH SHOP WIDTH WITH HEADER
-   Header container: 1120px
-========================================== */
+/* ==========================================================
+   TASNAFI — FINAL SHOP ARCHIVE ALIGNMENT
+   Match the 1120px shared site container used by the header.
+========================================================== */
 
 body.woocommerce-shop,
 body.post-type-archive-product,
 body.tax-product_cat,
 body.tax-product_tag {
-    --tasnafi-content-width: 1120px;
-    --tasnafi-content-gutter: 24px;
+    --tasnafi-shop-width: 1120px;
+    --tasnafi-shop-gutter: 24px;
 }
 
-/* Shop heading */
+/* Shop title */
 body.woocommerce-shop > h1,
 body.post-type-archive-product > h1,
 body.tax-product_cat > h1,
-body.tax-product_tag > h1 {
-    width: calc(100% - 48px);
-    max-width: var(--tasnafi-content-width);
-    margin: 24px auto 20px !important;
-    box-sizing: border-box;
+body.tax-product_tag > h1,
+body.woocommerce-shop > .page-title,
+body.post-type-archive-product > .page-title,
+body.tax-product_cat > .page-title,
+body.tax-product_tag > .page-title {
+    width: min(var(--tasnafi-shop-width), calc(100% - 48px)) !important;
+    max-width: var(--tasnafi-shop-width) !important;
+    margin: 24px auto 18px !important;
+    padding: 0 !important;
+    float: none !important;
+    box-sizing: border-box !important;
 }
 
-/* Result count */
+/* Result count and sorting share one centered 1120px row.
+   Both are direct BODY children in the current archive markup. */
 body.woocommerce-shop > .woocommerce-result-count,
 body.post-type-archive-product > .woocommerce-result-count,
 body.tax-product_cat > .woocommerce-result-count,
 body.tax-product_tag > .woocommerce-result-count {
-    width: calc(100% - 48px);
-    max-width: var(--tasnafi-content-width);
-    margin: 0 auto 24px !important;
-    float: none !important;
-    box-sizing: border-box;
+    float: left !important;
+    width: min(50%, 560px) !important;
+    max-width: 560px !important;
+    margin: 0 0 22px max(24px, calc((100% - var(--tasnafi-shop-width)) / 2)) !important;
+    padding: 8px 0 !important;
+    box-sizing: border-box !important;
 }
 
-/* Sorting */
 body.woocommerce-shop > .woocommerce-ordering,
 body.post-type-archive-product > .woocommerce-ordering,
 body.tax-product_cat > .woocommerce-ordering,
 body.tax-product_tag > .woocommerce-ordering {
-    width: calc(100% - 48px);
-    max-width: var(--tasnafi-content-width);
-    margin: 0 auto 24px !important;
-    float: none !important;
-    display: flex;
-    justify-content: flex-end;
-    box-sizing: border-box;
+    float: right !important;
+    width: min(50%, 560px) !important;
+    max-width: 560px !important;
+    margin: 0 max(24px, calc((100% - var(--tasnafi-shop-width)) / 2)) 22px 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    justify-content: flex-end !important;
+    box-sizing: border-box !important;
 }
 
 body.woocommerce-shop > .woocommerce-ordering select,
-body.post-type-archive-product > .woocommerce-ordering select {
-    max-width: 190px;
+body.post-type-archive-product > .woocommerce-ordering select,
+body.tax-product_cat > .woocommerce-ordering select,
+body.tax-product_tag > .woocommerce-ordering select {
+    width: 190px !important;
+    max-width: 100% !important;
 }
 
-/* Product Grid */
+/* Product grid: same centered width as header */
 body.woocommerce-shop > ul.products,
 body.post-type-archive-product > ul.products,
 body.tax-product_cat > ul.products,
 body.tax-product_tag > ul.products {
-    width: calc(100% - 48px) !important;
-    max-width: var(--tasnafi-content-width) !important;
-    margin: 0 auto 48px !important;
-    padding: 0 !important;
-    box-sizing: border-box !important;
+    clear: both !important;
     display: grid !important;
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
     gap: 28px 24px !important;
+    width: min(var(--tasnafi-shop-width), calc(100% - 48px)) !important;
+    max-width: var(--tasnafi-shop-width) !important;
+    margin: 0 auto 48px !important;
+    padding: 0 !important;
+    float: none !important;
+    box-sizing: border-box !important;
+    list-style: none !important;
 }
 
-/* Product cards */
+body.woocommerce-shop > ul.products::before,
+body.woocommerce-shop > ul.products::after,
+body.post-type-archive-product > ul.products::before,
+body.post-type-archive-product > ul.products::after,
+body.tax-product_cat > ul.products::before,
+body.tax-product_cat > ul.products::after,
+body.tax-product_tag > ul.products::before,
+body.tax-product_tag > ul.products::after {
+    content: none !important;
+    display: none !important;
+}
+
 body.woocommerce-shop > ul.products > li.product,
 body.post-type-archive-product > ul.products > li.product,
 body.tax-product_cat > ul.products > li.product,
 body.tax-product_tag > ul.products > li.product {
     width: auto !important;
-    max-width: none !important;
-    float: none !important;
-    margin: 0 !important;
     min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    float: none !important;
     clear: none !important;
+    box-sizing: border-box !important;
 }
 
-/* Remove WooCommerce clearfix */
-body.woocommerce-shop > ul.products::before,
-body.woocommerce-shop > ul.products::after,
-body.post-type-archive-product > ul.products::before,
-body.post-type-archive-product > ul.products::after {
-    display: none !important;
-    content: none !important;
-}
-
-/* Tablet */
 @media (max-width: 1024px) {
     body.woocommerce-shop > ul.products,
     body.post-type-archive-product > ul.products,
     body.tax-product_cat > ul.products,
     body.tax-product_tag > ul.products {
         grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 22px 18px !important;
     }
 }
 
-/* Mobile */
-@media (max-width: 640px) {
+@media (max-width: 767px) {
+    body.woocommerce-shop > h1,
+    body.post-type-archive-product > h1,
+    body.tax-product_cat > h1,
+    body.tax-product_tag > h1,
+    body.woocommerce-shop > .page-title,
+    body.post-type-archive-product > .page-title,
+    body.tax-product_cat > .page-title,
+    body.tax-product_tag > .page-title {
+        width: calc(100% - 32px) !important;
+        margin-top: 20px !important;
+    }
+
+    body.woocommerce-shop > .woocommerce-result-count,
+    body.post-type-archive-product > .woocommerce-result-count,
+    body.tax-product_cat > .woocommerce-result-count,
+    body.tax-product_tag > .woocommerce-result-count {
+        width: calc(50% - 16px) !important;
+        margin-left: 16px !important;
+        font-size: 12px !important;
+    }
+
+    body.woocommerce-shop > .woocommerce-ordering,
+    body.post-type-archive-product > .woocommerce-ordering,
+    body.tax-product_cat > .woocommerce-ordering,
+    body.tax-product_tag > .woocommerce-ordering {
+        width: calc(50% - 16px) !important;
+        margin-right: 16px !important;
+    }
+
     body.woocommerce-shop > ul.products,
     body.post-type-archive-product > ul.products,
     body.tax-product_cat > ul.products,
     body.tax-product_tag > ul.products {
+        width: calc(100% - 32px) !important;
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 20px 12px !important;
+        gap: 18px 12px !important;
+        margin-bottom: 36px !important;
+    }
+}
+
+/* ================================================
+   TASNAFI — SHOP CARD SALE + WISHLIST ALIGNMENT
+   Sale badge: top-left | Wishlist: top-right
+================================================ */
+body.woocommerce-shop ul.products > li.product,
+body.post-type-archive-product ul.products > li.product,
+body.tax-product_cat ul.products > li.product,
+body.tax-product_tag ul.products > li.product {
+    position: relative !important;
+}
+
+/* Keep the sale pill anchored to the card's left edge. */
+body.woocommerce-shop ul.products > li.product > .onsale,
+body.post-type-archive-product ul.products > li.product > .onsale,
+body.tax-product_cat ul.products > li.product > .onsale,
+body.tax-product_tag ul.products > li.product > .onsale,
+body.woocommerce-shop ul.products > li.product .woocommerce-LoopProduct-link > .onsale,
+body.post-type-archive-product ul.products > li.product .woocommerce-LoopProduct-link > .onsale,
+body.tax-product_cat ul.products > li.product .woocommerce-LoopProduct-link > .onsale,
+body.tax-product_tag ul.products > li.product .woocommerce-LoopProduct-link > .onsale {
+    position: absolute !important;
+    top: 12px !important;
+    left: 12px !important;
+    right: auto !important;
+    bottom: auto !important;
+    z-index: 8 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: auto !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 6px 10px !important;
+    border: 0 !important;
+    border-radius: 999px !important;
+    background: #FF5A00 !important;
+    color: #fff !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    transform: none !important;
+}
+
+/* Wishlist wrapper is positioned independently from the sale pill. */
+body.woocommerce-shop ul.products > li.product > .tasnafi-wp-wishlist,
+body.post-type-archive-product ul.products > li.product > .tasnafi-wp-wishlist,
+body.tax-product_cat ul.products > li.product > .tasnafi-wp-wishlist,
+body.tax-product_tag ul.products > li.product > .tasnafi-wp-wishlist {
+    position: absolute !important;
+    top: 12px !important;
+    right: 12px !important;
+    left: auto !important;
+    bottom: auto !important;
+    z-index: 9 !important;
+    width: 38px !important;
+    height: 38px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: transparent !important;
+    border: 0 !important;
+    transform: none !important;
+}
+
+/* Button inside wrapper, and themes that output the button directly. */
+body.woocommerce-shop ul.products > li.product .tasnafi-wp-wishlist .tasnafi-wishlist-button,
+body.post-type-archive-product ul.products > li.product .tasnafi-wp-wishlist .tasnafi-wishlist-button,
+body.tax-product_cat ul.products > li.product .tasnafi-wp-wishlist .tasnafi-wishlist-button,
+body.tax-product_tag ul.products > li.product .tasnafi-wp-wishlist .tasnafi-wishlist-button,
+body.woocommerce-shop ul.products > li.product > .tasnafi-wishlist-button,
+body.post-type-archive-product ul.products > li.product > .tasnafi-wishlist-button,
+body.tax-product_cat ul.products > li.product > .tasnafi-wishlist-button,
+body.tax-product_tag ul.products > li.product > .tasnafi-wishlist-button {
+    position: static !important;
+    inset: auto !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 38px !important;
+    width: 38px !important;
+    min-width: 38px !important;
+    max-width: 38px !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 1px solid #E7E9ED !important;
+    border-radius: 50% !important;
+    background: #fff !important;
+    color: #0B1320 !important;
+    box-shadow: 0 3px 12px rgba(11, 19, 32, .12) !important;
+    line-height: 1 !important;
+    font-size: 20px !important;
+    cursor: pointer !important;
+    transform: none !important;
+}
+
+body.woocommerce-shop ul.products > li.product .tasnafi-wishlist-button:hover,
+body.post-type-archive-product ul.products > li.product .tasnafi-wishlist-button:hover,
+body.tax-product_cat ul.products > li.product .tasnafi-wishlist-button:hover,
+body.tax-product_tag ul.products > li.product .tasnafi-wishlist-button:hover,
+body.woocommerce-shop ul.products > li.product .tasnafi-wishlist-button.is-saved,
+body.post-type-archive-product ul.products > li.product .tasnafi-wishlist-button.is-saved,
+body.tax-product_cat ul.products > li.product .tasnafi-wishlist-button.is-saved,
+body.tax-product_tag ul.products > li.product .tasnafi-wishlist-button.is-saved {
+    border-color: #FF5A00 !important;
+    color: #FF5A00 !important;
+    background: #fff7f2 !important;
+}
+
+@media (max-width: 767px) {
+    body.woocommerce-shop ul.products > li.product > .tasnafi-wp-wishlist,
+    body.post-type-archive-product ul.products > li.product > .tasnafi-wp-wishlist,
+    body.tax-product_cat ul.products > li.product > .tasnafi-wp-wishlist,
+    body.tax-product_tag ul.products > li.product > .tasnafi-wp-wishlist {
+        top: 8px !important;
+        right: 8px !important;
+        width: 34px !important;
+        height: 34px !important;
+    }
+
+    body.woocommerce-shop ul.products > li.product > .onsale,
+    body.post-type-archive-product ul.products > li.product > .onsale,
+    body.tax-product_cat ul.products > li.product > .onsale,
+    body.tax-product_tag ul.products > li.product > .onsale {
+        top: 8px !important;
+        left: 8px !important;
+    }
+
+    body.woocommerce-shop ul.products > li.product .tasnafi-wishlist-button,
+    body.post-type-archive-product ul.products > li.product .tasnafi-wishlist-button,
+    body.tax-product_cat ul.products > li.product .tasnafi-wishlist-button,
+    body.tax-product_tag ul.products > li.product .tasnafi-wishlist-button {
+        flex-basis: 34px !important;
+        width: 34px !important;
+        min-width: 34px !important;
+        max-width: 34px !important;
+        height: 34px !important;
+        min-height: 34px !important;
+        font-size: 18px !important;
     }
 }
