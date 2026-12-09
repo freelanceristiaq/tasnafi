@@ -14,6 +14,7 @@ $tasnafi_includes = array(
     '/inc/setup/customizer.php',
     '/inc/setup/enqueue.php',
     '/inc/woocommerce/cart-functions.php',
+    '/inc/woocommerce/cart-checkout.php',
     '/inc/woocommerce/product-layout.php',
     '/inc/woocommerce/product-hooks.php',
     '/inc/woocommerce/product-presentation.php',
@@ -29,7 +30,6 @@ foreach ($tasnafi_includes as $tasnafi_file) {
     if (is_readable($tasnafi_path)) {
         require_once $tasnafi_path;
     } else {
-        // Log missing files for administrators without exposing paths to visitors.
         if (defined('WP_DEBUG') && WP_DEBUG) {
             error_log('TASNAFI: Missing theme include: ' . $tasnafi_file);
         }
