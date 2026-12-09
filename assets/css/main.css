@@ -4069,3 +4069,116 @@ body.tax-product_tag ul.products {
         padding-right: 16px !important;
     }
 }
+
+/* ==========================================
+   TASNAFI — MATCH SHOP WIDTH WITH HEADER
+   Header container: 1120px
+========================================== */
+
+body.woocommerce-shop,
+body.post-type-archive-product,
+body.tax-product_cat,
+body.tax-product_tag {
+    --tasnafi-content-width: 1120px;
+    --tasnafi-content-gutter: 24px;
+}
+
+/* Shop heading */
+body.woocommerce-shop > h1,
+body.post-type-archive-product > h1,
+body.tax-product_cat > h1,
+body.tax-product_tag > h1 {
+    width: calc(100% - 48px);
+    max-width: var(--tasnafi-content-width);
+    margin: 24px auto 20px !important;
+    box-sizing: border-box;
+}
+
+/* Result count */
+body.woocommerce-shop > .woocommerce-result-count,
+body.post-type-archive-product > .woocommerce-result-count,
+body.tax-product_cat > .woocommerce-result-count,
+body.tax-product_tag > .woocommerce-result-count {
+    width: calc(100% - 48px);
+    max-width: var(--tasnafi-content-width);
+    margin: 0 auto 24px !important;
+    float: none !important;
+    box-sizing: border-box;
+}
+
+/* Sorting */
+body.woocommerce-shop > .woocommerce-ordering,
+body.post-type-archive-product > .woocommerce-ordering,
+body.tax-product_cat > .woocommerce-ordering,
+body.tax-product_tag > .woocommerce-ordering {
+    width: calc(100% - 48px);
+    max-width: var(--tasnafi-content-width);
+    margin: 0 auto 24px !important;
+    float: none !important;
+    display: flex;
+    justify-content: flex-end;
+    box-sizing: border-box;
+}
+
+body.woocommerce-shop > .woocommerce-ordering select,
+body.post-type-archive-product > .woocommerce-ordering select {
+    max-width: 190px;
+}
+
+/* Product Grid */
+body.woocommerce-shop > ul.products,
+body.post-type-archive-product > ul.products,
+body.tax-product_cat > ul.products,
+body.tax-product_tag > ul.products {
+    width: calc(100% - 48px) !important;
+    max-width: var(--tasnafi-content-width) !important;
+    margin: 0 auto 48px !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 28px 24px !important;
+}
+
+/* Product cards */
+body.woocommerce-shop > ul.products > li.product,
+body.post-type-archive-product > ul.products > li.product,
+body.tax-product_cat > ul.products > li.product,
+body.tax-product_tag > ul.products > li.product {
+    width: auto !important;
+    max-width: none !important;
+    float: none !important;
+    margin: 0 !important;
+    min-width: 0 !important;
+    clear: none !important;
+}
+
+/* Remove WooCommerce clearfix */
+body.woocommerce-shop > ul.products::before,
+body.woocommerce-shop > ul.products::after,
+body.post-type-archive-product > ul.products::before,
+body.post-type-archive-product > ul.products::after {
+    display: none !important;
+    content: none !important;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+    body.woocommerce-shop > ul.products,
+    body.post-type-archive-product > ul.products,
+    body.tax-product_cat > ul.products,
+    body.tax-product_tag > ul.products {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+    body.woocommerce-shop > ul.products,
+    body.post-type-archive-product > ul.products,
+    body.tax-product_cat > ul.products,
+    body.tax-product_tag > ul.products {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 20px 12px !important;
+    }
+}
