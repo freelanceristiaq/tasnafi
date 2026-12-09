@@ -1,0 +1,261 @@
+/* TASNAFI Phase 3 — Cart & Checkout */
+:root {
+    --tasnafi-ink: #0b1320;
+    --tasnafi-orange: #ff5a00;
+    --tasnafi-cream: #fff7ef;
+    --tasnafi-border: #e7e9ed;
+    --tasnafi-muted: #69717d;
+}
+
+body.woocommerce-cart .woocommerce,
+body.woocommerce-checkout .woocommerce {
+    color: var(--tasnafi-ink);
+}
+
+body.woocommerce-cart table.shop_table,
+body.woocommerce-checkout table.shop_table {
+    border: 1px solid var(--tasnafi-border);
+    border-radius: 16px;
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+    background: #fff;
+}
+
+body.woocommerce-cart table.shop_table th,
+body.woocommerce-cart table.shop_table td,
+body.woocommerce-checkout table.shop_table th,
+body.woocommerce-checkout table.shop_table td {
+    padding: 16px;
+    border-color: var(--tasnafi-border);
+    vertical-align: middle;
+}
+
+body.woocommerce-cart table.shop_table thead th,
+body.woocommerce-checkout table.shop_table thead th {
+    background: var(--tasnafi-cream);
+    color: var(--tasnafi-ink);
+    font-weight: 800;
+}
+
+body.woocommerce-cart .product-name a,
+body.woocommerce-checkout .woocommerce-checkout-review-order-table .product-name {
+    color: var(--tasnafi-ink);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+body.woocommerce-cart .product-name a:hover {
+    color: var(--tasnafi-orange);
+}
+
+body.woocommerce-cart .product-thumbnail img {
+    width: 88px;
+    height: 88px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+body.woocommerce-cart .quantity {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px;
+    border: 1px solid var(--tasnafi-border);
+    border-radius: 999px;
+    background: #fff;
+}
+
+body.woocommerce-cart .quantity .qty {
+    width: 42px;
+    min-width: 42px;
+    padding: 7px 2px;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    text-align: center;
+    color: var(--tasnafi-ink);
+    font-weight: 700;
+}
+
+.tasnafi-qty-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--tasnafi-cream);
+    color: var(--tasnafi-ink);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease;
+}
+
+.tasnafi-qty-button:hover {
+    background: var(--tasnafi-orange);
+    color: #fff;
+}
+
+body.woocommerce-cart a.remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    color: #b42318 !important;
+    background: #fff1ef;
+    text-decoration: none;
+}
+
+body.woocommerce-cart a.remove:hover {
+    color: #fff !important;
+    background: #b42318;
+}
+
+body.woocommerce-cart .coupon {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+body.woocommerce-cart .coupon input.input-text,
+body.woocommerce-checkout input.input-text,
+body.woocommerce-checkout textarea,
+body.woocommerce-checkout select,
+body.woocommerce-checkout .select2-container .select2-selection--single {
+    min-height: 46px;
+    border: 1px solid var(--tasnafi-border);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--tasnafi-ink);
+}
+
+body.woocommerce-checkout .form-row {
+    margin-bottom: 16px;
+}
+
+body.woocommerce-checkout .form-row label {
+    margin-bottom: 7px;
+    color: var(--tasnafi-ink);
+    font-weight: 700;
+}
+
+body.woocommerce-cart .cart_totals,
+body.woocommerce-checkout #order_review,
+body.woocommerce-checkout #customer_details {
+    padding: 22px;
+    border: 1px solid var(--tasnafi-border);
+    border-radius: 16px;
+    background: #fff;
+}
+
+body.woocommerce-cart .cart_totals h2,
+body.woocommerce-checkout #order_review_heading {
+    color: var(--tasnafi-ink);
+    font-weight: 900;
+}
+
+body.woocommerce-cart .wc-proceed-to-checkout a.checkout-button,
+body.woocommerce-checkout #place_order,
+body.woocommerce-cart button[name="update_cart"],
+body.woocommerce-cart .coupon button {
+    min-height: 48px;
+    padding: 12px 22px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--tasnafi-orange);
+    color: #fff;
+    font-weight: 800;
+    transition: transform .2s ease, background .2s ease;
+}
+
+body.woocommerce-cart .wc-proceed-to-checkout a.checkout-button:hover,
+body.woocommerce-checkout #place_order:hover,
+body.woocommerce-cart button[name="update_cart"]:hover,
+body.woocommerce-cart .coupon button:hover {
+    background: #e64f00;
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+.tasnafi-checkout-reassurance {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 0 0 18px;
+    padding: 16px;
+    border: 1px solid #f4c8b2;
+    border-radius: 12px;
+    background: var(--tasnafi-cream);
+}
+
+.tasnafi-checkout-reassurance-icon {
+    display: inline-flex;
+    flex: 0 0 28px;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--tasnafi-orange);
+    color: #fff;
+    font-weight: 900;
+}
+
+.tasnafi-checkout-reassurance strong {
+    display: block;
+    margin-bottom: 3px;
+    color: var(--tasnafi-ink);
+}
+
+.tasnafi-checkout-reassurance p {
+    margin: 0;
+    color: var(--tasnafi-muted);
+    font-size: 14px;
+}
+
+body.woocommerce-checkout #payment {
+    border-radius: 14px;
+    background: var(--tasnafi-cream);
+}
+
+body.woocommerce-checkout #payment ul.payment_methods {
+    border-color: var(--tasnafi-border);
+}
+
+@media (max-width: 767px) {
+    body.woocommerce-cart table.shop_table_responsive tr td {
+        padding: 12px;
+    }
+
+    body.woocommerce-cart .product-thumbnail img {
+        width: 68px;
+        height: 68px;
+    }
+
+    body.woocommerce-cart .coupon {
+        width: 100%;
+    }
+
+    body.woocommerce-cart .coupon input.input-text {
+        flex: 1 1 140px;
+        width: auto;
+    }
+
+    body.woocommerce-cart .cart_totals,
+    body.woocommerce-checkout #order_review,
+    body.woocommerce-checkout #customer_details {
+        padding: 16px;
+    }
+
+    body.woocommerce-cart .wc-proceed-to-checkout a.checkout-button,
+    body.woocommerce-checkout #place_order {
+        width: 100%;
+        text-align: center;
+    }
+}
