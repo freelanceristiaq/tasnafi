@@ -18,6 +18,10 @@ $tasnafi_includes = array(
     '/inc/woocommerce/product-hooks.php',
     '/inc/woocommerce/product-presentation.php',
     '/inc/helpers/template-functions.php',
+    '/inc/wishlist/wishlist-functions.php',
+    '/inc/wishlist/wishlist-ajax.php',
+    '/inc/wishlist/wishlist-shortcode.php',
+    '/inc/wishlist/wishlist-hooks.php',
 );
 
 foreach ($tasnafi_includes as $tasnafi_file) {
