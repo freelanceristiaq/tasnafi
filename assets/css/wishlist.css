@@ -1,1 +1,64 @@
 
+/* TASNAFI native wishlist */
+.tasnafi-wishlist-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 9px 14px;
+    border: 1px solid #e7e9ed;
+    border-radius: 999px;
+    background: #fff7ef;
+    color: #0b1320;
+    font: inherit;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
+}
+.tasnafi-wishlist-button:hover,
+.tasnafi-wishlist-button.is-active {
+    border-color: #ff5a00;
+    color: #ff5a00;
+}
+.tasnafi-wishlist-button.is-loading { opacity: .6; cursor: wait; }
+.tasnafi-wishlist-heart { font-size: 20px; line-height: 1; }
+.tasnafi-loop-wishlist {
+    position: absolute;
+    z-index: 3;
+    top: 12px;
+    right: 12px;
+}
+.tasnafi-loop-wishlist .tasnafi-wishlist-button {
+    width: 40px;
+    height: 40px;
+    min-height: 40px;
+    padding: 0;
+    background: #fff;
+    box-shadow: 0 3px 14px rgba(11,19,32,.08);
+}
+.tasnafi-wishlist-page { margin: 28px 0 56px; }
+.tasnafi-wishlist-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+.tasnafi-wishlist-heading h2 { margin: 0; color: #0b1320; }
+.tasnafi-wishlist-page-count { color: #69717d; font-size: 14px; }
+.tasnafi-wishlist-empty {
+    padding: 64px 20px;
+    text-align: center;
+    border: 1px solid #e7e9ed;
+    border-radius: 18px;
+    background: #fff7ef;
+}
+.tasnafi-wishlist-empty-heart { display: block; color: #ff5a00; font-size: 48px; line-height: 1; }
+.tasnafi-wishlist-empty h3 { margin: 16px 0 8px; color: #0b1320; }
+.tasnafi-wishlist-empty p { color: #69717d; margin: 0 0 20px; }
+.header-wishlist-link { position: relative; }
+.header-wishlist-link .header-count { min-width: 18px; }
+@media (max-width: 600px) {
+    .tasnafi-wishlist-heading { align-items: flex-start; }
+    .tasnafi-wishlist-empty { padding: 44px 16px; }
+}
