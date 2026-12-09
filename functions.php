@@ -512,7 +512,7 @@ add_action(
 );
 
 
-<?php
+
 
 if (!defined('ABSPATH')) {
     exit;
