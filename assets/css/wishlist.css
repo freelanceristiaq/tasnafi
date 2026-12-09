@@ -1,4 +1,4 @@
-/* TASNAFI native wishlist */
+/* TASNAFI native wishlist controls */
 .tasnafi-wishlist-button {
     display: inline-flex;
     align-items: center;
@@ -22,18 +22,27 @@
 .tasnafi-wishlist-button.is-loading { opacity: .6; cursor: wait; }
 .tasnafi-wishlist-heart { font-size: 20px; line-height: 1; }
 .tasnafi-loop-wishlist {
-    position: absolute;
-    z-index: 3;
-    top: 12px;
-    right: 12px;
+    position: absolute !important;
+    z-index: 6 !important;
+    top: 12px !important;
+    right: 12px !important;
+    left: auto !important;
 }
 .tasnafi-loop-wishlist .tasnafi-wishlist-button {
     width: 40px;
     height: 40px;
     min-height: 40px;
     padding: 0;
+    border: 0;
+    border-radius: 50%;
     background: #fff;
-    box-shadow: 0 3px 14px rgba(11,19,32,.08);
+    color: #0b1320;
+    box-shadow: 0 3px 14px rgba(11,19,32,.10);
+}
+.tasnafi-loop-wishlist .tasnafi-wishlist-button:hover,
+.tasnafi-loop-wishlist .tasnafi-wishlist-button.is-active {
+    background: #fff;
+    color: #ff5a00;
 }
 .tasnafi-wishlist-page { margin: 28px 0 56px; }
 .tasnafi-wishlist-heading {
@@ -57,45 +66,151 @@
 .tasnafi-wishlist-empty p { color: #69717d; margin: 0 0 20px; }
 .header-wishlist-link { position: relative; }
 .header-wishlist-link .header-count { min-width: 18px; }
-@media (max-width: 600px) {
-    .tasnafi-wishlist-heading { align-items: flex-start; }
-    .tasnafi-wishlist-empty { padding: 44px 16px; }
-}
 
-/* Keep the Sale badge on the left and the wishlist heart on the right. */
-.woocommerce ul.products li.product {
-    position: relative;
+/* Wishlist page: match TASNAFI's premium product cards */
+.tasnafi-wishlist-page ul.tasnafi-wishlist-products {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px !important;
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
 }
-.woocommerce ul.products li.product .onsale,
-.favorites-section .woocommerce ul.products li.product .onsale {
+.tasnafi-wishlist-page ul.tasnafi-wishlist-products li.product {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column;
+    float: none !important;
+    width: auto !important;
+    min-width: 0;
+    margin: 0 !important;
+    padding: 0 0 16px !important;
+    overflow: hidden;
+    border: 1px solid #e7e9ed;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 4px 16px rgba(11,19,32,.045);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+.tasnafi-wishlist-page ul.tasnafi-wishlist-products li.product:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 26px rgba(11,19,32,.09);
+}
+.tasnafi-wishlist-page ul.tasnafi-wishlist-products li.product a img {
+    display: block !important;
+    width: 100% !important;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    margin: 0 0 14px !important;
+    border-radius: 0 !important;
+}
+.tasnafi-wishlist-page ul.tasnafi-wishlist-products li.product .woocommerce-loop-product__link {
+    display: block;
+    color: #0b1320;
+    text-decoration: none !important;
+}
+.tasnafi-wishlist-page ul.tasnafi-wishlist-products li.product .woocommerce-loop-product__title {
+    padding: 0 15px !important;
+    margin: 0 0 8px !important;
+    color: #0b1320 !important;
+    font-size: 16px !important;
+    line-height: 1.4;
+    font-weight: 800 !important;
+    text-decoration: none !important;
+}
+.tasnafi-wishlist-page ul.tasnafi-wishlist-products li.product .price {
+    display: block;
+    padding: 0 15px;
+    margin: 0 0 14px !important;
+    color: #ff5a00 !important;
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none !important;
+}
+.tasnafi-wishlist-page ul.tasnafi-wishlist-products li.product .price del {
+    color: #9aa0a8 !important;
+    opacity: 1;
+    margin-right: 5px;
+}
+.tasnafi-wishlist-page ul.tasnafi-wishlist-products li.product .price ins {
+    color: #ff5a00 !important;
+    text-decoration: none;
+}
+.tasnafi-wishlist-page ul.tasnafi-wishlist-products li.product .button,
+.tasnafi-wishlist-page ul.tasnafi-wishlist-products li.product a.add_to_cart_button,
+.tasnafi-wishlist-page ul.tasnafi-wishlist-products li.product a.product_type_variable {
+    align-self: flex-start;
+    margin: auto 15px 0 !important;
+    padding: 11px 18px !important;
+    border: 0 !important;
+    border-radius: 999px !important;
+    background: #0b1320 !important;
+    color: #fff !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    line-height: 1.2;
+    text-decoration: none !important;
+}
+.tasnafi-wishlist-page ul.tasnafi-wishlist-products li.product .button:hover {
+    background: #ff5a00 !important;
+    color: #fff !important;
+}
+.tasnafi-wishlist-page ul.tasnafi-wishlist-products li.product .onsale {
+    position: absolute !important;
     top: 12px !important;
     left: 12px !important;
     right: auto !important;
-    z-index: 4 !important;
+    z-index: 5 !important;
+    min-height: 0 !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 7px 11px !important;
+    border-radius: 999px !important;
+    background: #ff5a00 !important;
+    color: #fff !important;
+    font-size: 11px !important;
+    line-height: 1 !important;
 }
-.woocommerce ul.products li.product .tasnafi-loop-wishlist {
-    position: absolute !important;
+.tasnafi-wishlist-page ul.tasnafi-wishlist-products li.product .tasnafi-loop-wishlist {
     top: 12px !important;
     right: 12px !important;
     left: auto !important;
-    z-index: 5 !important;
 }
-.tasnafi-wishlist-page .tasnafi-wishlist-products {
-    display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 22px;
-    list-style: none;
-    margin: 0;
-    padding: 0;
+.tasnafi-wishlist-page ul.tasnafi-wishlist-products li.product .added_to_cart {
+    margin: 8px 15px 0 !important;
 }
-.tasnafi-wishlist-page .tasnafi-wishlist-products li.product {
-    float: none !important;
-    width: auto !important;
-    margin: 0 !important;
+@media (max-width: 1024px) {
+    .tasnafi-wishlist-page ul.tasnafi-wishlist-products {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
 }
 @media (max-width: 767px) {
-    .tasnafi-wishlist-page .tasnafi-wishlist-products {
+    .tasnafi-wishlist-page ul.tasnafi-wishlist-products {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 14px;
+        gap: 14px !important;
     }
+    .tasnafi-wishlist-page ul.tasnafi-wishlist-products li.product {
+        border-radius: 14px;
+        padding-bottom: 13px !important;
+    }
+    .tasnafi-wishlist-page ul.tasnafi-wishlist-products li.product .woocommerce-loop-product__title {
+        padding: 0 11px !important;
+        font-size: 14px !important;
+    }
+    .tasnafi-wishlist-page ul.tasnafi-wishlist-products li.product .price {
+        padding: 0 11px;
+        font-size: 13px;
+    }
+    .tasnafi-wishlist-page ul.tasnafi-wishlist-products li.product .button,
+    .tasnafi-wishlist-page ul.tasnafi-wishlist-products li.product a.add_to_cart_button,
+    .tasnafi-wishlist-page ul.tasnafi-wishlist-products li.product a.product_type_variable {
+        margin-left: 11px !important;
+        margin-right: 11px !important;
+        padding: 10px 13px !important;
+        font-size: 12px !important;
+    }
+}
+@media (max-width: 600px) {
+    .tasnafi-wishlist-heading { align-items: flex-start; }
+    .tasnafi-wishlist-empty { padding: 44px 16px; }
 }
