@@ -72,6 +72,13 @@ function tasnafi_mini_cart_drawer_markup() {
         </div>
 
         <div class="tasnafi-mini-cart-footer">
+            <div class="tasnafi-shipping-progress" aria-live="polite">
+                <div class="tasnafi-shipping-progress-message">Checking shipping offer...</div>
+                <div class="tasnafi-shipping-progress-track">
+                    <span class="tasnafi-shipping-progress-fill" style="width:0%"></span>
+                </div>
+            </div>
+
             <div class="tasnafi-mini-cart-subtotal">
                 <span>Subtotal</span>
                 <strong class="tasnafi-mini-cart-subtotal-value"></strong>
@@ -110,15 +117,7 @@ function tasnafi_ajax_mini_cart_contents() {
         ));
     }
 
-    ob_start();
-    woocommerce_mini_cart();
-    $mini_cart_html = ob_get_clean();
-
-    wp_send_json_success(array(
-        'html'     => $mini_cart_html,
-        'count'    => WC()->cart->get_cart_contents_count(),
-        'subtotal' => WC()->cart->get_cart_subtotal(),
-    ));
+    wp_send_json_success(tasnafi_mini_cart_get_response());
 }
 
 add_action('wp_ajax_tasnafi_get_mini_cart', 'tasnafi_ajax_mini_cart_contents');
@@ -131,39 +130,38 @@ add_action('wp_ajax_nopriv_tasnafi_get_mini_cart', 'tasnafi_ajax_mini_cart_conte
 
 function tasnafi_mini_cart_get_free_shipping_threshold() {
 
-    if (!class_exists('WC_Shipping_Zones')) {
+    if (!class_exists('WC_Shipping_Zones') || !function_exists('WC')) {
         return 0;
     }
 
-    $thresholds = array();
-
-    $zones = WC_Shipping_Zones::get_zones();
-
-    // Include the default shipping zone (zone 0).
-    $default_zone = new WC_Shipping_Zone(0);
-    $zones[] = array(
-        'shipping_methods' => $default_zone->get_shipping_methods(true)
+    $customer = WC()->customer;
+    $package = array(
+        'destination' => array(
+            'country'   => $customer ? $customer->get_shipping_country() : '',
+            'state'     => $customer ? $customer->get_shipping_state() : '',
+            'postcode'  => $customer ? $customer->get_shipping_postcode() : '',
+            'city'      => $customer ? $customer->get_shipping_city() : '',
+            'address'   => $customer ? $customer->get_shipping_address() : '',
+            'address_2' => $customer ? $customer->get_shipping_address_2() : '',
+        ),
     );
 
-    foreach ($zones as $zone) {
-        $methods = isset($zone['shipping_methods'])
-            ? $zone['shipping_methods']
-            : array();
+    $zone = WC_Shipping_Zones::get_zone_matching_package($package);
+    $methods = $zone ? $zone->get_shipping_methods(true) : array();
 
-        foreach ($methods as $method) {
-            if (
-                'free_shipping' === $method->id &&
-                'yes' === $method->enabled &&
-                !empty($method->min_amount)
-            ) {
-                $thresholds[] = (float) $method->min_amount;
-            }
+    foreach ($methods as $method) {
+        if (
+            'free_shipping' === $method->id &&
+            'yes' === $method->enabled &&
+            isset($method->min_amount) &&
+            (float) $method->min_amount > 0
+        ) {
+            return (float) $method->min_amount;
         }
     }
 
-    return !empty($thresholds) ? min($thresholds) : 0;
+    return 0;
 }
-
 
 function tasnafi_mini_cart_get_response() {
 
@@ -187,8 +185,10 @@ function tasnafi_mini_cart_get_response() {
     $threshold = tasnafi_mini_cart_get_free_shipping_threshold();
 
     // Cart subtotal after discounts, before shipping.
-    $subtotal = (float) $cart->get_subtotal()
-        - (float) $cart->get_discount_total();
+    $subtotal = max(
+        0,
+        (float) $cart->get_subtotal() - (float) $cart->get_discount_total()
+    );
 
     $remaining = $threshold > 0
         ? max(0, $threshold - $subtotal)
