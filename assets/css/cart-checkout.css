@@ -1135,3 +1135,44 @@ body.woocommerce-checkout .wc-block-checkout
         padding: 18px;
     }
 }
+
+/* TASNAFI — Checkout Column Order Fix */
+
+@media (min-width: 900px) {
+
+    body.woocommerce-checkout .wp-block-woocommerce-checkout
+    .wc-block-checkout {
+        grid-template-columns: minmax(0, 1.4fr) minmax(320px, .85fr) !important;
+    }
+
+    /* Billing and contact form — LEFT */
+    body.woocommerce-checkout .wc-block-checkout__main {
+        grid-column: 1 !important;
+        grid-row: 1 !important;
+        order: 1 !important;
+    }
+
+    /* Order summary — RIGHT */
+    body.woocommerce-checkout .wc-block-checkout__sidebar {
+        grid-column: 2 !important;
+        grid-row: 1 !important;
+        order: 2 !important;
+    }
+}
+
+/* Mobile: Form first, summary second */
+@media (max-width: 899px) {
+
+    body.woocommerce-checkout .wc-block-checkout {
+        display: flex !important;
+        flex-direction: column !important;
+    }
+
+    body.woocommerce-checkout .wc-block-checkout__main {
+        order: 1 !important;
+    }
+
+    body.woocommerce-checkout .wc-block-checkout__sidebar {
+        order: 2 !important;
+    }
+}
