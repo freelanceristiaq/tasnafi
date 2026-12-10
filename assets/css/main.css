@@ -8449,3 +8449,20 @@ body.tax-product_tag ul.products > li.product .tasnafi-wishlist-button.is-saved 
         font-size: 18px !important;
     }
 }
+
+body.single-product
+section.related.products[data-tasnafi-carousel="ready"]
+> ul.products > li.product
+> a.woocommerce-LoopProduct-link > span.onsale {
+    left: 10px !important;
+    right: auto !important;
+    top: 10px !important;
+}
+
+body.single-product
+section.related.products[data-tasnafi-carousel="ready"]
+.tasnafi-loop-wishlist {
+    right: 10px !important;
+    left: auto !important;
+    top: 10px !important;
+}
