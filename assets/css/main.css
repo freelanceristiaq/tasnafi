@@ -8486,3 +8486,36 @@ ul.products > li.product
     margin: 0 !important;
 }
 
+
+/* TASNAFI — FINAL LITTLE FAVORITES ALIGNMENT OVERRIDE */
+/* Only Single Product Related Products Carousel */
+
+body.single-product
+section.related.products[data-tasnafi-carousel="ready"]
+> ul.products.columns-4
+> li.product
+> a.woocommerce-LoopProduct-link
+> span.onsale {
+    position: absolute !important;
+    top: 10px !important;
+    left: 10px !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+    z-index: 12 !important;
+}
+
+body.single-product
+section.related.products[data-tasnafi-carousel="ready"]
+> ul.products.columns-4
+> li.product
+> a.woocommerce-LoopProduct-link
+> .tasnafi-loop-wishlist {
+    position: absolute !important;
+    top: 10px !important;
+    right: 10px !important;
+    left: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+    z-index: 13 !important;
+}
