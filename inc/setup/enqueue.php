@@ -52,13 +52,21 @@ function tasnafi_assets() {
         true
     );
 
+    // TASNAFI global JavaScript configuration.
     wp_localize_script(
         'tasnafi-main',
         'tasnafiData',
         array(
             'cartUrl' => function_exists('wc_get_cart_url')
                 ? wc_get_cart_url()
-                : '#'
+                : '#',
+
+            // AJAX Mini Cart configuration.
+            'ajaxUrl' => admin_url('admin-ajax.php'),
+
+            'miniCartNonce' => wp_create_nonce(
+                'tasnafi_mini_cart_nonce'
+            )
         )
     );
 }
@@ -89,38 +97,3 @@ function tasnafi_variation_swatches_assets() {
     }
 }
 add_action('wp_enqueue_scripts', 'tasnafi_variation_swatches_assets', 30);
-
-
-/**
- * TASNAFI Phase 6 — single-product AJAX cart interaction.
- * Uses WooCommerce's own add-to-cart endpoint and cart fragments.
- */
-function tasnafi_product_experience_assets() {
-    if (!function_exists('is_product') || !is_product()) {
-        return;
-    }
-
-    $css_path = get_template_directory() . '/assets/css/product-experience.css';
-    if (file_exists($css_path)) {
-        wp_enqueue_style(
-            'tasnafi-product-experience',
-            get_template_directory_uri() . '/assets/css/product-experience.css',
-            array('tasnafi-main'),
-            filemtime($css_path)
-        );
-    }
-
-    $file_path = get_template_directory() . '/assets/js/product-experience.js';
-    if (!file_exists($file_path)) {
-        return;
-    }
-
-    wp_enqueue_script(
-        'tasnafi-product-experience',
-        get_template_directory_uri() . '/assets/js/product-experience.js',
-        array('jquery', 'wc-add-to-cart', 'wc-add-to-cart-variation'),
-        filemtime($file_path),
-        true
-    );
-}
-add_action('wp_enqueue_scripts', 'tasnafi_product_experience_assets', 40);
