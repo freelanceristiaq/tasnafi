@@ -8450,19 +8450,39 @@ body.tax-product_tag ul.products > li.product .tasnafi-wishlist-button.is-saved 
     }
 }
 
-body.single-product
-section.related.products[data-tasnafi-carousel="ready"]
-> ul.products > li.product
-> a.woocommerce-LoopProduct-link > span.onsale {
-    left: 10px !important;
-    right: auto !important;
-    top: 10px !important;
-}
+
+/* TASNAFI — LITTLE FAVORITES BADGE & WISHLIST ALIGNMENT */
+/* Single Product Related Products only */
 
 body.single-product
 section.related.products[data-tasnafi-carousel="ready"]
+ul.products > li.product
+> a.woocommerce-LoopProduct-link {
+    position: relative !important;
+}
+
+/* Sale Badge — Left */
+body.single-product
+section.related.products[data-tasnafi-carousel="ready"]
+ul.products > li.product
+> a.woocommerce-LoopProduct-link > span.onsale {
+    position: absolute !important;
+    top: 10px !important;
+    left: 10px !important;
+    right: auto !important;
+    z-index: 10 !important;
+}
+
+/* Wishlist — Right */
+body.single-product
+section.related.products[data-tasnafi-carousel="ready"]
+ul.products > li.product
 .tasnafi-loop-wishlist {
+    position: absolute !important;
+    top: 0 !important;
     right: 10px !important;
     left: auto !important;
-    top: 10px !important;
+    z-index: 11 !important;
+    margin: 0 !important;
 }
+
