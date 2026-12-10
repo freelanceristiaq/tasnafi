@@ -1175,36 +1175,33 @@ body.woocommerce-checkout .wc-block-checkout .wc-block-components-notice-banner 
 
 
 /* =========================================================
-   TASNAFI HOTFIX — Checkout summary placement + stable loading
-   Keep the extra left-column summary out of the form flow.
-   The native WooCommerce sidebar summary remains the only
-   visible order summary; native Place Order stays in the form.
+   TASNAFI — FINAL SIDEBAR SUMMARY PLACEMENT FIX
+   Hide only the duplicate coupon/subtotal/total summary card
+   in the main column. Keep payment, terms and native Place
+   Order button in the WooCommerce checkout form.
 ========================================================= */
 body.woocommerce-checkout .wc-block-checkout
-.tasnafi-checkout-main-column .tasnafi-checkout-inline-summary {
+.tasnafi-hide-inline-order-summary {
     display: none !important;
 }
 
 body.woocommerce-checkout .wc-block-checkout
-.tasnafi-checkout-summary-column .wc-block-components-order-summary {
-    margin-top: 0 !important;
-    margin-bottom: 18px !important;
+.wc-block-components-sidebar .wc-block-components-order-summary__content,
+body.woocommerce-checkout .wc-block-checkout
+.wc-block-checkout__sidebar .wc-block-components-order-summary__content,
+body.woocommerce-checkout .wc-block-checkout
+.wc-block-components-sidebar .tasnafi-sidebar-summary-open .wc-block-components-order-summary__content,
+body.woocommerce-checkout .wc-block-checkout
+.wc-block-checkout__sidebar .tasnafi-sidebar-summary-open .wc-block-components-order-summary__content {
+    display: block !important;
+    height: auto !important;
+    visibility: visible !important;
+    opacity: 1 !important;
 }
 
 body.woocommerce-checkout .wc-block-checkout
-.tasnafi-checkout-summary-column .wc-block-components-order-summary__content {
-    display: block;
-}
-
+.wc-block-components-sidebar .wc-block-components-order-summary__button,
 body.woocommerce-checkout .wc-block-checkout
-.tasnafi-checkout-summary-column .wc-block-components-order-summary-item {
-    padding-top: 12px;
-    padding-bottom: 12px;
-}
-
-@media (max-width: 899px) {
-    body.woocommerce-checkout .wc-block-checkout
-    .tasnafi-checkout-summary-column {
-        position: static !important;
-    }
+.wc-block-checkout__sidebar .wc-block-components-order-summary__button {
+    width: 100%;
 }
