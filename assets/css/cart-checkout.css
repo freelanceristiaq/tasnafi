@@ -919,7 +919,7 @@ body.woocommerce-cart .wp-block-woocommerce-cart
 
 body.woocommerce-cart .wp-block-woocommerce-cart
 .wc-block-cart-item__product {
-    padding-left: 14px !important;
+    padding-left: 20px !important;
 }
 
 /* More vertical breathing space between products */
