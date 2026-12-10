@@ -1,0 +1,13 @@
+/* TASNAFI Phase 6 — product cart feedback only. Existing gallery and swatch styling is untouched. */
+body.single-product .tasnafi-product-cart-status {
+    flex: 0 0 100%;
+    min-height: 0;
+    margin: 0;
+    color: #68717c;
+    font-size: 13px;
+    line-height: 1.45;
+}
+body.single-product .tasnafi-product-cart-status:empty { display: none; }
+body.single-product .tasnafi-product-cart-status.is-success { color: #16834b; }
+body.single-product .tasnafi-product-cart-status.is-error { color: #b42318; }
+body.single-product .single_add_to_cart_button.tasnafi-is-adding { opacity: .78; cursor: wait; }
