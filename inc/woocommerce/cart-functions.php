@@ -37,3 +37,89 @@ function tasnafi_body_classes($classes) {
     return $classes;
 }
 add_filter('body_class', 'tasnafi_body_classes');
+
+
+/**
+ * TASNAFI Phase 7.1 — AJAX Mini Cart Drawer
+ */
+
+function tasnafi_mini_cart_drawer_markup() {
+    if (is_admin()) {
+        return;
+    }
+    ?>
+    <div class="tasnafi-mini-cart-overlay" aria-hidden="true"></div>
+
+    <aside class="tasnafi-mini-cart-drawer"
+           role="dialog"
+           aria-modal="true"
+           aria-label="Shopping cart"
+           aria-hidden="true">
+
+        <div class="tasnafi-mini-cart-header">
+            <div>
+                <span class="tasnafi-mini-cart-eyebrow">YOUR BAG</span>
+                <h2>Your Cart</h2>
+            </div>
+
+            <button type="button"
+                    class="tasnafi-mini-cart-close"
+                    aria-label="Close cart">&times;</button>
+        </div>
+
+        <div class="tasnafi-mini-cart-content">
+            <div class="tasnafi-mini-cart-loading">Loading cart...</div>
+        </div>
+
+        <div class="tasnafi-mini-cart-footer">
+            <div class="tasnafi-mini-cart-subtotal">
+                <span>Subtotal</span>
+                <strong class="tasnafi-mini-cart-subtotal-value"></strong>
+            </div>
+
+            <p class="tasnafi-mini-cart-note">
+                Shipping and discounts calculated at checkout.
+            </p>
+
+            <a class="tasnafi-mini-cart-checkout"
+               href="<?php echo esc_url(wc_get_checkout_url()); ?>">
+                Proceed to Checkout
+            </a>
+
+            <a class="tasnafi-mini-cart-view"
+               href="<?php echo esc_url(wc_get_cart_url()); ?>">
+                View Cart
+            </a>
+        </div>
+    </aside>
+    <?php
+}
+add_action('wp_footer', 'tasnafi_mini_cart_drawer_markup', 30);
+
+
+/**
+ * AJAX cart data response.
+ */
+function tasnafi_ajax_mini_cart_contents() {
+
+    check_ajax_referer('tasnafi_mini_cart_nonce', 'nonce');
+
+    if (!function_exists('WC') || !WC()->cart) {
+        wp_send_json_error(array(
+            'message' => 'Cart is currently unavailable.'
+        ));
+    }
+
+    ob_start();
+    woocommerce_mini_cart();
+    $mini_cart_html = ob_get_clean();
+
+    wp_send_json_success(array(
+        'html'     => $mini_cart_html,
+        'count'    => WC()->cart->get_cart_contents_count(),
+        'subtotal' => WC()->cart->get_cart_subtotal(),
+    ));
+}
+
+add_action('wp_ajax_tasnafi_get_mini_cart', 'tasnafi_ajax_mini_cart_contents');
+add_action('wp_ajax_nopriv_tasnafi_get_mini_cart', 'tasnafi_ajax_mini_cart_contents');
