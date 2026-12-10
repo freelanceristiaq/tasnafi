@@ -10142,3 +10142,99 @@ body.woocommerce-checkout .wc-block-checkout__main
         grid-template-columns: minmax(0, 1fr) !important;
     }
 }
+
+/* =========================================================
+   TASNAFI CHECKOUT — FINAL SIDEBAR SUMMARY + ACTION
+   The real WooCommerce submit remains inside its form.
+========================================================= */
+body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar-layout {
+    width: 100% !important;
+    max-width: 1180px !important;
+    grid-template-columns: minmax(0, 1.35fr) minmax(340px, .9fr) !important;
+    column-gap: 40px !important;
+}
+
+body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar-layout > .wc-block-components-main,
+body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar-layout > .wc-block-checkout__main {
+    width: 100% !important;
+    max-width: none !important;
+}
+
+body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar-layout > .wc-block-components-sidebar,
+body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar-layout > .wc-block-checkout__sidebar {
+    width: 100% !important;
+    max-width: none !important;
+}
+
+/* Hide only the duplicate summary rendered inside the form column. */
+body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar-layout > .wc-block-components-main .tasnafi-checkout-duplicate-summary,
+body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar-layout > .wc-block-checkout__main .tasnafi-checkout-duplicate-summary,
+body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar-layout > .wc-block-components-main .wc-block-checkout__order-summary,
+body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar-layout > .wc-block-checkout__main .wc-block-checkout__order-summary {
+    display: none !important;
+}
+
+/* Sidebar summary is expanded by checkout-layout.js. */
+body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar .wc-block-components-order-summary,
+body.woocommerce-checkout .wc-block-checkout .wc-block-checkout__sidebar .wc-block-components-order-summary {
+    display: block !important;
+}
+
+/* Sidebar Place Order proxy; it activates the native form submit button. */
+body.woocommerce-checkout .wc-block-checkout .tasnafi-checkout-sidebar-place-order {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 100% !important;
+    min-height: 54px;
+    margin-top: 20px;
+    padding: 14px 22px;
+    border: 0 !important;
+    border-radius: 999px !important;
+    background: #ff5a00 !important;
+    color: #fff !important;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 900;
+    line-height: 1.2;
+    cursor: pointer;
+    box-shadow: 0 7px 18px rgba(255, 90, 0, .18);
+}
+
+body.woocommerce-checkout .wc-block-checkout .tasnafi-checkout-sidebar-place-order:hover:not(:disabled) {
+    background: #e64f00 !important;
+    transform: translateY(-1px);
+}
+
+body.woocommerce-checkout .wc-block-checkout .tasnafi-checkout-sidebar-place-order:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+/* Once the proxy exists, hide the original button visually, not the form. */
+body.woocommerce-checkout .wc-block-checkout .tasnafi-checkout-proxy-ready .wc-block-checkout__actions_row,
+body.woocommerce-checkout .wc-block-checkout .tasnafi-checkout-proxy-ready .wc-block-components-checkout-place-order-button {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+@media (max-width: 899px) {
+    body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar-layout {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 22px !important;
+    }
+    body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar-layout > .wc-block-components-main,
+    body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar-layout > .wc-block-checkout__main,
+    body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar-layout > .wc-block-components-sidebar,
+    body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar-layout > .wc-block-checkout__sidebar {
+        width: 100% !important;
+    }
+}
