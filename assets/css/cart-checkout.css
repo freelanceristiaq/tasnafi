@@ -1142,3 +1142,99 @@ body.woocommerce-checkout .wc-block-checkout .wc-block-components-notice-banner 
         border-radius: 14px !important;
     }
 }
+
+
+
+/* =========================================================
+   TASNAFI CHECKOUT DESKTOP WIDTH FIX — based on uploaded CSS
+   Keeps Cart styling untouched. Checkout only.
+   ========================================================= */
+
+/* Break the checkout block out of a narrow theme content wrapper. */
+@media (min-width: 900px) {
+    body.woocommerce-checkout .wp-block-woocommerce-checkout {
+        width: min(1180px, calc(100vw - 80px)) !important;
+        max-width: 1180px !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    body.woocommerce-checkout .wp-block-woocommerce-checkout .wc-block-checkout,
+    body.woocommerce-checkout .wp-block-woocommerce-checkout .wc-block-components-sidebar-layout {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Two balanced columns: checkout form left, order summary right. */
+    body.woocommerce-checkout .wp-block-woocommerce-checkout .wc-block-components-sidebar-layout {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1.35fr) minmax(340px, .9fr) !important;
+        column-gap: 40px !important;
+        row-gap: 28px !important;
+        align-items: start !important;
+    }
+
+    body.woocommerce-checkout .wp-block-woocommerce-checkout .wc-block-components-sidebar-layout > .wc-block-components-main,
+    body.woocommerce-checkout .wp-block-woocommerce-checkout .wc-block-components-sidebar-layout > .wc-block-checkout__main {
+        grid-column: 1 !important;
+        grid-row: 1 !important;
+        width: 100% !important;
+        max-width: none !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+    }
+
+    body.woocommerce-checkout .wp-block-woocommerce-checkout .wc-block-components-sidebar-layout > .wc-block-components-sidebar,
+    body.woocommerce-checkout .wp-block-woocommerce-checkout .wc-block-components-sidebar-layout > .wc-block-checkout__sidebar {
+        grid-column: 2 !important;
+        grid-row: 1 !important;
+        width: 100% !important;
+        max-width: none !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        position: sticky !important;
+        top: 24px !important;
+        align-self: start !important;
+    }
+
+    /* Avoid narrow inner controls caused by inherited content widths. */
+    body.woocommerce-checkout .wc-block-checkout__main > *,
+    body.woocommerce-checkout .wc-block-checkout__main .wc-block-components-checkout-step,
+    body.woocommerce-checkout .wc-block-checkout__main .wc-block-components-address-form {
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* Tablet/mobile: restore the natural stacked checkout flow. */
+@media (max-width: 899px) {
+    body.woocommerce-checkout .wp-block-woocommerce-checkout {
+        width: calc(100% - 32px) !important;
+        max-width: 100% !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        box-sizing: border-box !important;
+    }
+
+    body.woocommerce-checkout .wp-block-woocommerce-checkout .wc-block-components-sidebar-layout {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 22px !important;
+        width: 100% !important;
+    }
+
+    body.woocommerce-checkout .wp-block-woocommerce-checkout .wc-block-components-sidebar-layout > .wc-block-components-main,
+    body.woocommerce-checkout .wp-block-woocommerce-checkout .wc-block-components-sidebar-layout > .wc-block-checkout__main,
+    body.woocommerce-checkout .wp-block-woocommerce-checkout .wc-block-components-sidebar-layout > .wc-block-components-sidebar,
+    body.woocommerce-checkout .wp-block-woocommerce-checkout .wc-block-components-sidebar-layout > .wc-block-checkout__sidebar {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        position: static !important;
+    }
+}
