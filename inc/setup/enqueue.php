@@ -1,3 +1,4 @@
+
 <?php
 if (!defined('ABSPATH')) {
     exit;
@@ -65,21 +66,6 @@ function tasnafi_assets() {
 add_action('wp_enqueue_scripts', 'tasnafi_assets');
 
 
-
-/** Shop archive category navigation and responsive filter drawer. */
-function tasnafi_shop_experience_assets() {
-    if (!function_exists('is_shop') || !(is_shop() || is_product_taxonomy())) return;
-    $css_path = get_template_directory() . '/assets/css/shop-experience.css';
-    $js_path  = get_template_directory() . '/assets/js/shop-experience.js';
-    if (file_exists($css_path)) {
-        wp_enqueue_style('tasnafi-shop-experience', get_template_directory_uri() . '/assets/css/shop-experience.css', array('tasnafi-main'), filemtime($css_path));
-    }
-    if (file_exists($js_path)) {
-        wp_enqueue_script('tasnafi-shop-experience', get_template_directory_uri() . '/assets/js/shop-experience.js', array(), filemtime($js_path), true);
-    }
-}
-add_action('wp_enqueue_scripts', 'tasnafi_shop_experience_assets', 40);
-
 /**
  * Product variation swatches assets.
  */
@@ -104,3 +90,38 @@ function tasnafi_variation_swatches_assets() {
     }
 }
 add_action('wp_enqueue_scripts', 'tasnafi_variation_swatches_assets', 30);
+
+
+/**
+ * TASNAFI Phase 6 — single-product AJAX cart interaction.
+ * Uses WooCommerce's own add-to-cart endpoint and cart fragments.
+ */
+function tasnafi_product_experience_assets() {
+    if (!function_exists('is_product') || !is_product()) {
+        return;
+    }
+
+    $css_path = get_template_directory() . '/assets/css/product-experience.css';
+    if (file_exists($css_path)) {
+        wp_enqueue_style(
+            'tasnafi-product-experience',
+            get_template_directory_uri() . '/assets/css/product-experience.css',
+            array('tasnafi-main'),
+            filemtime($css_path)
+        );
+    }
+
+    $file_path = get_template_directory() . '/assets/js/product-experience.js';
+    if (!file_exists($file_path)) {
+        return;
+    }
+
+    wp_enqueue_script(
+        'tasnafi-product-experience',
+        get_template_directory_uri() . '/assets/js/product-experience.js',
+        array('jquery', 'wc-add-to-cart', 'wc-add-to-cart-variation'),
+        filemtime($file_path),
+        true
+    );
+}
+add_action('wp_enqueue_scripts', 'tasnafi_product_experience_assets', 40);
