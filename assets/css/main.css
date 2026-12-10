@@ -8768,3 +8768,103 @@ body.tasnafi-cart-drawer-open {
         padding: 20px;
     }
 }
+
+/* TASNAFI Phase 7.2 — Mini Cart Controls */
+
+.tasnafi-mini-cart-quantity {
+    display: inline-flex;
+    align-items: center;
+    gap: 0;
+    margin-top: 10px;
+    overflow: hidden;
+    border: 1px solid #E7E9ED;
+    border-radius: 30px;
+    background: #fff;
+}
+
+.tasnafi-mini-cart-quantity button {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #0B1320;
+    font-size: 19px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.tasnafi-mini-cart-quantity button:hover {
+    background: #FFF7EF;
+    color: #FF5A00;
+}
+
+.tasnafi-mini-cart-quantity .tasnafi-qty-value {
+    min-width: 25px;
+    color: #0B1320;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.tasnafi-mini-cart-content.is-updating {
+    opacity: .55;
+    pointer-events: none;
+    transition: opacity .2s ease;
+}
+
+/* Free shipping progress */
+
+.tasnafi-shipping-progress {
+    margin-bottom: 20px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: #FFF7EF;
+}
+
+.tasnafi-shipping-progress-message {
+    margin-bottom: 10px;
+    color: #0B1320;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.tasnafi-shipping-progress-message .amount {
+    color: #FF5A00;
+    font-weight: 800;
+}
+
+.tasnafi-shipping-progress-track {
+    width: 100%;
+    height: 8px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #E7E9ED;
+}
+
+.tasnafi-shipping-progress-fill {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: #FF5A00;
+    transition: width .35s ease;
+}
+
+.tasnafi-mini-cart-content .woocommerce-mini-cart-item {
+    padding-bottom: 22px !important;
+}
+
+@media (max-width: 480px) {
+    .tasnafi-mini-cart-quantity button {
+        width: 32px;
+        height: 30px;
+    }
+
+    .tasnafi-shipping-progress {
+        padding: 12px;
+    }
+}
