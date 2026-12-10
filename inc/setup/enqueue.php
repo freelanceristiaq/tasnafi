@@ -1,4 +1,3 @@
-
 <?php
 if (!defined('ABSPATH')) { exit; }
 
@@ -16,6 +15,27 @@ function tasnafi_assets() {
     wp_localize_script('tasnafi-main', 'tasnafiData', array('cartUrl' => function_exists('wc_get_cart_url') ? wc_get_cart_url() : '#'));
 }
 add_action('wp_enqueue_scripts', 'tasnafi_assets');
+
+/** Checkout-only layout enhancement; keeps the native WooCommerce submit flow. */
+function tasnafi_checkout_layout_assets() {
+    if (!function_exists('is_checkout') || !is_checkout() || is_order_received_page()) {
+        return;
+    }
+
+    $file_path = get_template_directory() . '/assets/js/checkout-layout.js';
+    $file_uri  = get_template_directory_uri() . '/assets/js/checkout-layout.js';
+
+    if (file_exists($file_path)) {
+        wp_enqueue_script(
+            'tasnafi-checkout-layout',
+            $file_uri,
+            array(),
+            (string) filemtime($file_path),
+            true
+        );
+    }
+}
+add_action('wp_enqueue_scripts', 'tasnafi_checkout_layout_assets', 40);
 
 function tasnafi_variation_swatches_assets() {
 
