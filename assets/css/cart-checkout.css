@@ -1176,3 +1176,80 @@ body.woocommerce-checkout .wc-block-checkout
         order: 2 !important;
     }
 }
+
+
+/* TASNAFI — Checkout Right Sidebar Refinement */
+
+@media (min-width: 900px) {
+
+    body.woocommerce-checkout .wc-block-checkout {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1.35fr) minmax(340px, .9fr) !important;
+        gap: 40px !important;
+        align-items: start !important;
+    }
+
+    /* Left: Checkout form */
+    body.woocommerce-checkout .wc-block-checkout__main {
+        grid-column: 1 !important;
+        grid-row: 1 !important;
+        min-width: 0;
+    }
+
+    /* Right: Order summary card */
+    body.woocommerce-checkout .wc-block-checkout__sidebar {
+        grid-column: 2 !important;
+        grid-row: 1 !important;
+        position: sticky;
+        top: 25px;
+        width: 100% !important;
+        padding: 24px !important;
+        border: 1px solid #E7E9ED;
+        border-radius: 18px;
+        background: #FFFFFF;
+        box-shadow: 0 12px 32px rgba(11, 19, 32, .055);
+    }
+
+    /* Right-side order summary */
+    body.woocommerce-checkout .wc-block-checkout__sidebar
+    .wc-block-components-order-summary {
+        margin-bottom: 18px;
+    }
+
+    /* Coupon section */
+    body.woocommerce-checkout .wc-block-checkout__sidebar
+    .wc-block-components-totals-coupon-link {
+        color: #FF5A00 !important;
+        font-weight: 800;
+    }
+
+    /* Totals */
+    body.woocommerce-checkout .wc-block-checkout__sidebar
+    .wc-block-components-totals-wrapper {
+        border-color: #E7E9ED !important;
+    }
+
+    /* Keep the order summary card visually prominent */
+    body.woocommerce-checkout .wc-block-checkout__sidebar
+    .wc-block-components-totals-footer-item {
+        padding-top: 18px;
+    }
+}
+
+/* Mobile layout */
+@media (max-width: 899px) {
+    body.woocommerce-checkout .wc-block-checkout {
+        display: flex !important;
+        flex-direction: column !important;
+    }
+
+    body.woocommerce-checkout .wc-block-checkout__main {
+        order: 1 !important;
+    }
+
+    body.woocommerce-checkout .wc-block-checkout__sidebar {
+        order: 2 !important;
+        position: static !important;
+        width: 100% !important;
+    }
+}
