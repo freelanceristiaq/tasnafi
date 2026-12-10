@@ -389,3 +389,131 @@ jQuery(function ($) {
 })();
 
 
+/* ==========================================
+   TASNAFI — AJAX MINI CART DRAWER
+========================================== */
+
+jQuery(function ($) {
+    'use strict';
+
+    const drawer = $('.tasnafi-mini-cart-drawer');
+    const overlay = $('.tasnafi-mini-cart-overlay');
+    const content = $('.tasnafi-mini-cart-content');
+
+    if (!drawer.length || !window.tasnafiData) {
+        return;
+    }
+
+    let previousFocus = null;
+    let request = null;
+
+    function openDrawer() {
+        previousFocus = document.activeElement;
+
+        drawer.attr('aria-hidden', 'false').addClass('is-open');
+        overlay.attr('aria-hidden', 'false').addClass('is-visible');
+        $('body').addClass('tasnafi-cart-drawer-open');
+
+        refreshMiniCart();
+
+        drawer.find('.tasnafi-mini-cart-close').trigger('focus');
+    }
+
+    function closeDrawer() {
+        drawer.attr('aria-hidden', 'true').removeClass('is-open');
+        overlay.attr('aria-hidden', 'true').removeClass('is-visible');
+        $('body').removeClass('tasnafi-cart-drawer-open');
+
+        if (previousFocus) {
+            $(previousFocus).trigger('focus');
+        }
+    }
+
+    function refreshMiniCart() {
+        if (request) {
+            request.abort();
+        }
+
+        content.html('<div class="tasnafi-mini-cart-loading">Updating your cart...</div>');
+
+        request = $.ajax({
+            url: tasnafiData.ajaxUrl,
+            type: 'POST',
+            dataType: 'json',
+            data: {
+                action: 'tasnafi_get_mini_cart',
+                nonce: tasnafiData.miniCartNonce
+            }
+        });
+
+        request.done(function (response) {
+            if (!response || !response.success || !response.data) {
+                content.html('<p class="tasnafi-mini-cart-error">Unable to load your cart. Please try again.</p>');
+                return;
+            }
+
+            content.html(response.data.html);
+            $('.tasnafi-mini-cart-subtotal-value').html(response.data.subtotal);
+            $('.cart-count').text(response.data.count);
+        });
+
+        request.fail(function (xhr, status) {
+            if (status !== 'abort') {
+                content.html('<p class="tasnafi-mini-cart-error">Something went wrong. Please refresh and try again.</p>');
+            }
+        });
+    }
+
+    // Open from header cart icon.
+    $(document).on('click', '.header-cart-link', function (event) {
+        event.preventDefault();
+        openDrawer();
+    });
+
+    $(document).on('click', '.tasnafi-mini-cart-close, .tasnafi-mini-cart-overlay', function () {
+        closeDrawer();
+    });
+
+    $(document).on('keydown', function (event) {
+        if (event.key === 'Escape' && drawer.hasClass('is-open')) {
+            closeDrawer();
+        }
+    });
+
+    // Refresh after WooCommerce AJAX cart events.
+    $(document.body).on(
+        'added_to_cart removed_from_cart wc_fragments_refreshed updated_cart_totals',
+        function () {
+            if (drawer.hasClass('is-open')) {
+                refreshMiniCart();
+            }
+        }
+    );
+
+    // Refresh when the mini-cart remove link is used.
+    $(document).on('click', '.tasnafi-mini-cart-drawer .remove_from_cart_button', function () {
+        window.setTimeout(refreshMiniCart, 700);
+    });
+
+    // Keep focus inside the drawer while it is open.
+    drawer.on('keydown', function (event) {
+        if (event.key !== 'Tab') return;
+
+        const focusable = drawer.find(
+            'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        ).filter(':visible');
+
+        if (!focusable.length) return;
+
+        const first = focusable.first()[0];
+        const last = focusable.last()[0];
+
+        if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+        }
+    });
+});
