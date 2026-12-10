@@ -429,10 +429,68 @@ jQuery(function ($) {
         }
     }
 
+    function applyMiniCartResponse(data) {
+        content.html(data.html || '');
+        $('.tasnafi-mini-cart-subtotal-value').html(data.subtotal || '');
+
+        // Update the theme's existing cart count without replacing its markup.
+        $('.cart-count, .header-count').text(data.count || 0);
+
+        $('.tasnafi-shipping-progress-message').html(
+            data.shipping_message || 'Shipping details are calculated at checkout.'
+        );
+
+        $('.tasnafi-shipping-progress-fill').css(
+            'width',
+            Math.max(0, Math.min(100, Number(data.shipping_percent) || 0)) + '%'
+        );
+
+        renderMiniCartControls();
+    }
+
+    function renderMiniCartControls() {
+        content.find('.woocommerce-mini-cart-item').each(function () {
+            const item = $(this);
+            if (item.find('.tasnafi-mini-cart-quantity').length) return;
+
+            const removeButton = item.find('.remove_from_cart_button').first();
+            const cartKey = removeButton.attr('data-cart_item_key');
+            if (!cartKey) return;
+
+            const quantityText = item.find('.quantity').first().text();
+            const match = quantityText.match(/(?:^|\\s)(\\d+)\\s*[×x]/i);
+            const quantity = match ? parseInt(match[1], 10) : 1;
+
+            const controls = $('<div>', {
+                class: 'tasnafi-mini-cart-quantity',
+                'data-cart-key': cartKey
+            });
+
+            controls.append($('<button>', {
+                type: 'button',
+                class: 'tasnafi-qty-minus',
+                text: '−',
+                'aria-label': 'Decrease quantity'
+            }));
+
+            controls.append($('<span>', {
+                class: 'tasnafi-qty-value',
+                text: quantity
+            }));
+
+            controls.append($('<button>', {
+                type: 'button',
+                class: 'tasnafi-qty-plus',
+                text: '+',
+                'aria-label': 'Increase quantity'
+            }));
+
+            item.append(controls);
+        });
+    }
+
     function refreshMiniCart() {
-        if (request) {
-            request.abort();
-        }
+        if (request) request.abort();
 
         content.html('<div class="tasnafi-mini-cart-loading">Updating your cart...</div>');
 
@@ -451,10 +509,7 @@ jQuery(function ($) {
                 content.html('<p class="tasnafi-mini-cart-error">Unable to load your cart. Please try again.</p>');
                 return;
             }
-
-            content.html(response.data.html);
-            $('.tasnafi-mini-cart-subtotal-value').html(response.data.subtotal);
-            $('.cart-count').text(response.data.count);
+            applyMiniCartResponse(response.data);
         });
 
         request.fail(function (xhr, status) {
@@ -463,6 +518,75 @@ jQuery(function ($) {
             }
         });
     }
+
+    function updateMiniCartItem(cartKey, quantity, actionName) {
+        if (!cartKey) return;
+
+        content.addClass('is-updating');
+
+        $.ajax({
+            url: tasnafiData.ajaxUrl,
+            type: 'POST',
+            dataType: 'json',
+            data: {
+                action: actionName || 'tasnafi_update_mini_cart_item',
+                nonce: tasnafiData.miniCartNonce,
+                cart_key: cartKey,
+                quantity: quantity
+            }
+        }).done(function (response) {
+            if (!response || !response.success || !response.data) {
+                const message = response && response.data && response.data.message
+                    ? response.data.message
+                    : 'Unable to update this cart item.';
+                content.prepend($('<p>', {
+                    class: 'tasnafi-mini-cart-error',
+                    text: message
+                }));
+                return;
+            }
+
+            applyMiniCartResponse(response.data);
+            $(document.body).trigger('wc_fragment_refresh');
+        }).fail(function () {
+            content.prepend($('<p>', {
+                class: 'tasnafi-mini-cart-error',
+                text: 'Something went wrong. Please try again.'
+            }));
+        }).always(function () {
+            content.removeClass('is-updating');
+        });
+    }
+
+    // Quantity decrease.
+    $(document).on('click', '.tasnafi-mini-cart-drawer .tasnafi-qty-minus', function () {
+        const controls = $(this).closest('.tasnafi-mini-cart-quantity');
+        const key = controls.attr('data-cart-key');
+        const current = parseInt(controls.find('.tasnafi-qty-value').text(), 10) || 1;
+
+        if (current <= 1) {
+            updateMiniCartItem(key, 0, 'tasnafi_remove_mini_cart_item');
+        } else {
+            updateMiniCartItem(key, current - 1);
+        }
+    });
+
+    // Quantity increase.
+    $(document).on('click', '.tasnafi-mini-cart-drawer .tasnafi-qty-plus', function () {
+        const controls = $(this).closest('.tasnafi-mini-cart-quantity');
+        const key = controls.attr('data-cart-key');
+        const current = parseInt(controls.find('.tasnafi-qty-value').text(), 10) || 1;
+        updateMiniCartItem(key, current + 1);
+    });
+
+    // Use the custom AJAX endpoint for WooCommerce's existing remove link.
+    $(document).on('click', '.tasnafi-mini-cart-drawer .remove_from_cart_button', function (event) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+
+        const key = $(this).attr('data-cart_item_key');
+        updateMiniCartItem(key, 0, 'tasnafi_remove_mini_cart_item');
+    });
 
     // Open from header cart icon.
     $(document).on('click', '.header-cart-link', function (event) {
@@ -489,11 +613,6 @@ jQuery(function ($) {
             }
         }
     );
-
-    // Refresh when the mini-cart remove link is used.
-    $(document).on('click', '.tasnafi-mini-cart-drawer .remove_from_cart_button', function () {
-        window.setTimeout(refreshMiniCart, 700);
-    });
 
     // Keep focus inside the drawer while it is open.
     drawer.on('keydown', function (event) {
