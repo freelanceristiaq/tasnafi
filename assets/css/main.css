@@ -8519,3 +8519,19 @@ section.related.products[data-tasnafi-carousel="ready"]
     transform: none !important;
     z-index: 13 !important;
 }
+
+/* Little Favorites — precise vertical alignment */
+
+body.single-product
+section.related.products[data-tasnafi-carousel="ready"]
+> ul.products.columns-4
+> li.product
+> a.woocommerce-LoopProduct-link
+> .tasnafi-loop-wishlist {
+    top: 0px !important;
+    right: 10px !important;
+    left: auto !important;
+    bottom: auto !important;
+    margin: 0 !important;
+    transform: none !important;
+}
