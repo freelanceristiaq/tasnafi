@@ -1,14 +1,16 @@
+
 <?php
 if (!defined('ABSPATH')) {
     exit;
 }
 
 /**
- * Theme styles/scripts and product variation swatch assets.
+ * TASNAFI Theme Assets
  */
 
 function tasnafi_assets() {
 
+    // Google Fonts
     wp_enqueue_style(
         'tasnafi-fonts',
         'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Nunito:wght@400;500;600;700;800;900&display=swap',
@@ -16,6 +18,7 @@ function tasnafi_assets() {
         null
     );
 
+    // Theme stylesheet
     wp_enqueue_style(
         'tasnafi-style',
         get_stylesheet_uri(),
@@ -23,36 +26,40 @@ function tasnafi_assets() {
         TASNAFI_VERSION
     );
 
+    // Main CSS
+    $main_css = get_template_directory() . '/assets/css/main.css';
+
     wp_enqueue_style(
         'tasnafi-main',
         get_template_directory_uri() . '/assets/css/main.css',
         array('tasnafi-style'),
-        TASNAFI_VERSION
+        file_exists($main_css) ? filemtime($main_css) : TASNAFI_VERSION
     );
 
-    // Shared WooCommerce product-card component.
-    // Homepage + Related Products + Upsells.
-    $tasnafi_cards_path = get_template_directory() . '/assets/css/product-cards.css';
+    // Product Cards CSS
+    $cards_path = get_template_directory() . '/assets/css/product-cards.css';
 
-    if (file_exists($tasnafi_cards_path)) {
-
+    if (file_exists($cards_path)) {
         wp_enqueue_style(
             'tasnafi-product-cards',
             get_template_directory_uri() . '/assets/css/product-cards.css',
             array('tasnafi-main'),
-            filemtime($tasnafi_cards_path)
+            filemtime($cards_path)
         );
     }
+
+    // Main JavaScript
+    $main_js = get_template_directory() . '/assets/js/main.js';
 
     wp_enqueue_script(
         'tasnafi-main',
         get_template_directory_uri() . '/assets/js/main.js',
         array('jquery'),
-        TASNAFI_VERSION,
+        file_exists($main_js) ? filemtime($main_js) : TASNAFI_VERSION,
         true
     );
 
-    // TASNAFI global JavaScript configuration.
+    // Global JavaScript configuration
     wp_localize_script(
         'tasnafi-main',
         'tasnafiData',
@@ -61,7 +68,6 @@ function tasnafi_assets() {
                 ? wc_get_cart_url()
                 : '#',
 
-            // AJAX Mini Cart configuration.
             'ajaxUrl' => admin_url('admin-ajax.php'),
 
             'miniCartNonce' => wp_create_nonce(
@@ -74,7 +80,44 @@ add_action('wp_enqueue_scripts', 'tasnafi_assets');
 
 
 /**
- * Product variation swatches assets.
+ * Shop Experience CSS & JS
+ */
+function tasnafi_shop_experience_assets() {
+
+    if (
+        !function_exists('is_shop') ||
+        !(is_shop() || is_product_taxonomy())
+    ) {
+        return;
+    }
+
+    $css_path = get_template_directory() . '/assets/css/shop-experience.css';
+    $js_path  = get_template_directory() . '/assets/js/shop-experience.js';
+
+    if (file_exists($css_path)) {
+        wp_enqueue_style(
+            'tasnafi-shop-experience',
+            get_template_directory_uri() . '/assets/css/shop-experience.css',
+            array('tasnafi-main'),
+            filemtime($css_path)
+        );
+    }
+
+    if (file_exists($js_path)) {
+        wp_enqueue_script(
+            'tasnafi-shop-experience',
+            get_template_directory_uri() . '/assets/js/shop-experience.js',
+            array('jquery'),
+            filemtime($js_path),
+            true
+        );
+    }
+}
+add_action('wp_enqueue_scripts', 'tasnafi_shop_experience_assets', 40);
+
+
+/**
+ * Product Variation Swatches
  */
 function tasnafi_variation_swatches_assets() {
 
@@ -83,13 +126,11 @@ function tasnafi_variation_swatches_assets() {
     }
 
     $file_path = get_template_directory() . '/assets/js/variation-swatches.js';
-    $file_uri  = get_template_directory_uri() . '/assets/js/variation-swatches.js';
 
     if (file_exists($file_path)) {
-
         wp_enqueue_script(
             'tasnafi-variation-swatches',
-            $file_uri,
+            get_template_directory_uri() . '/assets/js/variation-swatches.js',
             array('jquery', 'wc-add-to-cart-variation'),
             filemtime($file_path),
             true
