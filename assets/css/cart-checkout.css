@@ -714,3 +714,197 @@ body.woocommerce-cart .wp-block-woocommerce-cart .wc-block-cart__empty-cart h2 {
         width: 100% !important;
     }
 }
+
+
+/* =====================================================
+   TASNAFI PHASE 7.3.1 — CART PAGE REFINEMENT
+   Scoped to WooCommerce Cart Block only.
+===================================================== */
+
+/* Product table */
+body.woocommerce-cart .wp-block-woocommerce-cart
+.wc-block-cart-items {
+    width: 100%;
+    table-layout: fixed;
+}
+
+/* Product image column */
+body.woocommerce-cart .wp-block-woocommerce-cart
+.wc-block-cart-item__image {
+    width: 112px;
+    padding-right: 14px !important;
+    vertical-align: top;
+}
+
+body.woocommerce-cart .wp-block-woocommerce-cart
+.wc-block-cart-item__image img {
+    width: 96px !important;
+    height: 96px !important;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+/* Product information */
+body.woocommerce-cart .wp-block-woocommerce-cart
+.wc-block-cart-item__product {
+    text-align: left !important;
+    vertical-align: top;
+    padding-left: 8px !important;
+}
+
+body.woocommerce-cart .wp-block-woocommerce-cart
+.wc-block-cart-item__product a.wc-block-components-product-name {
+    display: block;
+    margin: 0 0 8px;
+    text-align: left !important;
+    font-size: 16px;
+    line-height: 1.4;
+    font-weight: 800;
+}
+
+/* Product variation and description */
+body.woocommerce-cart .wp-block-woocommerce-cart
+.wc-block-components-product-metadata {
+    margin-top: 6px;
+    text-align: left;
+    color: #69717D;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+body.woocommerce-cart .wp-block-woocommerce-cart
+.wc-block-components-product-metadata dl {
+    margin: 0;
+}
+
+body.woocommerce-cart .wp-block-woocommerce-cart
+.wc-block-components-product-metadata dt {
+    font-weight: 700;
+}
+
+/* Product price */
+body.woocommerce-cart .wp-block-woocommerce-cart
+.wc-block-cart-item__total {
+    width: 115px;
+    padding-left: 10px !important;
+    text-align: right !important;
+    vertical-align: top;
+    white-space: nowrap;
+}
+
+body.woocommerce-cart .wp-block-woocommerce-cart
+.wc-block-cart-item__total .wc-block-components-product-price {
+    color: #FF5A00;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+body.woocommerce-cart .wp-block-woocommerce-cart
+.wc-block-cart-item__total del {
+    color: #9AA1AA;
+    font-size: 12px;
+}
+
+body.woocommerce-cart .wp-block-woocommerce-cart
+.wc-block-cart-item__total ins {
+    color: #FF5A00;
+    text-decoration: none;
+}
+
+/* Quantity and remove alignment */
+body.woocommerce-cart .wp-block-woocommerce-cart
+.wc-block-cart-item__quantity {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+body.woocommerce-cart .wp-block-woocommerce-cart
+.wc-block-components-quantity-selector {
+    margin: 0;
+}
+
+body.woocommerce-cart .wp-block-woocommerce-cart
+.wc-block-cart-item__remove-link {
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Cart summary */
+body.woocommerce-cart .wp-block-woocommerce-cart
+.wc-block-cart__sidebar {
+    padding: 25px;
+    border: 1px solid #E7E9ED;
+    border-radius: 18px;
+    background: #FFFFFF;
+    box-shadow: 0 12px 32px rgba(11, 19, 32, .055);
+}
+
+body.woocommerce-cart .wp-block-woocommerce-cart
+.wc-block-components-totals-wrapper {
+    border-color: #E7E9ED !important;
+}
+
+body.woocommerce-cart .wp-block-woocommerce-cart
+.wc-block-components-totals-coupon-link {
+    color: #FF5A00 !important;
+    font-weight: 800;
+}
+
+/* Checkout button */
+body.woocommerce-cart .wp-block-woocommerce-cart
+.wc-block-cart__submit-button {
+    width: 100%;
+    min-height: 54px;
+    border-radius: 999px !important;
+    background: #FF5A00 !important;
+    color: #FFFFFF !important;
+    font-weight: 900 !important;
+}
+
+/* Mobile cart */
+@media (max-width: 600px) {
+
+    body.woocommerce-cart .wp-block-woocommerce-cart
+    .wc-block-cart-items {
+        table-layout: auto;
+    }
+
+    body.woocommerce-cart .wp-block-woocommerce-cart
+    .wc-block-cart-item__image {
+        width: 82px;
+        padding-right: 8px !important;
+    }
+
+    body.woocommerce-cart .wp-block-woocommerce-cart
+    .wc-block-cart-item__image img {
+        width: 72px !important;
+        height: 72px !important;
+    }
+
+    body.woocommerce-cart .wp-block-woocommerce-cart
+    .wc-block-cart-item__product {
+        padding-left: 4px !important;
+    }
+
+    body.woocommerce-cart .wp-block-woocommerce-cart
+    .wc-block-cart-item__product a.wc-block-components-product-name {
+        font-size: 14px;
+    }
+
+    body.woocommerce-cart .wp-block-woocommerce-cart
+    .wc-block-cart-item__total {
+        width: auto;
+        font-size: 13px;
+    }
+
+    body.woocommerce-cart .wp-block-woocommerce-cart
+    .wc-block-cart__sidebar {
+        padding: 17px;
+    }
+}
