@@ -17,6 +17,7 @@ $tasnafi_includes = array(
     '/inc/woocommerce/cart-checkout.php',
     '/inc/woocommerce/product-layout.php',
     '/inc/woocommerce/product-hooks.php',
+    '/inc/woocommerce/shop-experience.php',
     '/inc/woocommerce/product-presentation.php',
     '/inc/helpers/template-functions.php',
     '/inc/wishlist/wishlist-functions.php',
