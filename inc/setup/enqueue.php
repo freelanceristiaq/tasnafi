@@ -11,8 +11,24 @@ function tasnafi_assets() {
     $tasnafi_main_css = get_template_directory() . '/assets/css/main.css';
     $tasnafi_main_css_version = file_exists($tasnafi_main_css) ? (string) filemtime($tasnafi_main_css) : TASNAFI_VERSION;
     wp_enqueue_style('tasnafi-main', get_template_directory_uri() . '/assets/css/main.css', array('tasnafi-style'), $tasnafi_main_css_version);
-    wp_enqueue_script('tasnafi-main', get_template_directory_uri() . '/assets/js/main.js', array('jquery'), TASNAFI_VERSION, true);
-    wp_localize_script('tasnafi-main', 'tasnafiData', array('cartUrl' => function_exists('wc_get_cart_url') ? wc_get_cart_url() : '#'));
+    $tasnafi_main_js = get_template_directory() . '/assets/js/main.js';
+    $tasnafi_main_js_version = file_exists($tasnafi_main_js) ? (string) filemtime($tasnafi_main_js) : TASNAFI_VERSION;
+
+    wp_enqueue_script(
+        'tasnafi-main',
+        get_template_directory_uri() . '/assets/js/main.js',
+        array('jquery'),
+        $tasnafi_main_js_version,
+        true
+    );
+
+    // The mini-cart AJAX script requires both values. Without them, its
+    // request is sent to an undefined URL and the drawer remains empty.
+    wp_localize_script('tasnafi-main', 'tasnafiData', array(
+        'cartUrl'       => function_exists('wc_get_cart_url') ? wc_get_cart_url() : '#',
+        'ajaxUrl'       => admin_url('admin-ajax.php'),
+        'miniCartNonce' => wp_create_nonce('tasnafi_mini_cart_nonce'),
+    ));
 }
 add_action('wp_enqueue_scripts', 'tasnafi_assets');
 
