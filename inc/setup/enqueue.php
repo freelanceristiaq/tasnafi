@@ -1,4 +1,3 @@
-
 <?php
 if (!defined('ABSPATH')) {
     exit;
@@ -65,6 +64,21 @@ function tasnafi_assets() {
 }
 add_action('wp_enqueue_scripts', 'tasnafi_assets');
 
+
+
+/** Shop archive category navigation and responsive filter drawer. */
+function tasnafi_shop_experience_assets() {
+    if (!function_exists('is_shop') || !(is_shop() || is_product_taxonomy())) return;
+    $css_path = get_template_directory() . '/assets/css/shop-experience.css';
+    $js_path  = get_template_directory() . '/assets/js/shop-experience.js';
+    if (file_exists($css_path)) {
+        wp_enqueue_style('tasnafi-shop-experience', get_template_directory_uri() . '/assets/css/shop-experience.css', array('tasnafi-main'), filemtime($css_path));
+    }
+    if (file_exists($js_path)) {
+        wp_enqueue_script('tasnafi-shop-experience', get_template_directory_uri() . '/assets/js/shop-experience.js', array(), filemtime($js_path), true);
+    }
+}
+add_action('wp_enqueue_scripts', 'tasnafi_shop_experience_assets', 40);
 
 /**
  * Product variation swatches assets.
