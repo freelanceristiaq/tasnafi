@@ -1172,3 +1172,39 @@ body.woocommerce-checkout .wc-block-checkout .wc-block-components-notice-banner 
     }
 }
 
+
+
+/* =========================================================
+   TASNAFI HOTFIX — Checkout summary placement + stable loading
+   Keep the extra left-column summary out of the form flow.
+   The native WooCommerce sidebar summary remains the only
+   visible order summary; native Place Order stays in the form.
+========================================================= */
+body.woocommerce-checkout .wc-block-checkout
+.tasnafi-checkout-main-column .tasnafi-checkout-inline-summary {
+    display: none !important;
+}
+
+body.woocommerce-checkout .wc-block-checkout
+.tasnafi-checkout-summary-column .wc-block-components-order-summary {
+    margin-top: 0 !important;
+    margin-bottom: 18px !important;
+}
+
+body.woocommerce-checkout .wc-block-checkout
+.tasnafi-checkout-summary-column .wc-block-components-order-summary__content {
+    display: block;
+}
+
+body.woocommerce-checkout .wc-block-checkout
+.tasnafi-checkout-summary-column .wc-block-components-order-summary-item {
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+
+@media (max-width: 899px) {
+    body.woocommerce-checkout .wc-block-checkout
+    .tasnafi-checkout-summary-column {
+        position: static !important;
+    }
+}
