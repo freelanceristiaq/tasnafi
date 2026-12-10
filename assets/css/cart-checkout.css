@@ -908,3 +908,48 @@ body.woocommerce-cart .wp-block-woocommerce-cart
         padding: 17px;
     }
 }
+
+/* TASNAFI — Cart Product Spacing Refinement */
+
+/* More space between product image and details */
+body.woocommerce-cart .wp-block-woocommerce-cart
+.wc-block-cart-item__image {
+    padding-right: 24px !important;
+}
+
+body.woocommerce-cart .wp-block-woocommerce-cart
+.wc-block-cart-item__product {
+    padding-left: 14px !important;
+}
+
+/* More vertical breathing space between products */
+body.woocommerce-cart .wp-block-woocommerce-cart
+.wc-block-cart-items__row > td {
+    padding-top: 30px !important;
+    padding-bottom: 30px !important;
+}
+
+/* Better alignment for product image */
+body.woocommerce-cart .wp-block-woocommerce-cart
+.wc-block-cart-item__image img {
+    margin-top: 2px;
+}
+
+/* Mobile spacing */
+@media (max-width: 600px) {
+    body.woocommerce-cart .wp-block-woocommerce-cart
+    .wc-block-cart-item__image {
+        padding-right: 12px !important;
+    }
+
+    body.woocommerce-cart .wp-block-woocommerce-cart
+    .wc-block-cart-item__product {
+        padding-left: 8px !important;
+    }
+
+    body.woocommerce-cart .wp-block-woocommerce-cart
+    .wc-block-cart-items__row > td {
+        padding-top: 22px !important;
+        padding-bottom: 22px !important;
+    }
+}
