@@ -8535,3 +8535,236 @@ section.related.products[data-tasnafi-carousel="ready"]
     margin: 0 !important;
     transform: none !important;
 }
+
+/* ==========================================
+   TASNAFI — PREMIUM MINI CART DRAWER
+========================================== */
+
+.tasnafi-mini-cart-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    background: rgba(11, 19, 32, .48);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .25s ease, visibility .25s ease;
+}
+
+.tasnafi-mini-cart-overlay.is-visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.tasnafi-mini-cart-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 99999;
+    display: flex;
+    flex-direction: column;
+    width: min(440px, 100%);
+    height: 100dvh;
+    padding: 26px;
+    background: #fff;
+    box-shadow: -12px 0 40px rgba(11, 19, 32, .12);
+    transform: translateX(105%);
+    visibility: hidden;
+    transition: transform .3s ease, visibility .3s ease;
+}
+
+.tasnafi-mini-cart-drawer.is-open {
+    transform: translateX(0);
+    visibility: visible;
+}
+
+body.tasnafi-cart-drawer-open {
+    overflow: hidden;
+}
+
+.tasnafi-mini-cart-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e7e9ed;
+}
+
+.tasnafi-mini-cart-eyebrow {
+    color: #ff5a00;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .14em;
+}
+
+.tasnafi-mini-cart-header h2 {
+    margin: 5px 0 0;
+    color: #0b1320;
+    font-size: 25px;
+    font-weight: 900;
+}
+
+.tasnafi-mini-cart-close {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid #e7e9ed;
+    border-radius: 50%;
+    background: #fff;
+    color: #0b1320;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.tasnafi-mini-cart-content {
+    flex: 1;
+    min-height: 0;
+    padding: 20px 0;
+    overflow-y: auto;
+}
+
+.tasnafi-mini-cart-content ul.woocommerce-mini-cart {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tasnafi-mini-cart-content li.woocommerce-mini-cart-item {
+    position: relative;
+    min-height: 100px;
+    padding: 0 25px 18px 95px !important;
+    margin: 0 0 18px !important;
+    border-bottom: 1px solid #e7e9ed;
+    color: #0b1320;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.tasnafi-mini-cart-content li.woocommerce-mini-cart-item img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    float: none !important;
+    width: 78px !important;
+    height: 78px !important;
+    margin: 0 !important;
+    border: 1px solid #e7e9ed;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+.tasnafi-mini-cart-content li.woocommerce-mini-cart-item a:not(.remove) {
+    color: #0b1320;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.tasnafi-mini-cart-content li.woocommerce-mini-cart-item .remove {
+    position: absolute;
+    top: 0;
+    right: 0;
+    color: #a33a32 !important;
+    font-size: 18px;
+    text-decoration: none;
+}
+
+.tasnafi-mini-cart-content .quantity {
+    display: block;
+    margin-top: 7px;
+    color: #69717d;
+    font-size: 13px;
+}
+
+.tasnafi-mini-cart-content .quantity .amount {
+    color: #ff5a00;
+    font-weight: 800;
+}
+
+.tasnafi-mini-cart-content .woocommerce-mini-cart__empty-message {
+    padding: 45px 10px;
+    color: #69717d;
+    text-align: center;
+}
+
+.tasnafi-mini-cart-content .woocommerce-mini-cart__total {
+    display: none;
+}
+
+.tasnafi-mini-cart-content .woocommerce-mini-cart__buttons {
+    display: none;
+}
+
+.tasnafi-mini-cart-loading,
+.tasnafi-mini-cart-error {
+    padding: 30px 10px;
+    color: #69717d;
+    text-align: center;
+}
+
+.tasnafi-mini-cart-footer {
+    padding-top: 20px;
+    border-top: 1px solid #e7e9ed;
+}
+
+.tasnafi-mini-cart-subtotal {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #0b1320;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.tasnafi-mini-cart-subtotal-value {
+    color: #ff5a00;
+    font-size: 19px;
+    font-weight: 900;
+}
+
+.tasnafi-mini-cart-note {
+    margin: 10px 0 18px;
+    color: #69717d;
+    font-size: 12px;
+}
+
+.tasnafi-mini-cart-checkout,
+.tasnafi-mini-cart-view {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 50px;
+    margin-top: 10px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none !important;
+}
+
+.tasnafi-mini-cart-checkout {
+    background: #ff5a00;
+    color: #fff !important;
+}
+
+.tasnafi-mini-cart-checkout:hover {
+    background: #e64f00;
+    color: #fff !important;
+}
+
+.tasnafi-mini-cart-view {
+    border: 1px solid #e7e9ed;
+    background: #fff;
+    color: #0b1320 !important;
+}
+
+.tasnafi-mini-cart-view:hover {
+    border-color: #ff5a00;
+    color: #ff5a00 !important;
+}
+
+@media (max-width: 480px) {
+    .tasnafi-mini-cart-drawer {
+        padding: 20px;
+    }
+}
