@@ -955,26 +955,24 @@ body.woocommerce-cart .wp-block-woocommerce-cart
 }
 
 /* =====================================================
-   TASNAFI — CHECKOUT LAYOUT REBUILD
-   Desktop: checkout form on the left, order summary on the right.
-   Mobile: form first, order summary below.
-   WooCommerce Checkout Block structure; visual styling only.
+   TASNAFI — CHECKOUT RIGHT SUMMARY + ACTION LAYOUT
+   Keeps the original Cart styling intact.
+   WooCommerce Checkout Block only.
 ===================================================== */
 
-/* Checkout page container: restore normal centered width */
+/* Give the checkout page a reliable centered desktop width */
 body.woocommerce-checkout .wp-block-woocommerce-checkout {
+    width: calc(100% - 48px) !important;
+    max-width: 1180px !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
     position: static !important;
     left: auto !important;
     transform: none !important;
-    width: 100% !important;
-    max-width: 1180px !important;
-    margin: 0 auto !important;
-    padding-left: 20px;
-    padding-right: 20px;
-    box-sizing: border-box;
+    box-sizing: border-box !important;
 }
 
-/* Checkout block must remain full width inside its page container */
+/* Reset the checkout block itself; layout belongs to its inner wrapper */
 body.woocommerce-checkout .wp-block-woocommerce-checkout .wc-block-checkout {
     display: block !important;
     width: 100% !important;
@@ -982,130 +980,146 @@ body.woocommerce-checkout .wp-block-woocommerce-checkout .wc-block-checkout {
     margin: 0 !important;
 }
 
-/* The WooCommerce Blocks two-column wrapper */
+/* Actual WooCommerce Blocks sidebar layout wrapper */
 body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar-layout {
     display: grid !important;
-    grid-template-columns: minmax(0, 1.45fr) minmax(320px, 0.9fr) !important;
+    grid-template-columns: minmax(0, 1.35fr) minmax(360px, .9fr) !important;
     column-gap: 40px !important;
-    row-gap: 28px !important;
+    row-gap: 24px !important;
     align-items: start !important;
     width: 100% !important;
     max-width: 100% !important;
     margin: 0 !important;
 }
 
-/* Left column: contact, billing, shipping, payment, notes and order action */
-body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar-layout > .wc-block-components-main {
+/* Support both WooCommerce class naming patterns for the left form column */
+body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar-layout > .wc-block-components-main,
+body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar-layout > .wc-block-checkout__main {
     grid-column: 1 !important;
     grid-row: 1 !important;
     width: 100% !important;
-    min-width: 0 !important;
     max-width: none !important;
+    min-width: 0 !important;
     margin: 0 !important;
     padding: 0 !important;
-    box-sizing: border-box;
+    box-sizing: border-box !important;
 }
 
-/* Right column: order summary and totals */
-body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar-layout > .wc-block-components-sidebar {
+/* Support both WooCommerce class naming patterns for the right summary column */
+body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar-layout > .wc-block-components-sidebar,
+body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar-layout > .wc-block-checkout__sidebar {
     grid-column: 2 !important;
     grid-row: 1 !important;
     display: block !important;
     width: 100% !important;
-    min-width: 0 !important;
     max-width: none !important;
+    min-width: 0 !important;
     margin: 0 !important;
     padding: 24px !important;
-    position: sticky;
-    top: 24px;
+    position: sticky !important;
+    top: 24px !important;
     align-self: start !important;
-    box-sizing: border-box;
-    border: 1px solid var(--tasnafi-border);
-    border-radius: 18px;
-    background: #fff;
-    box-shadow: 0 10px 30px rgba(11, 19, 32, .055);
+    box-sizing: border-box !important;
+    border: 1px solid var(--tasnafi-border) !important;
+    border-radius: 18px !important;
+    background: #fff !important;
+    box-shadow: 0 10px 30px rgba(11, 19, 32, .055) !important;
 }
 
-/* Keep checkout form controls from shrinking */
+/* Keep form controls full width inside the left column */
 body.woocommerce-checkout .wc-block-checkout .wc-block-components-main,
-body.woocommerce-checkout .wc-block-checkout .wc-block-components-main form,
-body.woocommerce-checkout .wc-block-checkout .wc-block-components-main .wc-block-components-checkout-step {
-    min-width: 0;
-    max-width: 100%;
+body.woocommerce-checkout .wc-block-checkout .wc-block-checkout__main {
+    min-width: 0 !important;
 }
 
 body.woocommerce-checkout .wc-block-checkout .wc-block-components-main .wc-block-components-text-input,
+body.woocommerce-checkout .wc-block-checkout .wc-block-checkout__main .wc-block-components-text-input,
 body.woocommerce-checkout .wc-block-checkout .wc-block-components-main .wc-block-components-select,
-body.woocommerce-checkout .wc-block-checkout .wc-block-components-main .wc-block-components-combobox {
-    max-width: 100%;
+body.woocommerce-checkout .wc-block-checkout .wc-block-checkout__main .wc-block-components-select,
+body.woocommerce-checkout .wc-block-checkout .wc-block-components-main .wc-block-components-combobox,
+body.woocommerce-checkout .wc-block-checkout .wc-block-checkout__main .wc-block-components-combobox {
+    width: 100% !important;
+    max-width: 100% !important;
 }
 
-/* Order summary card content */
-body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar .wc-block-components-order-summary {
-    margin-top: 0;
-    margin-bottom: 16px;
+/* Right-side order summary presentation */
+body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar .wc-block-components-order-summary,
+body.woocommerce-checkout .wc-block-checkout .wc-block-checkout__sidebar .wc-block-components-order-summary {
+    margin-top: 0 !important;
+    margin-bottom: 16px !important;
     border-color: var(--tasnafi-border) !important;
 }
 
-body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar .wc-block-components-order-summary-item__image img {
-    width: 64px;
-    height: 64px;
+body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar .wc-block-components-order-summary-item__image img,
+body.woocommerce-checkout .wc-block-checkout .wc-block-checkout__sidebar .wc-block-components-order-summary-item__image img {
+    width: 64px !important;
+    height: 64px !important;
     object-fit: cover;
     border: 1px solid var(--tasnafi-border);
     border-radius: 10px;
 }
 
-body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar .wc-block-components-product-name {
-    color: var(--tasnafi-ink);
+body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar .wc-block-components-product-name,
+body.woocommerce-checkout .wc-block-checkout .wc-block-checkout__sidebar .wc-block-components-product-name {
+    color: var(--tasnafi-ink) !important;
     font-weight: 800;
-    text-decoration: none;
+    text-decoration: none !important;
 }
 
 body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar .wc-block-components-totals-wrapper,
-body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar .wc-block-components-totals-item {
+body.woocommerce-checkout .wc-block-checkout .wc-block-checkout__sidebar .wc-block-components-totals-wrapper,
+body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar .wc-block-components-totals-item,
+body.woocommerce-checkout .wc-block-checkout .wc-block-checkout__sidebar .wc-block-components-totals-item {
     border-color: var(--tasnafi-border) !important;
 }
 
-body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar .wc-block-components-totals-coupon-link {
+body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar .wc-block-components-totals-coupon-link,
+body.woocommerce-checkout .wc-block-checkout .wc-block-checkout__sidebar .wc-block-components-totals-coupon-link {
     color: var(--tasnafi-orange) !important;
     font-weight: 800;
 }
 
-/* Place order button stays in WooCommerce's native form/action area */
-body.woocommerce-checkout .wc-block-checkout .wc-block-components-main .wc-block-checkout__actions,
-body.woocommerce-checkout .wc-block-checkout .wc-block-components-main .wc-block-checkout__actions_row {
-    width: 100%;
+/* Preserve native order placement area; keep its full-width CTA styling */
+body.woocommerce-checkout .wc-block-checkout .wc-block-components-checkout-place-order-button,
+body.woocommerce-checkout .wc-block-checkout .wc-block-checkout__actions_row .wc-block-components-button {
+    width: 100% !important;
+    min-height: 54px !important;
+    border: 0 !important;
+    border-radius: 999px !important;
+    background: var(--tasnafi-orange) !important;
+    color: #fff !important;
+    font-weight: 900 !important;
 }
 
-/* Do not hide or visually suppress the payment availability notice */
-body.woocommerce-checkout .wc-block-checkout .wc-block-components-main .wc-block-components-notice-banner {
+/* Payment availability notice remains visible */
+body.woocommerce-checkout .wc-block-checkout .wc-block-components-notice-banner {
     width: 100%;
     box-sizing: border-box;
     border-radius: 10px;
 }
 
-/* Tablet/mobile: one column, form first and summary second */
+/* Tablet and mobile: stack form first, summary second */
 @media (max-width: 899px) {
     body.woocommerce-checkout .wp-block-woocommerce-checkout {
-        width: 100% !important;
+        width: calc(100% - 32px) !important;
         max-width: 100% !important;
-        padding-left: 16px;
-        padding-right: 16px;
     }
 
     body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar-layout {
         display: flex !important;
         flex-direction: column !important;
-        gap: 24px !important;
+        gap: 22px !important;
         width: 100% !important;
     }
 
-    body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar-layout > .wc-block-components-main {
+    body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar-layout > .wc-block-components-main,
+    body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar-layout > .wc-block-checkout__main {
         order: 1 !important;
         width: 100% !important;
     }
 
-    body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar-layout > .wc-block-components-sidebar {
+    body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar-layout > .wc-block-components-sidebar,
+    body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar-layout > .wc-block-checkout__sidebar {
         order: 2 !important;
         position: static !important;
         width: 100% !important;
@@ -1113,19 +1127,18 @@ body.woocommerce-checkout .wc-block-checkout .wc-block-components-main .wc-block
     }
 }
 
-/* Small phones */
 @media (max-width: 600px) {
     body.woocommerce-checkout .wp-block-woocommerce-checkout {
-        padding-left: 12px;
-        padding-right: 12px;
+        width: calc(100% - 24px) !important;
     }
 
     body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar-layout {
-        gap: 20px !important;
+        gap: 18px !important;
     }
 
-    body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar-layout > .wc-block-components-sidebar {
+    body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar-layout > .wc-block-components-sidebar,
+    body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar-layout > .wc-block-checkout__sidebar {
         padding: 16px !important;
-        border-radius: 14px;
+        border-radius: 14px !important;
     }
 }
