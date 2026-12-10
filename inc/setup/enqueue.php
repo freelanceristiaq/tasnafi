@@ -62,6 +62,9 @@ function tasnafi_assets() {
                 : '#'
         )
     );
+
+    'ajaxUrl' => admin_url('admin-ajax.php'),
+'miniCartNonce' => wp_create_nonce('tasnafi_mini_cart_nonce'),
 }
 add_action('wp_enqueue_scripts', 'tasnafi_assets');
 
