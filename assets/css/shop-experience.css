@@ -53,3 +53,12 @@ body.tax-product_tag .tasnafi-shop-categories {
   .tasnafi-filter-backdrop:not([hidden]) { display:block; position:fixed; z-index:100000; inset:0; background:rgba(11,19,32,.48); }
   body.tasnafi-filter-lock { overflow:hidden; }
 }
+
+/* Phase 5: subtle AJAX loading feedback; archive-only selectors. */
+body.woocommerce-shop ul.products.tasnafi-ajax-loading,
+body.post-type-archive-product ul.products.tasnafi-ajax-loading,
+body.tax-product_cat ul.products.tasnafi-ajax-loading,
+body.tax-product_tag ul.products.tasnafi-ajax-loading,
+.woocommerce-result-count.tasnafi-ajax-loading,
+.woocommerce-pagination.tasnafi-ajax-loading { opacity:.45; pointer-events:none; transition:opacity .18s ease; }
+.tasnafi-filter-panel.tasnafi-filter-loading .tasnafi-filter-apply { opacity:.65; cursor:wait; }
