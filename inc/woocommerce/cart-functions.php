@@ -123,3 +123,170 @@ function tasnafi_ajax_mini_cart_contents() {
 
 add_action('wp_ajax_tasnafi_get_mini_cart', 'tasnafi_ajax_mini_cart_contents');
 add_action('wp_ajax_nopriv_tasnafi_get_mini_cart', 'tasnafi_ajax_mini_cart_contents');
+
+
+/**
+ * TASNAFI Phase 7.2 — Mini Cart AJAX actions
+ */
+
+function tasnafi_mini_cart_get_free_shipping_threshold() {
+
+    if (!class_exists('WC_Shipping_Zones')) {
+        return 0;
+    }
+
+    $thresholds = array();
+
+    $zones = WC_Shipping_Zones::get_zones();
+
+    // Include the default shipping zone (zone 0).
+    $default_zone = new WC_Shipping_Zone(0);
+    $zones[] = array(
+        'shipping_methods' => $default_zone->get_shipping_methods(true)
+    );
+
+    foreach ($zones as $zone) {
+        $methods = isset($zone['shipping_methods'])
+            ? $zone['shipping_methods']
+            : array();
+
+        foreach ($methods as $method) {
+            if (
+                'free_shipping' === $method->id &&
+                'yes' === $method->enabled &&
+                !empty($method->min_amount)
+            ) {
+                $thresholds[] = (float) $method->min_amount;
+            }
+        }
+    }
+
+    return !empty($thresholds) ? min($thresholds) : 0;
+}
+
+
+function tasnafi_mini_cart_get_response() {
+
+    if (!function_exists('WC') || !WC()->cart) {
+        return array(
+            'html' => '',
+            'count' => 0,
+            'subtotal' => '',
+            'shipping_threshold' => 0,
+            'shipping_remaining' => 0,
+            'shipping_percent' => 0,
+            'shipping_message' => 'Your cart is empty.'
+        );
+    }
+
+    ob_start();
+    woocommerce_mini_cart();
+    $html = ob_get_clean();
+
+    $cart = WC()->cart;
+    $threshold = tasnafi_mini_cart_get_free_shipping_threshold();
+
+    // Cart subtotal after discounts, before shipping.
+    $subtotal = (float) $cart->get_subtotal()
+        - (float) $cart->get_discount_total();
+
+    $remaining = $threshold > 0
+        ? max(0, $threshold - $subtotal)
+        : 0;
+
+    $percent = $threshold > 0
+        ? min(100, ($subtotal / $threshold) * 100)
+        : 0;
+
+    if ($threshold <= 0) {
+        $message = 'Free shipping is not currently configured.';
+    } elseif ($remaining <= 0) {
+        $message = 'You have unlocked free shipping!';
+    } else {
+        $message = sprintf(
+            'Add %s more to unlock free shipping!',
+            wc_price($remaining)
+        );
+    }
+
+    return array(
+        'html' => $html,
+        'count' => $cart->get_cart_contents_count(),
+        'subtotal' => $cart->get_cart_subtotal(),
+        'shipping_threshold' => $threshold,
+        'shipping_remaining' => $remaining,
+        'shipping_percent' => round($percent, 2),
+        'shipping_message' => $message
+    );
+}
+
+
+/**
+ * Update cart item quantity.
+ */
+function tasnafi_ajax_update_mini_cart_item() {
+
+    check_ajax_referer('tasnafi_mini_cart_nonce', 'nonce');
+
+    if (!function_exists('WC') || !WC()->cart) {
+        wp_send_json_error(array('message' => 'Cart unavailable.'));
+    }
+
+    $cart_key = isset($_POST['cart_key'])
+        ? wc_clean(wp_unslash($_POST['cart_key']))
+        : '';
+
+    $quantity = isset($_POST['quantity'])
+        ? absint($_POST['quantity'])
+        : 1;
+
+    $cart = WC()->cart;
+    $cart_contents = $cart->get_cart();
+
+    if (!$cart_key || !isset($cart_contents[$cart_key])) {
+        wp_send_json_error(array('message' => 'Cart item not found.'));
+    }
+
+    if ($quantity < 1) {
+        $cart->remove_cart_item($cart_key);
+    } else {
+        $cart->set_quantity($cart_key, $quantity, true);
+    }
+
+    $cart->calculate_totals();
+
+    wp_send_json_success(tasnafi_mini_cart_get_response());
+}
+add_action('wp_ajax_tasnafi_update_mini_cart_item', 'tasnafi_ajax_update_mini_cart_item');
+add_action('wp_ajax_nopriv_tasnafi_update_mini_cart_item', 'tasnafi_ajax_update_mini_cart_item');
+
+
+/**
+ * Remove cart item.
+ */
+function tasnafi_ajax_remove_mini_cart_item() {
+
+    check_ajax_referer('tasnafi_mini_cart_nonce', 'nonce');
+
+    if (!function_exists('WC') || !WC()->cart) {
+        wp_send_json_error(array('message' => 'Cart unavailable.'));
+    }
+
+    $cart_key = isset($_POST['cart_key'])
+        ? wc_clean(wp_unslash($_POST['cart_key']))
+        : '';
+
+    $cart = WC()->cart;
+    $cart_contents = $cart->get_cart();
+
+    if (!$cart_key || !isset($cart_contents[$cart_key])) {
+        wp_send_json_error(array('message' => 'Cart item not found.'));
+    }
+
+    $cart->remove_cart_item($cart_key);
+    $cart->calculate_totals();
+
+    wp_send_json_success(tasnafi_mini_cart_get_response());
+}
+add_action('wp_ajax_tasnafi_remove_mini_cart_item', 'tasnafi_ajax_remove_mini_cart_item');
+add_action('wp_ajax_nopriv_tasnafi_remove_mini_cart_item', 'tasnafi_ajax_remove_mini_cart_item');
