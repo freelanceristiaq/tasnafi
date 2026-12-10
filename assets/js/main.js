@@ -457,9 +457,13 @@ jQuery(function ($) {
             const cartKey = removeButton.attr('data-cart_item_key');
             if (!cartKey) return;
 
-            const quantityText = item.find('.quantity').first().text();
-            const match = quantityText.match(/(?:^|\\s)(\\d+)\\s*[×x]/i);
-            const quantity = match ? parseInt(match[1], 10) : 1;
+            // Prefer WooCommerce's dedicated quantity node when available.
+            // Otherwise parse the first integer from text such as "2 × $14.99".
+            const quantityElement = item.find('.quantity .product-quantity').first();
+            const quantityText = item.find('.quantity').first().text().replace(/\s+/g, ' ').trim();
+            const quantitySource = quantityElement.length ? quantityElement.text() : quantityText;
+            const match = quantitySource.match(/(\d+)/);
+            const quantity = match ? Math.max(1, parseInt(match[1], 10)) : 1;
 
             const controls = $('<div>', {
                 class: 'tasnafi-mini-cart-quantity',
