@@ -1,115 +1,117 @@
 /**
- * TASNAFI — Checkout order summary placement.
- *
- * Hide the duplicate totals/order-summary card rendered in the main column,
- * expand the native WooCommerce summary in the sidebar, and leave the native
- * Place Order button untouched inside WooCommerce's checkout form.
- *
- * Deliberately uses a few one-shot passes instead of a MutationObserver.
+ * TASNAFI Checkout layout helper.
+ * Keep the native WooCommerce sidebar at the top of the right column and
+ * expand its native order summary. Do not move React-managed nodes or submit
+ * the order programmatically.
  */
 (function () {
     'use strict';
 
-    function textOf(node) {
-        return (node && (node.innerText || node.textContent) || '')
-            .replace(/\\s+/g, ' ')
-            .trim()
-            .toLowerCase();
-    }
+    function hideLeftDuplicate() {
+        var checkout = document.querySelector('body.woocommerce-checkout .wc-block-checkout');
+        if (!checkout) return;
 
-    function hideInlineSummary(main) {
+        var main = checkout.querySelector(
+            '.wc-block-components-sidebar-layout > .wc-block-components-main, ' +
+            '.wc-block-components-sidebar-layout > .wc-block-checkout__main'
+        );
         if (!main) return;
 
-        // First cover WooCommerce's known wrapper classes.
+        // Preserve the working duplicate-summary removal from the deployed theme.
         main.querySelectorAll(
             '.wc-block-checkout__order-summary, .wc-block-components-order-summary'
         ).forEach(function (node) {
             node.classList.add('tasnafi-hide-inline-order-summary');
         });
 
-        // Some WooCommerce Blocks versions render the coupon/subtotal/total
-        // panel without the older order-summary wrapper class. Find its
-        // "Order summary" heading and hide the nearest compact ancestor that
-        // contains both the coupon control and the total row.
-        var headings = main.querySelectorAll('h1, h2, h3, h4, [role="heading"]');
+        var headings = main.querySelectorAll('h1,h2,h3,h4,[role="heading"]');
         headings.forEach(function (heading) {
-            if (textOf(heading) !== 'order summary') return;
-
-            var candidate = heading;
-            for (var level = 0; level < 6 && candidate && candidate !== main; level++) {
-                candidate = candidate.parentElement;
-                if (!candidate || candidate === main) break;
-
-                var hasCoupon = !!candidate.querySelector(
-                    '.wc-block-components-totals-coupon, .wc-block-components-totals-coupon-link'
+            if ((heading.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase() !== 'order summary') return;
+            var node = heading;
+            for (var i = 0; i < 8 && node && node !== main; i++) {
+                node = node.parentElement;
+                if (!node || node === main) break;
+                var coupon = node.querySelector(
+                    '.wc-block-components-totals-coupon, .wc-block-components-totals-coupon-link, [class*="totals-coupon"]'
                 );
-                var hasTotal = !!candidate.querySelector(
-                    '.wc-block-components-totals-footer-item, .wc-block-components-totals-item'
+                var total = node.querySelector(
+                    '.wc-block-components-totals-footer-item, .wc-block-components-totals-item, [class*="totals-footer"]'
                 );
-
-                if (hasCoupon && hasTotal) {
-                    candidate.classList.add('tasnafi-hide-inline-order-summary');
+                var action = node.querySelector(
+                    '.wc-block-components-checkout-place-order-button, .wc-block-checkout__actions_row'
+                );
+                if (coupon && total && !action) {
+                    node.classList.add('tasnafi-hide-inline-order-summary');
                     break;
                 }
+                if (node.matches('form,.wc-block-components-main,.wc-block-checkout__main')) break;
             }
         });
     }
 
-    function expandSidebar(sidebar) {
-        if (!sidebar) return;
-
-        var summary = sidebar.querySelector('.wc-block-components-order-summary');
-        if (!summary) return;
-
-        // WooCommerce Blocks versions have used more than one toggle class.
-        // Prefer the summary's own button, then any collapsed disclosure
-        // control inside this sidebar summary.
-        var toggle = summary.querySelector(
-            'button.wc-block-components-order-summary__button, ' +
-            'button[aria-expanded="false"], [role="button"][aria-expanded="false"]'
-        );
-
-        if (toggle && toggle.getAttribute('aria-expanded') === 'false') {
-            toggle.click();
-        }
-
-        // Keep the expanded content visible after the native toggle updates.
-        summary.classList.add('tasnafi-sidebar-summary-open');
-    }
-
-    function apply() {
-        var checkout = document.querySelector(
-            'body.woocommerce-checkout .wc-block-checkout'
-        );
+    function positionAndExpandSidebar() {
+        var checkout = document.querySelector('body.woocommerce-checkout .wc-block-checkout');
         if (!checkout) return;
 
         var layout = checkout.querySelector('.wc-block-components-sidebar-layout');
         if (!layout) return;
 
-        var main = layout.querySelector(
-            ':scope > .wc-block-components-main, :scope > .wc-block-checkout__main'
-        );
         var sidebar = layout.querySelector(
-            ':scope > .wc-block-components-sidebar, :scope > .wc-block-checkout__sidebar'
+            ':scope > .wc-block-components-sidebar, ' +
+            ':scope > .wc-block-checkout__sidebar, ' +
+            ':scope > .wc-block-components-sidebar-layout__sidebar'
         );
 
-        hideInlineSummary(main);
-        expandSidebar(sidebar);
-        checkout.classList.add('tasnafi-summary-placement-ready');
+        // Tag the real sidebar so CSS can reliably place it in grid row one.
+        if (sidebar) sidebar.classList.add('tasnafi-sidebar-top');
+
+        var summary = (sidebar || layout).querySelector('.wc-block-components-order-summary');
+        if (!summary) return;
+
+        summary.classList.add('tasnafi-sidebar-summary-open');
+
+        var content = summary.querySelector(
+            '.wc-block-components-order-summary__content, .wc-block-components-order-summary__items'
+        );
+        var toggle = summary.querySelector(
+            'button.wc-block-components-order-summary__button, ' +
+            'button[aria-expanded], [role="button"][aria-expanded]'
+        );
+
+        var contentHidden = false;
+        if (content) {
+            var style = window.getComputedStyle(content);
+            contentHidden = content.hidden ||
+                content.getAttribute('aria-hidden') === 'true' ||
+                style.display === 'none' ||
+                style.visibility === 'hidden' ||
+                content.getBoundingClientRect().height === 0;
+        }
+
+        if (toggle && (toggle.getAttribute('aria-expanded') === 'false' || contentHidden)) {
+            if (toggle.dataset.tasnafiExpandAttempt !== '1') {
+                toggle.dataset.tasnafiExpandAttempt = '1';
+                toggle.click();
+            }
+        }
     }
 
-    function runPasses() {
+    function apply() {
+        hideLeftDuplicate();
+        positionAndExpandSidebar();
+    }
+
+    function schedulePasses() {
         apply();
-        window.setTimeout(apply, 400);
-        window.setTimeout(apply, 1100);
-        window.setTimeout(apply, 2200);
+        window.setTimeout(apply, 500);
+        window.setTimeout(apply, 1300);
+        window.setTimeout(apply, 2400);
     }
 
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', runPasses, { once: true });
+        document.addEventListener('DOMContentLoaded', schedulePasses, { once: true });
     } else {
-        runPasses();
+        schedulePasses();
     }
-
     window.addEventListener('load', apply, { once: true });
 })();
