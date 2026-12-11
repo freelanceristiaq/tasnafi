@@ -1471,7 +1471,7 @@ body.woocommerce-checkout .wc-block-checkout .wc-block-components-checkout-step_
         position-anchor: --tasnafi-order-summary;
 
         top: calc(anchor(bottom) + 24px) !important;
-        left: anchor(left) !important;
+        right: anchor(right) !important;
 
         width: anchor-size(width) !important;
         max-width: anchor-size(width) !important;
