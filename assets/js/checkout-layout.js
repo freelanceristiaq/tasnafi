@@ -56,25 +56,41 @@
     }
 
     function expandSidebar(sidebar) {
-        if (!sidebar) return;
+        if (!sidebar) return null;
 
         var summary = sidebar.querySelector('.wc-block-components-order-summary');
-        if (!summary) return;
+        if (!summary) return null;
 
-        // WooCommerce Blocks versions have used more than one toggle class.
-        // Prefer the summary's own button, then any collapsed disclosure
-        // control inside this sidebar summary.
+        summary.classList.add('tasnafi-summary-always-open');
+
+        // Do not click the disclosure button. Force the native content open
+        // visually and expose the expanded state for assistive technology.
         var toggle = summary.querySelector(
             'button.wc-block-components-order-summary__button, ' +
-            'button[aria-expanded="false"], [role="button"][aria-expanded="false"]'
+            'button[aria-expanded], [role="button"][aria-expanded]'
         );
 
-        if (toggle && toggle.getAttribute('aria-expanded') === 'false') {
-            toggle.click();
+        if (toggle) {
+            toggle.setAttribute('aria-expanded', 'true');
+            toggle.setAttribute('aria-disabled', 'true');
+            toggle.style.pointerEvents = 'none';
+            toggle.style.cursor = 'default';
         }
 
-        // Keep the expanded content visible after the native toggle updates.
-        summary.classList.add('tasnafi-sidebar-summary-open');
+        summary.querySelectorAll(
+            '.wc-block-components-order-summary__content, ' +
+            '.wc-block-components-order-summary__items'
+        ).forEach(function (content) {
+            content.hidden = false;
+            content.removeAttribute('aria-hidden');
+            content.style.setProperty('display', 'block', 'important');
+            content.style.setProperty('height', 'auto', 'important');
+            content.style.setProperty('max-height', 'none', 'important');
+            content.style.setProperty('visibility', 'visible', 'important');
+            content.style.setProperty('opacity', '1', 'important');
+        });
+
+        return summary;
     }
 
     function apply() {
@@ -209,4 +225,100 @@
     }
     window.addEventListener('load', positionPaymentOnly, { once: true });
     window.addEventListener('resize', positionPaymentOnly);
+})();
+
+
+/**
+ * TASNAFI — place the expanded Order Summary in the free left area.
+ * Payment Options remains on the right. The summary's native WooCommerce
+ * node is not moved in the React tree; it is visually positioned over the
+ * left column, avoiding broken checkout state or event handlers.
+ */
+(function () {
+    'use strict';
+
+    function placeSummaryLeft() {
+        var checkout = document.querySelector('body.woocommerce-checkout .wc-block-checkout');
+        if (!checkout) return;
+
+        var layout = checkout.querySelector('.wc-block-components-sidebar-layout');
+        if (!layout) return;
+
+        var main = layout.querySelector(
+            ':scope > .wc-block-components-main, :scope > .wc-block-checkout__main'
+        );
+        var sidebar = layout.querySelector(
+            ':scope > .wc-block-components-sidebar, :scope > .wc-block-checkout__sidebar'
+        );
+        if (!main || !sidebar) return;
+
+        var summary = sidebar.querySelector('.wc-block-components-order-summary');
+        if (!summary) return;
+
+        if (window.matchMedia('(max-width: 899px)').matches) {
+            // On small screens, restore the normal stacked flow.
+            layout.style.removeProperty('position');
+            sidebar.style.removeProperty('height');
+            sidebar.style.removeProperty('min-height');
+            sidebar.style.removeProperty('padding');
+            sidebar.style.removeProperty('border');
+            sidebar.style.removeProperty('background');
+            sidebar.style.removeProperty('box-shadow');
+            summary.style.removeProperty('position');
+            summary.style.removeProperty('top');
+            summary.style.removeProperty('left');
+            summary.style.removeProperty('width');
+            summary.style.removeProperty('max-width');
+            return;
+        }
+
+        var mainRect = main.getBoundingClientRect();
+        var layoutRect = layout.getBoundingClientRect();
+        var payment = main.querySelector('.tasnafi-payment-right-column');
+        var paymentRect = payment ? payment.getBoundingClientRect() : null;
+
+        // Align the summary with the open space alongside the Payment Options
+        // section. If payment has not hydrated yet, use the billing-area end.
+        var top = paymentRect
+            ? paymentRect.top - layoutRect.top + layout.scrollTop
+            : Math.max(0, mainRect.height * 0.58);
+
+        layout.style.position = 'relative';
+        layout.style.overflow = 'visible';
+
+        // Collapse only the empty sidebar shell; the real native summary
+        // remains visible as an absolutely positioned child of the layout.
+        sidebar.style.position = 'static';
+        sidebar.style.height = '0';
+        sidebar.style.minHeight = '0';
+        sidebar.style.padding = '0';
+        sidebar.style.border = '0';
+        sidebar.style.background = 'transparent';
+        sidebar.style.boxShadow = 'none';
+        sidebar.style.overflow = 'visible';
+
+        summary.classList.add('tasnafi-summary-left-expanded');
+        summary.style.position = 'absolute';
+        summary.style.top = Math.round(top) + 'px';
+        summary.style.left = '0';
+        summary.style.width = Math.round(mainRect.width) + 'px';
+        summary.style.maxWidth = Math.round(mainRect.width) + 'px';
+        summary.style.zIndex = '3';
+        summary.style.margin = '0';
+        summary.style.boxSizing = 'border-box';
+    }
+
+    function run() {
+        placeSummaryLeft();
+        window.setTimeout(placeSummaryLeft, 600);
+        window.setTimeout(placeSummaryLeft, 1500);
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', run, { once: true });
+    } else {
+        run();
+    }
+    window.addEventListener('load', placeSummaryLeft, { once: true });
+    window.addEventListener('resize', placeSummaryLeft);
 })();
