@@ -1205,3 +1205,10 @@ body.woocommerce-checkout .wc-block-checkout
 .wc-block-checkout__sidebar .wc-block-components-order-summary__button {
     width: 100%;
 }
+
+
+/* TASNAFI — hide only the duplicate left Checkout Totals panel.
+   The right sidebar and native Place Order action remain untouched. */
+body.woocommerce-checkout .wc-block-checkout .tasnafi-hide-left-checkout-totals {
+    display: none !important;
+}
