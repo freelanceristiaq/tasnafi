@@ -1,11 +1,12 @@
 /**
  * TASNAFI — Checkout layout
- * Desktop:
+ * Desktop (>=900px):
  *  - Order Summary on the RIGHT, always open.
- *  - Place Order button on the RIGHT, directly below the summary.
- *  - Payment options stay on the LEFT (native position).
- * Mobile: native stacked layout.
- * Native Woo nodes are not moved; the button is only positioned visually.
+ *  - Place Order on the RIGHT, directly below the summary.
+ *  - Payment options stay on the LEFT.
+ * Mobile (<900px):
+ *  - Form -> Order Summary (open) -> Place Order.
+ * Native Woo nodes are never moved; only CSS positioning/order is used.
  */
 (function () {
     'use strict';
@@ -14,6 +15,27 @@
     var DESKTOP = '(min-width: 900px)';
     var GAP = 24;
     var scheduled = false, applying = false, lastClick = 0;
+
+    /* ---------- Injected CSS (mobile ordering + toggle lock) ---------- */
+    (function injectCSS() {
+        if (document.getElementById('tasnafi-checkout-css')) return;
+        var css =
+            'body.woocommerce-checkout .tasnafi-summary-toggle{pointer-events:none!important;cursor:default!important}' +
+            'body.woocommerce-checkout .tasnafi-summary-toggle svg{display:none!important}' +
+            '@media (max-width:899px){' +
+            '  body.woocommerce-checkout .tasnafi-m-layout{display:flex!important;flex-direction:column!important;align-items:stretch!important;width:100%!important;position:static!important;min-height:0!important}' +
+            '  body.woocommerce-checkout .tasnafi-m-contents{display:contents!important}' +
+            '  body.woocommerce-checkout .tasnafi-m-layout > .tasnafi-m-pad{padding:0 16px;box-sizing:border-box;width:100%}' +
+            '  body.woocommerce-checkout .tasnafi-m-sidebar{order:1!important;width:100%!important;max-width:100%!important;margin:24px 0 0!important;padding:0 16px!important;box-sizing:border-box!important;position:static!important}' +
+            '  body.woocommerce-checkout .tasnafi-m-actions{order:2!important;width:100%!important;max-width:100%!important;margin:24px 0 0!important;padding:0 16px!important;box-sizing:border-box!important;position:static!important}' +
+            '  body.woocommerce-checkout .tasnafi-m-actions .wc-block-components-checkout-place-order-button{width:100%!important}' +
+            '  body.woocommerce-checkout .tasnafi-m-layout *{max-width:100%}' +
+            '}';
+        var style = document.createElement('style');
+        style.id = 'tasnafi-checkout-css';
+        style.textContent = css;
+        document.head.appendChild(style);
+    })();
 
     function isDesktop() { return window.matchMedia(DESKTOP).matches; }
 
@@ -72,13 +94,12 @@
         });
     }
 
-    // Hide the duplicate "Order summary" block in the left column (desktop only)
-    function toggleInlineSummary(main, hide) {
+    // Hide the duplicate "Order summary" block inside the left/main column
+    function hideInlineSummary(main) {
         main.querySelectorAll(
             '.wc-block-checkout__order-summary, .wc-block-components-order-summary'
         ).forEach(function (n) {
-            if (hide) n.style.setProperty('display', 'none', 'important');
-            else n.style.removeProperty('display');
+            n.style.setProperty('display', 'none', 'important');
         });
 
         main.querySelectorAll('h1,h2,h3,h4,[role="heading"]').forEach(function (h) {
@@ -91,8 +112,7 @@
                 var hasTotals = node.querySelector('.wc-block-components-totals-footer-item, .wc-block-components-totals-item');
                 var hasAction = node.querySelector('.wc-block-components-checkout-place-order-button, .wc-block-checkout__actions_row');
                 if (hasTotals && !hasAction) {
-                    if (hide) node.style.setProperty('display', 'none', 'important');
-                    else node.style.removeProperty('display');
+                    node.style.setProperty('display', 'none', 'important');
                     break;
                 }
             }
@@ -109,7 +129,7 @@
         });
     }
 
-    /* ---------- Place Order: move to the right ---------- */
+    /* ---------- Place Order ---------- */
 
     function findActions(main) {
         var a = main.querySelector('.wp-block-woocommerce-checkout-actions-block');
@@ -128,14 +148,17 @@
         return bottom;
     }
 
+    // Remove every desktop-only inline style
     function resetActions(parts, actions) {
         ['position','top','left','right','bottom','width','max-width','z-index','margin','box-sizing','transform']
             .forEach(function (p) { actions.style.removeProperty(p); });
         actions.classList.remove('tasnafi-place-order-card');
         parts.layout.style.removeProperty('min-height');
+        parts.layout.style.removeProperty('position');
+        parts.layout.style.removeProperty('overflow');
     }
 
-    function placeActions(parts, actions) {
+    function placeActionsDesktop(parts, actions) {
         var layout = parts.layout;
         layout.style.setProperty('position', 'relative', 'important');
         layout.style.setProperty('overflow', 'visible', 'important');
@@ -163,6 +186,42 @@
         }
     }
 
+    /* ---------- Mobile: Form -> Summary -> Place Order (CSS order only) ---------- */
+
+    function clearMobileClasses(parts) {
+        parts.layout.classList.remove('tasnafi-m-layout');
+        parts.sidebar.classList.remove('tasnafi-m-sidebar');
+        parts.layout.querySelectorAll('.tasnafi-m-contents').forEach(function (n) {
+            n.classList.remove('tasnafi-m-contents');
+        });
+        parts.layout.querySelectorAll('.tasnafi-m-actions').forEach(function (n) {
+            n.classList.remove('tasnafi-m-actions');
+        });
+        parts.layout.querySelectorAll('.tasnafi-m-pad').forEach(function (n) {
+            n.classList.remove('tasnafi-m-pad');
+        });
+    }
+
+    function applyMobile(parts, actions) {
+        parts.layout.classList.add('tasnafi-m-layout');
+        parts.sidebar.classList.add('tasnafi-m-sidebar');
+        actions.classList.add('tasnafi-m-actions');
+
+        // Dissolve every wrapper between the layout and the actions block,
+        // so the actions block becomes a direct flex item of the layout.
+        var node = actions.parentElement;
+        while (node && node !== parts.layout) {
+            node.classList.add('tasnafi-m-contents');
+            // keep side padding for the remaining form blocks
+            Array.prototype.forEach.call(node.children, function (child) {
+                if (child !== actions && !child.contains(actions)) {
+                    child.classList.add('tasnafi-m-pad');
+                }
+            });
+            node = node.parentElement;
+        }
+    }
+
     /* ---------- Apply ---------- */
 
     function apply() {
@@ -175,14 +234,20 @@
             var desktop = isDesktop();
 
             openSummary(parts.sidebar);
-            toggleInlineSummary(parts.main, desktop);
+            hideInlineSummary(parts.main);
             restorePayment(parts.main);
 
             var actions = findActions(parts.main);
             if (!actions) return;
 
-            if (desktop) placeActions(parts, actions);
-            else resetActions(parts, actions);
+            if (desktop) {
+                clearMobileClasses(parts);
+                placeActionsDesktop(parts, actions);
+            } else {
+                resetActions(parts, actions);
+                clearMobileClasses(parts);
+                applyMobile(parts, actions);
+            }
         } finally {
             applying = false;
         }
