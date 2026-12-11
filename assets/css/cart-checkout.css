@@ -1223,3 +1223,42 @@ body.woocommerce-checkout .wc-block-checkout
     visibility: visible !important;
     opacity: 1 !important;
 }
+
+
+/* =========================================================
+   TASNAFI — final native sidebar placement + expanded summary
+   Target all WooCommerce Checkout Block sidebar variants.
+========================================================= */
+@media (min-width: 900px) {
+    body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar-layout {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1.35fr) minmax(320px, .9fr) !important;
+        grid-template-rows: auto !important;
+        align-items: start !important;
+    }
+
+    body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar-layout > .wc-block-components-sidebar,
+    body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar-layout > .wc-block-checkout__sidebar,
+    body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar-layout > .wc-block-components-sidebar-layout__sidebar,
+    body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar-layout .tasnafi-sidebar-top {
+        grid-column: 2 !important;
+        grid-row: 1 !important;
+        align-self: start !important;
+        justify-self: stretch !important;
+        margin-block: 0 !important;
+        margin-top: 0 !important;
+        top: 24px !important;
+    }
+}
+
+/* Ensure summary content is not visually collapsed when the native
+   disclosure control has been expanded. */
+body.woocommerce-checkout .wc-block-checkout .wc-block-components-order-summary.tasnafi-sidebar-summary-open .wc-block-components-order-summary__content,
+body.woocommerce-checkout .wc-block-checkout .wc-block-components-order-summary.tasnafi-sidebar-summary-open .wc-block-components-order-summary__items {
+    display: block !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
