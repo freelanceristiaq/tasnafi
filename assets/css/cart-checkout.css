@@ -1207,8 +1207,19 @@ body.woocommerce-checkout .wc-block-checkout
 }
 
 
-/* TASNAFI — hide only the duplicate left Checkout Totals panel.
-   The right sidebar and native Place Order action remain untouched. */
-body.woocommerce-checkout .wc-block-checkout .tasnafi-hide-left-checkout-totals {
-    display: none !important;
+/* TASNAFI — keep the native right-hand order summary expanded. */
+body.woocommerce-checkout .wc-block-checkout
+.wc-block-components-sidebar .wc-block-components-order-summary__content,
+body.woocommerce-checkout .wc-block-checkout
+.wc-block-checkout__sidebar .wc-block-components-order-summary__content,
+body.woocommerce-checkout .wc-block-checkout
+.wc-block-components-sidebar .tasnafi-sidebar-summary-open .wc-block-components-order-summary__content,
+body.woocommerce-checkout .wc-block-checkout
+.wc-block-checkout__sidebar .tasnafi-sidebar-summary-open .wc-block-components-order-summary__content {
+    display: block !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    visibility: visible !important;
+    opacity: 1 !important;
 }
