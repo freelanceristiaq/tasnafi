@@ -164,26 +164,36 @@
         var payment = findPaymentSection(main);
         if (!main || !sidebar || !payment) return;
 
+        payment.classList.add('tasnafi-payment-right-column');
+
         if (window.matchMedia('(max-width: 899px)').matches) {
             payment.style.removeProperty('position');
+            payment.style.removeProperty('top');
             payment.style.removeProperty('left');
             payment.style.removeProperty('width');
             payment.style.removeProperty('max-width');
             payment.style.removeProperty('z-index');
+            payment.style.removeProperty('margin');
             return;
         }
 
-        var mainRect = main.getBoundingClientRect();
+        var layoutRect = layout.getBoundingClientRect();
+        var paymentRect = payment.getBoundingClientRect();
         var sidebarRect = sidebar.getBoundingClientRect();
-        var offset = Math.round(sidebarRect.left - mainRect.left);
-        var width = Math.round(sidebarRect.width);
 
-        payment.style.position = 'relative';
-        payment.style.left = offset + 'px';
-        payment.style.width = width + 'px';
-        payment.style.maxWidth = width + 'px';
+        // Position the existing payment section in the right column without
+        // reserving its old left-column space. Absolute positioning is
+        // relative to the checkout grid, so it scrolls naturally with the page
+        // and does not become sticky/fixed to the WordPress viewport.
+        layout.style.position = 'relative';
+        payment.style.position = 'absolute';
+        payment.style.top = Math.round(paymentRect.top - layoutRect.top + layout.scrollTop) + 'px';
+        payment.style.left = Math.round(sidebarRect.left - layoutRect.left + layout.scrollLeft) + 'px';
+        payment.style.width = Math.round(sidebarRect.width) + 'px';
+        payment.style.maxWidth = Math.round(sidebarRect.width) + 'px';
         payment.style.zIndex = '2';
         payment.style.boxSizing = 'border-box';
+        payment.style.margin = '0';
     }
 
     function runPaymentPosition() {
