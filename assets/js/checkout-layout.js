@@ -1,61 +1,88 @@
 /**
- * TASNAFI — Checkout order summary placement.
+ * TASNAFI — Checkout duplicate totals cleanup.
  *
- * Hide the duplicate totals/order-summary card rendered in the main column,
- * expand the native WooCommerce summary in the sidebar, and leave the native
- * Place Order button untouched inside WooCommerce's checkout form.
- *
- * Deliberately uses a few one-shot passes instead of a MutationObserver.
+ * The Checkout editor contains two native child blocks: Checkout Fields and
+ * Checkout Totals. WooCommerce also renders its responsive sidebar summary.
+ * This script hides only the extra left-column totals panel, never the native
+ * Place Order action, payment methods, terms, or the right sidebar summary.
  */
 (function () {
     'use strict';
 
-    function textOf(node) {
-        return (node && (node.innerText || node.textContent) || '')
-            .replace(/\\s+/g, ' ')
-            .trim()
-            .toLowerCase();
+    var HIDE_CLASS = 'tasnafi-hide-left-checkout-totals';
+
+    function normalise(value) {
+        return String(value || '').replace(/\\s+/g, ' ').trim().toLowerCase();
     }
 
-    function hideInlineSummary(main) {
-        if (!main) return;
+    function isSidebar(node, sidebar) {
+        return !!(sidebar && (node === sidebar || sidebar.contains(node)));
+    }
 
-        // First cover WooCommerce's known wrapper classes.
-        main.querySelectorAll(
-            '.wc-block-checkout__order-summary, .wc-block-components-order-summary'
-        ).forEach(function (node) {
-            node.classList.add('tasnafi-hide-inline-order-summary');
-        });
+    function containsCoupon(node) {
+        return !!node.querySelector(
+            '.wc-block-components-totals-coupon, ' +
+            '.wc-block-components-totals-coupon-link, ' +
+            '[class*="totals-coupon"]'
+        );
+    }
 
-        // Some WooCommerce Blocks versions render the coupon/subtotal/total
-        // panel without the older order-summary wrapper class. Find its
-        // "Order summary" heading and hide the nearest compact ancestor that
-        // contains both the coupon control and the total row.
-        var headings = main.querySelectorAll('h1, h2, h3, h4, [role="heading"]');
-        headings.forEach(function (heading) {
-            if (textOf(heading) !== 'order summary') return;
+    function containsTotal(node) {
+        return !!node.querySelector(
+            '.wc-block-components-totals-footer-item, ' +
+            '.wc-block-components-totals-item, ' +
+            '[class*="totals-footer"]'
+        );
+    }
 
-            var candidate = heading;
-            for (var level = 0; level < 6 && candidate && candidate !== main; level++) {
-                candidate = candidate.parentElement;
-                if (!candidate || candidate === main) break;
+    function containsCheckoutAction(node) {
+        return !!node.querySelector(
+            '.wc-block-components-checkout-place-order-button, ' +
+            '.wc-block-checkout__actions, ' +
+            '.wc-block-checkout__actions_row, ' +
+            'button[type="submit"][name="woocommerce_checkout_place_order"]'
+        );
+    }
 
-                var hasCoupon = !!candidate.querySelector(
-                    '.wc-block-components-totals-coupon, .wc-block-components-totals-coupon-link'
-                );
-                var hasTotal = !!candidate.querySelector(
-                    '.wc-block-components-totals-footer-item, .wc-block-components-totals-item'
-                );
+    function findAndHideLeftTotals(checkout, sidebar) {
+        // WooCommerce versions use different heading wrappers. Match by
+        // exact visible text rather than assuming a specific heading tag.
+        var candidates = checkout.querySelectorAll(
+            'h1,h2,h3,h4,[role="heading"],div,span,p'
+        );
 
-                if (hasCoupon && hasTotal) {
-                    candidate.classList.add('tasnafi-hide-inline-order-summary');
+        candidates.forEach(function (heading) {
+            if (isSidebar(heading, sidebar)) return;
+            if (normalise(heading.textContent) !== 'order summary') return;
+
+            // Walk upward and select the smallest ancestor containing the
+            // coupon and totals but not the native submit/payment form.
+            var parent = heading.parentElement;
+            for (var depth = 0; parent && depth < 12 && parent !== checkout; depth++) {
+                if (isSidebar(parent, sidebar)) break;
+
+                var hasCoupon = containsCoupon(parent);
+                var hasTotal = containsTotal(parent);
+                var hasAction = containsCheckoutAction(parent);
+
+                if (hasCoupon && hasTotal && !hasAction) {
+                    parent.classList.add(HIDE_CLASS);
                     break;
                 }
+
+                // Stop before climbing into the entire checkout form/fields.
+                if (parent.matches(
+                    '.wc-block-components-main, .wc-block-checkout__main, ' +
+                    '.wc-block-components-checkout-step, form'
+                )) {
+                    break;
+                }
+                parent = parent.parentElement;
             }
         });
     }
 
-    function expandSidebar(sidebar) {
+    function expandRightSummary(sidebar) {
         if (!sidebar) return;
 
         var summary = sidebar.querySelector('.wc-block-components-order-summary');
@@ -70,9 +97,6 @@
             toggle.dataset.tasnafiExpanded = '1';
             toggle.click();
         }
-
-        // The content should remain visible in the right-hand summary card.
-        summary.classList.add('tasnafi-sidebar-summary-open');
     }
 
     function apply() {
@@ -81,25 +105,19 @@
         );
         if (!checkout) return;
 
-        var layout = checkout.querySelector('.wc-block-components-sidebar-layout');
-        if (!layout) return;
-
-        var main = layout.querySelector(
-            ':scope > .wc-block-components-main, :scope > .wc-block-checkout__main'
-        );
+        var layout = checkout.querySelector('.wc-block-components-sidebar-layout') || checkout;
         var sidebar = layout.querySelector(
-            ':scope > .wc-block-components-sidebar, :scope > .wc-block-checkout__sidebar'
+            '.wc-block-components-sidebar, .wc-block-checkout__sidebar'
         );
 
-        hideInlineSummary(main);
-        expandSidebar(sidebar);
-        checkout.classList.add('tasnafi-summary-placement-ready');
+        findAndHideLeftTotals(layout, sidebar);
+        expandRightSummary(sidebar);
     }
 
     function runPasses() {
         apply();
-        window.setTimeout(apply, 500);
-        window.setTimeout(apply, 1400);
+        window.setTimeout(apply, 700);
+        window.setTimeout(apply, 1800);
     }
 
     if (document.readyState === 'loading') {
@@ -107,6 +125,5 @@
     } else {
         runPasses();
     }
-
     window.addEventListener('load', apply, { once: true });
 })();
