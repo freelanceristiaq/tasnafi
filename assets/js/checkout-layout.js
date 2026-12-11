@@ -1,117 +1,202 @@
 /**
- * TASNAFI Checkout layout helper.
- * Keep the native WooCommerce sidebar at the top of the right column and
- * expand its native order summary. Do not move React-managed nodes or submit
- * the order programmatically.
+ * TASNAFI — Checkout order summary placement.
+ *
+ * Hide the duplicate totals/order-summary card rendered in the main column,
+ * expand the native WooCommerce summary in the sidebar, and leave the native
+ * Place Order button untouched inside WooCommerce's checkout form.
+ *
+ * Deliberately uses a few one-shot passes instead of a MutationObserver.
  */
 (function () {
     'use strict';
 
-    function hideLeftDuplicate() {
-        var checkout = document.querySelector('body.woocommerce-checkout .wc-block-checkout');
-        if (!checkout) return;
+    function textOf(node) {
+        return (node && (node.innerText || node.textContent) || '')
+            .replace(/\\s+/g, ' ')
+            .trim()
+            .toLowerCase();
+    }
 
-        var main = checkout.querySelector(
-            '.wc-block-components-sidebar-layout > .wc-block-components-main, ' +
-            '.wc-block-components-sidebar-layout > .wc-block-checkout__main'
-        );
+    function hideInlineSummary(main) {
         if (!main) return;
 
-        // Preserve the working duplicate-summary removal from the deployed theme.
+        // First cover WooCommerce's known wrapper classes.
         main.querySelectorAll(
             '.wc-block-checkout__order-summary, .wc-block-components-order-summary'
         ).forEach(function (node) {
             node.classList.add('tasnafi-hide-inline-order-summary');
         });
 
-        var headings = main.querySelectorAll('h1,h2,h3,h4,[role="heading"]');
+        // Some WooCommerce Blocks versions render the coupon/subtotal/total
+        // panel without the older order-summary wrapper class. Find its
+        // "Order summary" heading and hide the nearest compact ancestor that
+        // contains both the coupon control and the total row.
+        var headings = main.querySelectorAll('h1, h2, h3, h4, [role="heading"]');
         headings.forEach(function (heading) {
-            if ((heading.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase() !== 'order summary') return;
-            var node = heading;
-            for (var i = 0; i < 8 && node && node !== main; i++) {
-                node = node.parentElement;
-                if (!node || node === main) break;
-                var coupon = node.querySelector(
-                    '.wc-block-components-totals-coupon, .wc-block-components-totals-coupon-link, [class*="totals-coupon"]'
+            if (textOf(heading) !== 'order summary') return;
+
+            var candidate = heading;
+            for (var level = 0; level < 6 && candidate && candidate !== main; level++) {
+                candidate = candidate.parentElement;
+                if (!candidate || candidate === main) break;
+
+                var hasCoupon = !!candidate.querySelector(
+                    '.wc-block-components-totals-coupon, .wc-block-components-totals-coupon-link'
                 );
-                var total = node.querySelector(
-                    '.wc-block-components-totals-footer-item, .wc-block-components-totals-item, [class*="totals-footer"]'
+                var hasTotal = !!candidate.querySelector(
+                    '.wc-block-components-totals-footer-item, .wc-block-components-totals-item'
                 );
-                var action = node.querySelector(
-                    '.wc-block-components-checkout-place-order-button, .wc-block-checkout__actions_row'
-                );
-                if (coupon && total && !action) {
-                    node.classList.add('tasnafi-hide-inline-order-summary');
+
+                if (hasCoupon && hasTotal) {
+                    candidate.classList.add('tasnafi-hide-inline-order-summary');
                     break;
                 }
-                if (node.matches('form,.wc-block-components-main,.wc-block-checkout__main')) break;
             }
         });
     }
 
-    function positionAndExpandSidebar() {
+    function expandSidebar(sidebar) {
+        if (!sidebar) return;
+
+        var summary = sidebar.querySelector('.wc-block-components-order-summary');
+        if (!summary) return;
+
+        // WooCommerce Blocks versions have used more than one toggle class.
+        // Prefer the summary's own button, then any collapsed disclosure
+        // control inside this sidebar summary.
+        var toggle = summary.querySelector(
+            'button.wc-block-components-order-summary__button, ' +
+            'button[aria-expanded="false"], [role="button"][aria-expanded="false"]'
+        );
+
+        if (toggle && toggle.getAttribute('aria-expanded') === 'false') {
+            toggle.click();
+        }
+
+        // Keep the expanded content visible after the native toggle updates.
+        summary.classList.add('tasnafi-sidebar-summary-open');
+    }
+
+    function apply() {
+        var checkout = document.querySelector(
+            'body.woocommerce-checkout .wc-block-checkout'
+        );
+        if (!checkout) return;
+
+        var layout = checkout.querySelector('.wc-block-components-sidebar-layout');
+        if (!layout) return;
+
+        var main = layout.querySelector(
+            ':scope > .wc-block-components-main, :scope > .wc-block-checkout__main'
+        );
+        var sidebar = layout.querySelector(
+            ':scope > .wc-block-components-sidebar, :scope > .wc-block-checkout__sidebar'
+        );
+
+        hideInlineSummary(main);
+        expandSidebar(sidebar);
+        checkout.classList.add('tasnafi-summary-placement-ready');
+    }
+
+    function runPasses() {
+        apply();
+        window.setTimeout(apply, 400);
+        window.setTimeout(apply, 1100);
+        window.setTimeout(apply, 2200);
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', runPasses, { once: true });
+    } else {
+        runPasses();
+    }
+
+    window.addEventListener('load', apply, { once: true });
+})();
+
+
+/**
+ * TASNAFI requested adjustment:
+ * Visually shift only the native Payment Options section into the right
+ * column. The element remains in its original WooCommerce form/React tree.
+ */
+(function () {
+    'use strict';
+
+    function findPaymentSection(main) {
+        if (!main) return null;
+
+        var payment = main.querySelector(
+            '.wc-block-components-checkout-step--payment, ' +
+            '.wc-block-checkout__payment-method, ' +
+            '.wc-block-components-payment-methods'
+        );
+        if (payment) return payment;
+
+        var headings = main.querySelectorAll('h1,h2,h3,h4,[role="heading"],legend');
+        for (var i = 0; i < headings.length; i++) {
+            var label = (headings[i].textContent || '')
+                .replace(/\s+/g, ' ').trim().toLowerCase();
+            if (label === 'payment options' || label === 'payment') {
+                return headings[i].closest(
+                    '.wc-block-components-checkout-step, ' +
+                    '.wc-block-components-checkout-step__container, ' +
+                    '.wc-block-checkout__payment-method'
+                ) || headings[i].parentElement;
+            }
+        }
+        return null;
+    }
+
+    function positionPaymentOnly() {
         var checkout = document.querySelector('body.woocommerce-checkout .wc-block-checkout');
         if (!checkout) return;
 
         var layout = checkout.querySelector('.wc-block-components-sidebar-layout');
         if (!layout) return;
 
+        var main = layout.querySelector(
+            ':scope > .wc-block-components-main, :scope > .wc-block-checkout__main'
+        );
         var sidebar = layout.querySelector(
-            ':scope > .wc-block-components-sidebar, ' +
-            ':scope > .wc-block-checkout__sidebar, ' +
-            ':scope > .wc-block-components-sidebar-layout__sidebar'
+            ':scope > .wc-block-components-sidebar, :scope > .wc-block-checkout__sidebar'
         );
+        var payment = findPaymentSection(main);
+        if (!main || !sidebar || !payment) return;
 
-        // Tag the real sidebar so CSS can reliably place it in grid row one.
-        if (sidebar) sidebar.classList.add('tasnafi-sidebar-top');
-
-        var summary = (sidebar || layout).querySelector('.wc-block-components-order-summary');
-        if (!summary) return;
-
-        summary.classList.add('tasnafi-sidebar-summary-open');
-
-        var content = summary.querySelector(
-            '.wc-block-components-order-summary__content, .wc-block-components-order-summary__items'
-        );
-        var toggle = summary.querySelector(
-            'button.wc-block-components-order-summary__button, ' +
-            'button[aria-expanded], [role="button"][aria-expanded]'
-        );
-
-        var contentHidden = false;
-        if (content) {
-            var style = window.getComputedStyle(content);
-            contentHidden = content.hidden ||
-                content.getAttribute('aria-hidden') === 'true' ||
-                style.display === 'none' ||
-                style.visibility === 'hidden' ||
-                content.getBoundingClientRect().height === 0;
+        if (window.matchMedia('(max-width: 899px)').matches) {
+            payment.style.removeProperty('position');
+            payment.style.removeProperty('left');
+            payment.style.removeProperty('width');
+            payment.style.removeProperty('max-width');
+            payment.style.removeProperty('z-index');
+            return;
         }
 
-        if (toggle && (toggle.getAttribute('aria-expanded') === 'false' || contentHidden)) {
-            if (toggle.dataset.tasnafiExpandAttempt !== '1') {
-                toggle.dataset.tasnafiExpandAttempt = '1';
-                toggle.click();
-            }
-        }
+        var mainRect = main.getBoundingClientRect();
+        var sidebarRect = sidebar.getBoundingClientRect();
+        var offset = Math.round(sidebarRect.left - mainRect.left);
+        var width = Math.round(sidebarRect.width);
+
+        payment.style.position = 'relative';
+        payment.style.left = offset + 'px';
+        payment.style.width = width + 'px';
+        payment.style.maxWidth = width + 'px';
+        payment.style.zIndex = '2';
+        payment.style.boxSizing = 'border-box';
     }
 
-    function apply() {
-        hideLeftDuplicate();
-        positionAndExpandSidebar();
-    }
-
-    function schedulePasses() {
-        apply();
-        window.setTimeout(apply, 500);
-        window.setTimeout(apply, 1300);
-        window.setTimeout(apply, 2400);
+    function runPaymentPosition() {
+        positionPaymentOnly();
+        window.setTimeout(positionPaymentOnly, 600);
+        window.setTimeout(positionPaymentOnly, 1500);
     }
 
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', schedulePasses, { once: true });
+        document.addEventListener('DOMContentLoaded', runPaymentPosition, { once: true });
     } else {
-        schedulePasses();
+        runPaymentPosition();
     }
-    window.addEventListener('load', apply, { once: true });
+    window.addEventListener('load', positionPaymentOnly, { once: true });
+    window.addEventListener('resize', positionPaymentOnly);
 })();
