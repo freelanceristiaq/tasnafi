@@ -1264,3 +1264,18 @@ body.woocommerce-checkout .wc-block-checkout
         margin-right: auto !important;
     }
 }
+
+
+/* TASNAFI — payment panel flows with the checkout page (not the WP viewport).
+   Its old left-column slot is released to remove the visible blank gap. */
+@media (min-width: 900px) {
+    body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar-layout {
+        position: relative !important;
+        overflow: visible !important;
+    }
+
+    body.woocommerce-checkout .wc-block-checkout .tasnafi-payment-right-column {
+        position: absolute !important;
+        margin: 0 !important;
+    }
+}
