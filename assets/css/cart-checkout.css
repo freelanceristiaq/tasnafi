@@ -1226,39 +1226,41 @@ body.woocommerce-checkout .wc-block-checkout
 
 
 /* =========================================================
-   TASNAFI — final native sidebar placement + expanded summary
-   Target all WooCommerce Checkout Block sidebar variants.
+   TASNAFI — requested final adjustment ONLY:
+   1) Center the existing checkout layout.
+   2) Keep all fields in place and visually shift only Payment
+      Options into the right column. No order-summary changes.
 ========================================================= */
 @media (min-width: 900px) {
-    body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar-layout {
-        display: grid !important;
-        grid-template-columns: minmax(0, 1.35fr) minmax(320px, .9fr) !important;
-        grid-template-rows: auto !important;
-        align-items: start !important;
+    body.woocommerce-checkout .wp-block-woocommerce-checkout {
+        width: calc(100% - 48px) !important;
+        max-width: 1040px !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        position: static !important;
+        left: 0 !important;
+        transform: none !important;
     }
 
-    body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar-layout > .wc-block-components-sidebar,
-    body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar-layout > .wc-block-checkout__sidebar,
-    body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar-layout > .wc-block-components-sidebar-layout__sidebar,
-    body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar-layout .tasnafi-sidebar-top {
-        grid-column: 2 !important;
-        grid-row: 1 !important;
-        align-self: start !important;
-        justify-self: stretch !important;
-        margin-block: 0 !important;
+    body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar-layout {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+    body.woocommerce-checkout .wc-block-checkout .tasnafi-payment-right-column {
+        /* JS sets left/width from the actual right-column geometry.
+           Relative positioning preserves the form's original flow. */
         margin-top: 0 !important;
-        top: 24px !important;
+        margin-bottom: 0 !important;
     }
 }
 
-/* Ensure summary content is not visually collapsed when the native
-   disclosure control has been expanded. */
-body.woocommerce-checkout .wc-block-checkout .wc-block-components-order-summary.tasnafi-sidebar-summary-open .wc-block-components-order-summary__content,
-body.woocommerce-checkout .wc-block-checkout .wc-block-components-order-summary.tasnafi-sidebar-summary-open .wc-block-components-order-summary__items {
-    display: block !important;
-    height: auto !important;
-    max-height: none !important;
-    overflow: visible !important;
-    visibility: visible !important;
-    opacity: 1 !important;
+@media (max-width: 899px) {
+    body.woocommerce-checkout .wp-block-woocommerce-checkout {
+        left: auto !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
 }
