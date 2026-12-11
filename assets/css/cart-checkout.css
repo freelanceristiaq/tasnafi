@@ -1226,56 +1226,57 @@ body.woocommerce-checkout .wc-block-checkout
 
 
 /* =========================================================
-   TASNAFI — requested final adjustment ONLY:
-   1) Center the existing checkout layout.
-   2) Keep all fields in place and visually shift only Payment
-      Options into the right column. No order-summary changes.
+   TASNAFI — Order Summary LEFT / Payment Options RIGHT
+   Summary remains expanded without requiring a toggle click.
 ========================================================= */
-@media (min-width: 900px) {
-    body.woocommerce-checkout .wp-block-woocommerce-checkout {
-        width: calc(100% - 48px) !important;
-        max-width: 1040px !important;
-        margin-left: auto !important;
-        margin-right: auto !important;
-        position: static !important;
-        left: 0 !important;
-        transform: none !important;
-    }
-
-    body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar-layout {
-        width: 100% !important;
-        max-width: 100% !important;
-        margin-left: auto !important;
-        margin-right: auto !important;
-    }
-
-    body.woocommerce-checkout .wc-block-checkout .tasnafi-payment-right-column {
-        /* JS sets left/width from the actual right-column geometry.
-           Relative positioning preserves the form's original flow. */
-        margin-top: 0 !important;
-        margin-bottom: 0 !important;
-    }
-}
-
-@media (max-width: 899px) {
-    body.woocommerce-checkout .wp-block-woocommerce-checkout {
-        left: auto !important;
-        margin-left: auto !important;
-        margin-right: auto !important;
-    }
-}
-
-
-/* TASNAFI — payment panel flows with the checkout page (not the WP viewport).
-   Its old left-column slot is released to remove the visible blank gap. */
 @media (min-width: 900px) {
     body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar-layout {
         position: relative !important;
         overflow: visible !important;
     }
 
-    body.woocommerce-checkout .wc-block-checkout .tasnafi-payment-right-column {
+    body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar-layout > .wc-block-components-sidebar,
+    body.woocommerce-checkout .wc-block-checkout .wc-block-components-sidebar-layout > .wc-block-checkout__sidebar {
+        position: static !important;
+        height: 0 !important;
+        min-height: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        overflow: visible !important;
+    }
+
+    body.woocommerce-checkout .wc-block-checkout .tasnafi-summary-left-expanded {
         position: absolute !important;
+        z-index: 3 !important;
         margin: 0 !important;
+        border: 1px solid var(--tasnafi-border) !important;
+        border-radius: 18px !important;
+        background: #fff !important;
+        box-shadow: 0 10px 30px rgba(11, 19, 32, .055) !important;
+    }
+
+    body.woocommerce-checkout .wc-block-checkout .tasnafi-summary-always-open .wc-block-components-order-summary__content,
+    body.woocommerce-checkout .wc-block-checkout .tasnafi-summary-always-open .wc-block-components-order-summary__items {
+        display: block !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+
+    body.woocommerce-checkout .wc-block-checkout .tasnafi-summary-always-open .wc-block-components-order-summary__button {
+        pointer-events: none !important;
+        cursor: default !important;
+    }
+}
+
+@media (max-width: 899px) {
+    body.woocommerce-checkout .wc-block-checkout .tasnafi-summary-left-expanded {
+        position: static !important;
+        width: 100% !important;
+        max-width: 100% !important;
     }
 }
