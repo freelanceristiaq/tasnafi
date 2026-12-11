@@ -1,6 +1,11 @@
 /**
- * TASNAFI — Checkout: Order Summary always open + Payment under it (right column)
- * Desktop only for the payment move. Native Woo nodes are not moved.
+ * TASNAFI — Checkout layout
+ * Desktop:
+ *  - Order Summary on the RIGHT, always open.
+ *  - Place Order button on the RIGHT, directly below the summary.
+ *  - Payment options stay on the LEFT (native position).
+ * Mobile: native stacked layout.
+ * Native Woo nodes are not moved; the button is only positioned visually.
  */
 (function () {
     'use strict';
@@ -42,7 +47,6 @@
         var toggle = getToggle(root);
         if (!toggle) return;
 
-        // Open it natively (React state), once, if it is closed
         if (toggle.getAttribute('aria-expanded') === 'false' &&
             Date.now() - lastClick > 400) {
             lastClick = Date.now();
@@ -68,13 +72,13 @@
         });
     }
 
-    // Hide the duplicate "Order summary" block inside the left column (desktop)
+    // Hide the duplicate "Order summary" block in the left column (desktop only)
     function toggleInlineSummary(main, hide) {
         main.querySelectorAll(
             '.wc-block-checkout__order-summary, .wc-block-components-order-summary'
         ).forEach(function (n) {
-            n.style.setProperty('display', hide ? 'none' : '', hide ? 'important' : '');
-            if (!hide) n.style.removeProperty('display');
+            if (hide) n.style.setProperty('display', 'none', 'important');
+            else n.style.removeProperty('display');
         });
 
         main.querySelectorAll('h1,h2,h3,h4,[role="heading"]').forEach(function (h) {
@@ -95,26 +99,26 @@
         });
     }
 
-    /* ---------- Payment ---------- */
+    /* ---------- Payment: keep native (left) ---------- */
 
-    function findPayment(main) {
-        var p = main.querySelector(
-            '.wc-block-components-checkout-step--payment, ' +
-            '.wc-block-checkout__payment-method, ' +
-            '.wp-block-woocommerce-checkout-payment-block'
-        );
-        if (p) return p;
-        var hs = main.querySelectorAll('h1,h2,h3,h4,[role="heading"],legend');
-        for (var i = 0; i < hs.length; i++) {
-            var l = (hs[i].textContent || '').replace(/\s+/g, ' ').trim().toLowerCase();
-            if (l === 'payment options' || l === 'payment') {
-                return hs[i].closest('.wc-block-components-checkout-step, .wc-block-checkout__payment-method') || hs[i].parentElement;
-            }
-        }
-        return null;
+    function restorePayment(main) {
+        main.querySelectorAll('.tasnafi-premium-payment-card').forEach(function (p) {
+            ['position','top','left','right','bottom','width','max-width','z-index','margin','box-sizing','transform']
+                .forEach(function (k) { p.style.removeProperty(k); });
+            p.classList.remove('tasnafi-premium-payment-card');
+        });
     }
 
-    // Real bottom of everything visible inside the sidebar
+    /* ---------- Place Order: move to the right ---------- */
+
+    function findActions(main) {
+        var a = main.querySelector('.wp-block-woocommerce-checkout-actions-block');
+        if (a) return a;
+        var btn = main.querySelector('.wc-block-components-checkout-place-order-button');
+        if (!btn) return null;
+        return btn.closest('.wc-block-checkout__actions') || btn.parentElement;
+    }
+
     function sidebarBottom(sidebar) {
         var bottom = sidebar.getBoundingClientRect().top;
         sidebar.querySelectorAll('*').forEach(function (c) {
@@ -124,14 +128,14 @@
         return bottom;
     }
 
-    function resetPayment(parts, payment) {
-        ['position','top','left','right','bottom','width','max-width','z-index','margin','box-sizing']
-            .forEach(function (p) { payment.style.removeProperty(p); });
-        payment.classList.remove('tasnafi-premium-payment-card');
+    function resetActions(parts, actions) {
+        ['position','top','left','right','bottom','width','max-width','z-index','margin','box-sizing','transform']
+            .forEach(function (p) { actions.style.removeProperty(p); });
+        actions.classList.remove('tasnafi-place-order-card');
         parts.layout.style.removeProperty('min-height');
     }
 
-    function placePayment(parts, payment) {
+    function placeActions(parts, actions) {
         var layout = parts.layout;
         layout.style.setProperty('position', 'relative', 'important');
         layout.style.setProperty('overflow', 'visible', 'important');
@@ -143,17 +147,19 @@
         var left = Math.round(sr.left - lr.left);
         var width = Math.round(sr.width);
 
-        payment.classList.add('tasnafi-premium-payment-card');
-        var s = function (k, v) { payment.style.setProperty(k, v, 'important'); };
+        actions.classList.add('tasnafi-place-order-card');
+        var s = function (k, v) { actions.style.setProperty(k, v, 'important'); };
         s('position', 'absolute'); s('top', top + 'px'); s('left', left + 'px');
         s('right', 'auto'); s('bottom', 'auto');
         s('width', width + 'px'); s('max-width', width + 'px');
         s('z-index', '4'); s('margin', '0'); s('box-sizing', 'border-box');
+        s('transform', 'none');
 
-        // keep layout tall enough so nothing overlaps the footer
-        var needed = top + payment.offsetHeight + GAP;
+        var needed = top + actions.offsetHeight + GAP;
         if (layout.offsetHeight < needed) {
             layout.style.setProperty('min-height', needed + 'px', 'important');
+        } else {
+            layout.style.removeProperty('min-height');
         }
     }
 
@@ -167,14 +173,16 @@
         applying = true;
         try {
             var desktop = isDesktop();
+
             openSummary(parts.sidebar);
             toggleInlineSummary(parts.main, desktop);
+            restorePayment(parts.main);
 
-            var payment = findPayment(parts.main);
-            if (!payment) return;
+            var actions = findActions(parts.main);
+            if (!actions) return;
 
-            if (desktop) placePayment(parts, payment);
-            else resetPayment(parts, payment);
+            if (desktop) placeActions(parts, actions);
+            else resetActions(parts, actions);
         } finally {
             applying = false;
         }
@@ -189,9 +197,9 @@
         });
     }
 
-    // Stop manual collapsing
+    // Stop manual collapsing of the summary
     document.addEventListener('click', function (e) {
-        if (!e.isTrusted) return; // allow our own programmatic open
+        if (!e.isTrusted) return;
         var t = e.target && e.target.closest &&
             e.target.closest('.wc-block-components-checkout-order-summary__title, .wc-block-components-order-summary__button');
         if (!t) return;
@@ -205,8 +213,7 @@
             new MutationObserver(scheduleApply).observe(document.body, { childList: true, subtree: true });
         }
         if (window.ResizeObserver) {
-            var ro = new ResizeObserver(scheduleApply);
-            ro.observe(document.body);
+            new ResizeObserver(scheduleApply).observe(document.body);
         }
         scheduleApply();
         [300, 800, 1500, 2500].forEach(function (d) { setTimeout(scheduleApply, d); });
