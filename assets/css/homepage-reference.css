@@ -587,3 +587,233 @@ body.home .tasnafi-home .ts-source-hero-progress {
   body.home .tasnafi-home .ts-source-hero-progress,
   body.home .tasnafi-home .ts-source-hero-hint { animation: none !important; opacity: 1 !important; }
 }
+
+
+/* TASNAFI homepage Little Favorites:
+   Reuse the native WooCommerce shop/related-product card presentation.
+   Scoped only to this homepage section; no shop, product or other section styles change. */
+body.home .tasnafi-home .ts-favorites {
+    width: 100%;
+    max-width: 1600px;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+}
+
+body.home .tasnafi-home .ts-favorites .products,
+body.home .tasnafi-home .ts-favorites ul.products.columns-4 {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 22px 18px !important;
+    width: 100% !important;
+    margin: 24px 0 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+    float: none !important;
+}
+
+body.home .tasnafi-home .ts-favorites .products::before,
+body.home .tasnafi-home .ts-favorites .products::after {
+    display: none !important;
+    content: none !important;
+}
+
+body.home .tasnafi-home .ts-favorites .products > li.product {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    float: none !important;
+    clear: none !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 0 14px !important;
+    overflow: hidden !important;
+    border: 1px solid #E7E9ED !important;
+    border-radius: 14px !important;
+    background: #fff !important;
+    box-sizing: border-box !important;
+    transition: transform .22s ease, box-shadow .22s ease !important;
+}
+
+body.home .tasnafi-home .ts-favorites .products > li.product:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(11, 19, 32, .08);
+}
+
+/* Native WooCommerce product image/link */
+body.home .tasnafi-home .ts-favorites .products > li.product > a.woocommerce-LoopProduct-link {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+body.home .tasnafi-home .ts-favorites .products > li.product > a.woocommerce-LoopProduct-link > img {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 1 / 1 !important;
+    object-fit: cover !important;
+    margin: 0 0 12px !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    background: #FFF7EF !important;
+}
+
+body.home .tasnafi-home .ts-favorites .products > li.product .woocommerce-loop-product__title {
+    margin: 0 13px 7px !important;
+    padding: 0 !important;
+    color: #0B1320 !important;
+    font: 800 14px/1.4 'Nunito', sans-serif !important;
+}
+
+body.home .tasnafi-home .ts-favorites .products > li.product .price {
+    display: block !important;
+    margin: 0 13px 12px !important;
+    padding: 0 !important;
+    color: #0B1320 !important;
+    font-size: 14px !important;
+    font-weight: 800 !important;
+}
+
+body.home .tasnafi-home .ts-favorites .products > li.product .price del {
+    color: #858B94 !important;
+    opacity: .75 !important;
+    font-size: 12px !important;
+}
+
+body.home .tasnafi-home .ts-favorites .products > li.product .price ins {
+    color: #0B1320 !important;
+    text-decoration: none !important;
+}
+
+body.home .tasnafi-home .ts-favorites .products > li.product > a.button,
+body.home .tasnafi-home .ts-favorites .products > li.product > .button {
+    align-self: flex-start !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: auto !important;
+    min-height: 34px !important;
+    margin: auto 13px 0 !important;
+    padding: 8px 15px !important;
+    border: 0 !important;
+    border-radius: 999px !important;
+    background: #0B1320 !important;
+    color: #fff !important;
+    font: 800 11px/1.2 'Nunito', sans-serif !important;
+    text-align: center !important;
+    text-decoration: none !important;
+}
+
+body.home .tasnafi-home .ts-favorites .products > li.product > a.button:hover,
+body.home .tasnafi-home .ts-favorites .products > li.product > .button:hover {
+    background: #FF5A00 !important;
+    color: #fff !important;
+}
+
+/* Sale badge and native TASNAFI wishlist heart, matching shop product cards. */
+body.home .tasnafi-home .ts-favorites .products > li.product > .onsale,
+body.home .tasnafi-home .ts-favorites .products > li.product > a.woocommerce-LoopProduct-link > .onsale {
+    position: absolute !important;
+    z-index: 8 !important;
+    top: 10px !important;
+    left: 10px !important;
+    right: auto !important;
+    min-height: 0 !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 6px 10px !important;
+    border: 0 !important;
+    border-radius: 999px !important;
+    background: #FF5A00 !important;
+    color: #fff !important;
+    font: 800 11px/1.2 'Nunito', sans-serif !important;
+}
+
+body.home .tasnafi-home .ts-favorites .products > li.product .tasnafi-loop-wishlist {
+    position: absolute !important;
+    z-index: 9 !important;
+    top: 10px !important;
+    right: 10px !important;
+    left: auto !important;
+    bottom: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+body.home .tasnafi-home .ts-favorites .products > li.product .tasnafi-loop-wishlist .tasnafi-wishlist-button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 38px !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 50% !important;
+    background: #fff !important;
+    color: #0B1320 !important;
+    box-shadow: 0 3px 14px rgba(11,19,32,.12) !important;
+}
+
+body.home .tasnafi-home .ts-favorites .products > li.product .tasnafi-loop-wishlist .tasnafi-wishlist-button .tasnafi-wishlist-label {
+    display: none !important;
+}
+
+body.home .tasnafi-home .ts-favorites .products > li.product .tasnafi-loop-wishlist .tasnafi-wishlist-button:hover,
+body.home .tasnafi-home .ts-favorites .products > li.product .tasnafi-loop-wishlist .tasnafi-wishlist-button.is-active {
+    color: #FF5A00 !important;
+    background: #fff !important;
+}
+
+@media (max-width: 1024px) {
+    body.home .tasnafi-home .ts-favorites .products,
+    body.home .tasnafi-home .ts-favorites ul.products.columns-4 {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 20px 16px !important;
+    }
+}
+
+@media (max-width: 700px) {
+    body.home .tasnafi-home .ts-favorites .products,
+    body.home .tasnafi-home .ts-favorites ul.products.columns-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 14px 10px !important;
+    }
+
+    body.home .tasnafi-home .ts-favorites .products > li.product {
+        border-radius: 12px !important;
+        padding-bottom: 12px !important;
+    }
+
+    body.home .tasnafi-home .ts-favorites .products > li.product .woocommerce-loop-product__title {
+        margin: 0 9px 6px !important;
+        font-size: 12px !important;
+    }
+
+    body.home .tasnafi-home .ts-favorites .products > li.product .price {
+        margin: 0 9px 10px !important;
+        font-size: 12px !important;
+    }
+
+    body.home .tasnafi-home .ts-favorites .products > li.product > a.button,
+    body.home .tasnafi-home .ts-favorites .products > li.product > .button {
+        margin-left: 9px !important;
+        margin-right: 9px !important;
+        font-size: 10px !important;
+    }
+
+    body.home .tasnafi-home .ts-favorites .products > li.product .tasnafi-loop-wishlist {
+        top: 7px !important;
+        right: 7px !important;
+    }
+
+    body.home .tasnafi-home .ts-favorites .products > li.product .tasnafi-loop-wishlist .tasnafi-wishlist-button {
+        width: 32px !important;
+        height: 32px !important;
+        min-height: 32px !important;
+    }
+}
