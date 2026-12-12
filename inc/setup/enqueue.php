@@ -37,6 +37,52 @@ function tasnafi_assets() {
             );
         }
     }
+    // Product detail enhancements; keep native WooCommerce variation handling.
+    if (function_exists('is_product') && is_product()) {
+        $tasnafi_product_css = get_template_directory() . '/product-experience.css';
+        if (file_exists($tasnafi_product_css)) {
+            wp_enqueue_style(
+                'tasnafi-product-experience',
+                get_template_directory_uri() . '/product-experience.css',
+                array('tasnafi-main'),
+                (string) filemtime($tasnafi_product_css)
+            );
+        }
+        $tasnafi_product_js = get_template_directory() . '/product-experience.js';
+        if (file_exists($tasnafi_product_js)) {
+            wp_enqueue_script(
+                'tasnafi-product-experience',
+                get_template_directory_uri() . '/product-experience.js',
+                array('jquery', 'wc-add-to-cart-variation'),
+                (string) filemtime($tasnafi_product_js),
+                true
+            );
+        }
+    }
+
+    // Cart and checkout presentation assets.
+    if (function_exists('is_cart') && (is_cart() || is_checkout())) {
+        $tasnafi_cart_css = get_template_directory() . '/assets/css/cart-checkout.css';
+        if (file_exists($tasnafi_cart_css)) {
+            wp_enqueue_style(
+                'tasnafi-cart-checkout',
+                get_template_directory_uri() . '/assets/css/cart-checkout.css',
+                array('tasnafi-main'),
+                (string) filemtime($tasnafi_cart_css)
+            );
+        }
+        $tasnafi_cart_js = get_template_directory() . '/assets/js/cart-checkout.js';
+        if (file_exists($tasnafi_cart_js)) {
+            wp_enqueue_script(
+                'tasnafi-cart-checkout',
+                get_template_directory_uri() . '/assets/js/cart-checkout.js',
+                array('jquery'),
+                (string) filemtime($tasnafi_cart_js),
+                true
+            );
+        }
+    }
+
     // Reference redesign styles are isolated to the homepage only.
     if (is_front_page()) {
         $tasnafi_home_css = get_template_directory() . '/assets/css/homepage-reference.css';
@@ -86,26 +132,17 @@ function tasnafi_checkout_layout_assets() {
 }
 add_action('wp_enqueue_scripts', 'tasnafi_checkout_layout_assets', 40);
 
-function tasnafi_variation_swatches_assets() {
-
-    if (!is_product()) {
-        return;
-    }
-
-    $file_path = get_template_directory() . '/assets/js/variation-swatches.js';
-    $file_uri  = get_template_directory_uri() . '/assets/js/variation-swatches.js';
-
-    if (file_exists($file_path)) {
-        wp_enqueue_script(
-            'tasnafi-variation-swatches',
-            $file_uri,
-            array('jquery', 'wc-add-to-cart-variation'),
-            filemtime($file_path),
-            true
-        );
+/**
+ * Variation swatches are implemented in assets/js/main.js.
+ * WooCommerce's native variation form script remains the source of truth.
+ * Do not enqueue the non-existent assets/js/variation-swatches.js file.
+ */
+function tasnafi_product_variation_dependencies() {
+    if (function_exists('is_product') && is_product()) {
+        wp_enqueue_script('wc-add-to-cart-variation');
     }
 }
-add_action('wp_enqueue_scripts', 'tasnafi_variation_swatches_assets', 30);
+add_action('wp_enqueue_scripts', 'tasnafi_product_variation_dependencies', 30);
 
 
 /**
