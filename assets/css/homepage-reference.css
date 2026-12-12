@@ -1052,3 +1052,22 @@ body.home .site-main.tasnafi-home .ts-newsletter > .ts-button:hover span {
         padding: 0 23px !important;
     }
 }
+
+
+/* TASNAFI Homepage CMS: optional social gallery images */
+.ts-social-gallery {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px;
+  margin: 24px 0 30px;
+}
+.ts-social-gallery-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 14px;
+}
+@media (max-width: 767px) {
+  .ts-social-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+}
