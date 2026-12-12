@@ -11,6 +11,32 @@ function tasnafi_assets() {
     $tasnafi_main_css = get_template_directory() . '/assets/css/main.css';
     $tasnafi_main_css_version = file_exists($tasnafi_main_css) ? (string) filemtime($tasnafi_main_css) : TASNAFI_VERSION;
     wp_enqueue_style('tasnafi-main', get_template_directory_uri() . '/assets/css/main.css', array('tasnafi-style'), $tasnafi_main_css_version);
+
+    // Shop archive presentation and filter drawer assets.
+    // These files already contain the premium shop UI; they must load on
+    // WooCommerce archives for the category chips and filter panel to render.
+    if (function_exists('is_shop') && (is_shop() || is_product_taxonomy())) {
+        $tasnafi_shop_css = get_template_directory() . '/assets/css/shop-experience.css';
+        if (file_exists($tasnafi_shop_css)) {
+            wp_enqueue_style(
+                'tasnafi-shop-experience',
+                get_template_directory_uri() . '/assets/css/shop-experience.css',
+                array('tasnafi-main'),
+                (string) filemtime($tasnafi_shop_css)
+            );
+        }
+
+        $tasnafi_shop_js = get_template_directory() . '/assets/js/shop-experience.js';
+        if (file_exists($tasnafi_shop_js)) {
+            wp_enqueue_script(
+                'tasnafi-shop-experience',
+                get_template_directory_uri() . '/assets/js/shop-experience.js',
+                array(),
+                (string) filemtime($tasnafi_shop_js),
+                true
+            );
+        }
+    }
     // Reference redesign styles are isolated to the homepage only.
     if (is_front_page()) {
         $tasnafi_home_css = get_template_directory() . '/assets/css/homepage-reference.css';
@@ -80,35 +106,3 @@ function tasnafi_variation_swatches_assets() {
     }
 }
 add_action('wp_enqueue_scripts', 'tasnafi_variation_swatches_assets', 30);
-
-/**
- * Exact supplied TASNAFI homepage reference assets.
- * Loaded only on the front page; existing shop/product/cart/checkout assets remain intact.
- */
-function tasnafi_exact_homepage_assets() {
-    if (!is_front_page()) {
-        return;
-    }
-    $css_path = get_template_directory() . '/assets/css/homepage-reference-exact.css';
-    if (file_exists($css_path)) {
-        wp_enqueue_style(
-            'tasnafi-homepage-exact',
-            get_template_directory_uri() . '/assets/css/homepage-reference-exact.css',
-            array('tasnafi-main'),
-            (string) filemtime($css_path)
-        );
-    }
-    wp_enqueue_script('tasnafi-react', 'https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js', array(), '18.3.1', true);
-    wp_enqueue_script('tasnafi-react-dom', 'https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js', array('tasnafi-react'), '18.3.1', true);
-    $runtime_path = get_template_directory() . '/assets/js/homepage-dc-runtime.js';
-    if (file_exists($runtime_path)) {
-        wp_enqueue_script(
-            'tasnafi-homepage-dc-runtime',
-            get_template_directory_uri() . '/assets/js/homepage-dc-runtime.js',
-            array('tasnafi-react-dom'),
-            (string) filemtime($runtime_path),
-            true
-        );
-    }
-}
-add_action('wp_enqueue_scripts', 'tasnafi_exact_homepage_assets', 50);
