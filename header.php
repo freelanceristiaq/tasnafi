@@ -6,7 +6,7 @@
 <?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?>>
-<?php wp_body_open(); ?>
+<?php wp_body_open(); $tasnafi_cms = function_exists('tasnafi_cms_options') ? tasnafi_cms_options() : array(); ?>
 <header class="site-header tasnafi-premium-header" id="site-header">
   <div class="container header-inner">
     <div class="site-branding">
@@ -43,7 +43,7 @@
         </a>
       <?php endif; ?>
       <a class="tasnafi-header-shop-cta" href="<?php echo esc_url(function_exists('wc_get_page_permalink') ? wc_get_page_permalink('shop') : home_url('/shop/')); ?>">
-        <?php esc_html_e('Shop now', 'tasnafi'); ?>
+        <?php echo esc_html($tasnafi_cms['header_shop_label'] ?? __('Shop now','tasnafi')); ?>
       </a>
     </div>
   </div>
