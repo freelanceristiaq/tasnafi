@@ -817,3 +817,114 @@ body.home .tasnafi-home .ts-favorites .products > li.product .tasnafi-loop-wishl
         min-height: 32px !important;
     }
 }
+
+
+/* TASNAFI homepage width alignment only.
+   Preserve section design, typography, colours, spacing rhythm, content and all
+   WooCommerce behaviour; align section content to one shared site container. */
+body.home .site-main.tasnafi-home {
+    display: block;
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    overflow: clip;
+}
+
+body.home .tasnafi-home > section,
+body.home .tasnafi-home > .ts-ticker {
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+}
+
+/* Full-bleed sections keep their existing backgrounds, while their content
+   uses the same 1320px inner canvas and consistent side gutters. */
+body.home .tasnafi-home .ts-section-pad {
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: clamp(22px, 5.2vw, 76px) !important;
+    padding-right: clamp(22px, 5.2vw, 76px) !important;
+    box-sizing: border-box;
+}
+
+body.home .tasnafi-home .ts-story-intro > *,
+body.home .tasnafi-home .ts-categories > .ts-section-head,
+body.home .tasnafi-home .ts-categories > .ts-category-stack,
+body.home .tasnafi-home .ts-favorites > .ts-section-head,
+body.home .tasnafi-home .ts-favorites > .products,
+body.home .tasnafi-home .ts-favorites > ul.products,
+body.home .tasnafi-home .ts-confidence > *,
+body.home .tasnafi-home .ts-reviews > *,
+body.home .tasnafi-home .ts-social > * {
+    width: 100%;
+    max-width: 1320px;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+}
+
+/* Keep the existing rounded feature panels, but align their outside edges
+   with the same content canvas as the category and product sections. */
+body.home .tasnafi-home .ts-promise,
+body.home .tasnafi-home .ts-marquee-panel {
+    width: calc(100% - clamp(44px, 10.4vw, 152px)) !important;
+    max-width: 1320px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box;
+}
+
+/* Product list should fill the same content width rather than creating a
+   narrower island inside Little Favorites. */
+body.home .tasnafi-home .ts-favorites .products,
+body.home .tasnafi-home .ts-favorites ul.products.columns-4 {
+    width: 100% !important;
+    max-width: 1320px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+/* Newsletter background remains full width; content stays visually centered. */
+body.home .tasnafi-home .ts-newsletter {
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: clamp(22px, 5.2vw, 76px) !important;
+    padding-right: clamp(22px, 5.2vw, 76px) !important;
+    box-sizing: border-box;
+}
+
+body.home .tasnafi-home .ts-newsletter > * {
+    max-width: 1320px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Avoid inherited theme container widths affecting homepage section children. */
+body.home .tasnafi-home .ts-section-head,
+body.home .tasnafi-home .ts-category-stack,
+body.home .tasnafi-home .ts-review-grid,
+body.home .tasnafi-home .ts-social-note {
+    min-width: 0;
+}
+
+@media (max-width: 700px) {
+    body.home .tasnafi-home .ts-section-pad,
+    body.home .tasnafi-home .ts-newsletter {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+    }
+
+    body.home .tasnafi-home .ts-promise,
+    body.home .tasnafi-home .ts-marquee-panel {
+        width: calc(100% - 24px) !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+}
