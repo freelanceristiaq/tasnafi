@@ -1,117 +1,100 @@
 <?php
 /**
- * TASNAFI homepage — reference-led layout.
- * Header and footer are intentionally rendered by the existing theme templates.
+ * TASNAFI homepage — rebuilt from the supplied desktop HTML reference.
+ * Header and footer are intentionally rendered by the existing theme files.
  */
 get_header();
 $shop_url = function_exists('wc_get_page_permalink') ? wc_get_page_permalink('shop') : home_url('/shop/');
-$hero_id  = absint(get_theme_mod('tasnafi_hero_image_id', 0));
+$story_url = home_url('/our-story/');
+$hero_id = absint(get_theme_mod('tasnafi_hero_image_id', 0));
 $hero_url = $hero_id ? wp_get_attachment_image_url($hero_id, 'full') : get_theme_mod('tasnafi_hero_image', '');
-if (!$hero_url) {
-    $hero_url = get_template_directory_uri() . '/assets/images/tasnafi-home-hero.png';
-}
-$category_cards = array(
-    array('slug'=>'newborn-essentials','name'=>'Newborn essentials','desc'=>'Soft starts for the first days.','number'=>'01 / 04','tone'=>'peach','fallback'=>'✳'),
-    array('slug'=>'baby-clothing','name'=>'Baby clothing','desc'=>'Cozy pieces for every day.','number'=>'02 / 04','tone'=>'blue','fallback'=>'♡'),
-    array('slug'=>'toys-play','name'=>'Toys & play','desc'=>'Little hands, big curiosity.','number'=>'03 / 04','tone'=>'yellow','fallback'=>'✦'),
-    array('slug'=>'nursery-bedding','name'=>'Nursery & more','desc'=>'Calm corners for sleepy moments.','number'=>'04 / 04','tone'=>'sage','fallback'=>'☼'),
+$category_data = array(
+    array('slug' => 'newborn-essentials', 'title' => 'Newborn essentials', 'copy' => 'Soft starts for the first days.', 'tone' => 'peach', 'number' => '01', 'symbol' => '✳'),
+    array('slug' => 'baby-clothing', 'title' => 'Baby clothing', 'copy' => 'Cozy pieces for every day.', 'tone' => 'blue', 'number' => '02', 'symbol' => '♡'),
+    array('slug' => 'toys-play', 'title' => 'Toys & play', 'copy' => 'Little hands, big curiosity.', 'tone' => 'butter', 'number' => '03', 'symbol' => '✦'),
+    array('slug' => 'nursery-bedding', 'title' => 'Nursery & more', 'copy' => 'Calm corners for sleepy moments.', 'tone' => 'sage', 'number' => '04', 'symbol' => '☼'),
 );
 ?>
-<main id="primary" class="site-main tasnafi-reference-home">
-    <div class="trh-promo">Thoughtful finds for little ones <span>·</span> Tracked delivery <span>·</span> Made for little moments</div>
-
-    <section class="trh-hero">
-        <div class="trh-hero-inner">
-            <div class="trh-hero-copy">
-                <p class="trh-eyebrow">A LITTLE LOVE FOR EVERY LITTLE ONE.</p>
-                <h1>Little moments.<br><span>Big love.</span></h1>
-                <p class="trh-hero-description">Discover thoughtful essentials for the little people who mean everything.</p>
-                <div class="trh-hero-actions">
-                    <a class="trh-button trh-button-orange" href="<?php echo esc_url($shop_url); ?>">Shop the collection <span>→</span></a>
-                    <a class="trh-button trh-button-outline" href="<?php echo esc_url(home_url('/our-story/')); ?>"><span class="trh-play">▶</span> Our story</a>
-                </div>
-                <div class="trh-hero-points">
-                    <div><b>♡</b><span><strong>Thoughtful finds</strong><small>Selected with care</small></span></div>
-                    <div><b>✦</b><span><strong>Little details</strong><small>Made for everyday life</small></span></div>
-                    <div><b>◎</b><span><strong>Worldwide shopping</strong><small>Shipping where available</small></span></div>
-                </div>
-            </div>
-            <div class="trh-hero-visual">
-                <?php if ($hero_url) : ?><img src="<?php echo esc_url($hero_url); ?>" alt="A little one enjoying a cozy moment" fetchpriority="high"><?php endif; ?>
-                <div class="trh-hero-sticker"><small>LITTLE THINGS</small><strong>made with love<span>.</span></strong></div>
-            </div>
-            <div class="trh-spark trh-spark-one">✳</div><div class="trh-spark trh-spark-two">✦</div>
+<main id="primary" class="site-main tasnafi-home">
+  <section class="ts-hero" aria-label="TASNAFI introduction">
+    <div class="ts-hero-sticky">
+      <div class="ts-hero-copy">
+        <p class="ts-eyebrow ts-l1">A LITTLE LOVE FOR EVERY LITTLE ONE.</p>
+        <h1 class="ts-l2">Little moments.<br>Big <span>love.</span></h1>
+        <p class="ts-hero-description ts-copy">Thoughtfully chosen essentials for the little people who mean everything. Made for first cuddles, everyday adventures and all the moments in between.</p>
+        <div class="ts-hero-actions ts-copy"><a class="ts-button ts-button-dark" href="<?php echo esc_url($shop_url); ?>">Shop the collection <span aria-hidden="true">↗</span></a><a class="ts-text-link" href="<?php echo esc_url($story_url); ?>">Watch our story <span aria-hidden="true">▶</span></a></div>
+        <div class="ts-hero-benefits ts-l1"><div><b>Thoughtful finds</b><small>Selected with care</small></div><div><b>Little details</b><small>Made for everyday life</small></div><div><b>Worldwide shipping</b><small>Where available</small></div></div>
+      </div>
+      <div class="ts-hero-visual">
+        <div class="ts-hero-photo ts-clip">
+          <?php if ($hero_url) : ?><img class="ts-zoom" src="<?php echo esc_url($hero_url); ?>" alt="TASNAFI baby and kids collection" /><?php else : ?>
+            <div class="ts-hero-artwork ts-zoom"><span class="ts-art-sun"></span><span class="ts-art-arch"></span><span class="ts-art-label">made with<br><strong>love.</strong></span><span class="ts-art-caption">LITTLE MOMENTS · ENDLESS LOVE</span></div>
+          <?php endif; ?>
+          <div class="ts-photo-shade"></div>
         </div>
-    </section>
+        <div class="ts-floating-note ts-crd">A little something<br><strong>for your little one</strong> <span>✦</span></div>
+        <div class="ts-heart ts-ht" aria-hidden="true">♡</div>
+      </div>
+      <div class="ts-scroll-hint">SCROLL TO DISCOVER <span>↓</span></div>
+      <div class="ts-progress"><span></span></div>
+    </div>
+  </section>
 
-    <section class="trh-category-section">
-        <div class="trh-section-heading">
-            <div><p class="trh-eyebrow">EXPLORE OUR COLLECTIONS</p><h2>Shop by category</h2></div>
-            <a href="<?php echo esc_url($shop_url); ?>" class="trh-text-link">View all categories <span>→</span></a>
-        </div>
-        <div class="trh-category-grid">
-            <?php foreach ($category_cards as $card) :
-                $term = get_term_by('slug', $card['slug'], 'product_cat');
-                $term_url = ($term && !is_wp_error($term)) ? get_term_link($term) : $shop_url;
-                $thumb_id = ($term && !is_wp_error($term)) ? absint(get_term_meta($term->term_id, 'thumbnail_id', true)) : 0;
-                $thumb = $thumb_id ? wp_get_attachment_image_url($thumb_id, 'large') : '';
-            ?>
-                <a class="trh-category-card trh-<?php echo esc_attr($card['tone']); ?>" href="<?php echo esc_url($term_url); ?>">
-                    <span class="trh-category-number"><?php echo esc_html($card['number']); ?></span>
-                    <span class="trh-category-content"><strong><?php echo esc_html($card['name']); ?></strong><small><?php echo esc_html($card['desc']); ?></small><em>Shop now <b>↗</b></em></span>
-                    <span class="trh-category-image"><?php if ($thumb) : ?><img src="<?php echo esc_url($thumb); ?>" alt="<?php echo esc_attr($card['name']); ?>" loading="lazy"><?php else : ?><i><?php echo esc_html($card['fallback']); ?></i><?php endif; ?></span>
-                </a>
-            <?php endforeach; ?>
-        </div>
-    </section>
+  <div class="ts-ticker" aria-label="TASNAFI shopping benefits"><div class="ts-track" aria-hidden="true"><?php for ($i = 0; $i < 2; $i++) : ?><span>Tracked delivery worldwide</span><i></i><span>Thoughtfully selected</span><i></i><span>Made for little moments</span><i></i><span>Easy help when you need it</span><i></i><span>Secure checkout</span><i></i><?php endfor; ?></div></div>
 
-    <section class="trh-story-band">
-        <div class="trh-story-inner"><span class="trh-story-symbol">✿</span><div><p class="trh-eyebrow">THE TASNAFI WAY</p><h2>For the little things<br>that mean everything.</h2><p>From first cuddles to everyday adventures, discover thoughtful pieces for every little milestone.</p></div><a href="<?php echo esc_url(home_url('/our-story/')); ?>" class="trh-story-link">Our story <span>→</span></a></div>
-    </section>
+  <section class="ts-story-intro ts-section-pad" id="tasnafi-story">
+    <p class="ts-eyebrow ts-rise">THE TASNAFI WAY</p>
+    <h2 class="ts-fill">For the little things that mean everything.</h2>
+    <p class="ts-story-lead ts-rise">From first cuddles to everyday adventures, thoughtful pieces for every little milestone.</p>
+  </section>
 
-    <section class="trh-favorites-section">
-        <div class="trh-section-heading"><div><p class="trh-eyebrow">A FEW THINGS TO LOVE</p><h2>Little favorites</h2></div><a href="<?php echo esc_url($shop_url); ?>" class="trh-text-link">Shop all products <span>→</span></a></div>
-        <div class="trh-products">
-            <?php if (class_exists('WooCommerce')) : ?>
-                <?php echo do_shortcode('[products limit="8" columns="4" category="tasnafi-baby-kids" orderby="date" order="DESC" visibility="visible"]'); ?>
-            <?php else : ?><p>Activate WooCommerce to display products here.</p><?php endif; ?>
-        </div>
-    </section>
+  <section class="ts-categories ts-section-pad">
+    <div class="ts-section-head ts-rise"><div><p class="ts-eyebrow">EXPLORE OUR COLLECTIONS</p><h2>Shop by category</h2></div><a class="ts-text-link" href="<?php echo esc_url($shop_url); ?>">View all categories <span>↗</span></a></div>
+    <div class="ts-category-stack">
+      <?php foreach ($category_data as $index => $cat) :
+        $term = get_term_by('slug', $cat['slug'], 'product_cat');
+        $term_url = ($term && !is_wp_error($term)) ? get_term_link($term) : $shop_url;
+        $thumb_id = ($term && !is_wp_error($term)) ? absint(get_term_meta($term->term_id, 'thumbnail_id', true)) : 0;
+      ?>
+        <a class="ts-category-card ts-tone-<?php echo esc_attr($cat['tone']); ?> ts-card-<?php echo esc_attr($index + 1); ?>" href="<?php echo esc_url($term_url); ?>">
+          <div class="ts-category-copy"><span class="ts-category-number"><?php echo esc_html($cat['number']); ?> / 04</span><h3><?php echo esc_html($cat['title']); ?></h3><p><?php echo esc_html($cat['copy']); ?></p><span class="ts-category-link">Explore collection <b>↗</b></span></div>
+          <div class="ts-category-image"><?php if ($thumb_id) { echo wp_get_attachment_image($thumb_id, 'large', false, array('alt' => esc_attr($cat['title']), 'loading' => 'lazy')); } else { ?><span class="ts-category-symbol" aria-hidden="true"><?php echo esc_html($cat['symbol']); ?></span><?php } ?></div>
+        </a>
+      <?php endforeach; ?>
+    </div>
+  </section>
 
-    <section class="trh-confidence">
-        <div class="trh-centered-heading"><p class="trh-eyebrow">SHOP WITH CONFIDENCE</p><h2>From our door to yours.</h2><p>Thoughtful little finds, with a smoother shopping experience from start to finish.</p></div>
-        <div class="trh-steps">
-            <article><span>01</span><b class="trh-step-icon">♡</b><h3>Choose with care</h3><p>Explore thoughtfully selected essentials for every little stage.</p></article>
-            <article><span>02</span><b class="trh-step-icon">✦</b><h3>We prepare your order</h3><p>Your chosen little favorites are prepared for their journey.</p></article>
-            <article><span>03</span><b class="trh-step-icon">↗</b><h3>Follow the journey</h3><p>Keep up with your order using available tracking updates.</p></article>
-            <article><span>04</span><b class="trh-step-icon">♡</b><h3>Here to help</h3><p>Our support team is here if you need a hand along the way.</p></article>
-        </div>
-    </section>
+  <section class="ts-promise ts-rise">
+    <div class="ts-promise-copy"><p class="ts-eyebrow">THE TASNAFI PROMISE</p><h2>A thoughtful start for every little one.</h2><p>Practical, thoughtfully designed essentials for every stage of early childhood.</p><a class="ts-button ts-button-dark" href="<?php echo esc_url($story_url); ?>">Learn more <span>↗</span></a></div>
+    <div class="ts-promise-art" aria-hidden="true"><span class="ts-promise-orb"></span><span class="ts-promise-arch"></span><span class="ts-promise-stamp">MADE FOR<br><b>LITTLE LOVE</b></span></div>
+  </section>
 
-    <?php
-    // Show only genuine, approved WooCommerce reviews; never publish reference placeholders.
-    $review_args = array('status'=>'approve','type'=>'review','number'=>3,'orderby'=>'comment_date_gmt','order'=>'DESC');
-    $real_reviews = function_exists('get_comments') ? get_comments($review_args) : array();
-    if (!empty($real_reviews)) :
-    ?>
-    <section class="trh-reviews">
-        <div class="trh-centered-heading"><p class="trh-eyebrow">KIND WORDS FROM OUR COMMUNITY</p><h2>Good things, shared by you.</h2></div>
-        <div class="trh-review-grid">
-            <?php foreach ($real_reviews as $review) : $rating = (int) get_comment_meta($review->comment_ID, 'rating', true); ?>
-                <article class="trh-review-card"><div class="trh-stars" aria-label="<?php echo esc_attr($rating); ?> out of 5 stars"><?php echo esc_html(str_repeat('★', max(0,min(5,$rating)))); ?></div><p><?php echo esc_html(wp_trim_words($review->comment_content, 34)); ?></p><strong><?php echo esc_html(get_comment_author($review)); ?></strong></article>
-            <?php endforeach; ?>
-        </div>
-    </section>
-    <?php endif; ?>
+  <section class="ts-favorites ts-section-pad">
+    <div class="ts-section-head ts-rise"><div><p class="ts-eyebrow">A FEW THINGS TO LOVE</p><h2>Little favorites</h2></div><a class="ts-text-link" href="<?php echo esc_url($shop_url); ?>">Shop all products <span>↗</span></a></div>
+    <?php if (class_exists('WooCommerce')) : ?>
+      <?php echo do_shortcode('[products limit="8" columns="4" category="tasnafi-baby-kids" orderby="date" order="DESC" visibility="visible"]'); ?>
+    <?php else : ?><p>Our products will be available here soon.</p><?php endif; ?>
+  </section>
 
-    <section class="trh-follow">
-        <div class="trh-follow-heading"><div><p class="trh-eyebrow">FOLLOW ALONG</p><h2>Little moments, together.</h2></div></div>
-        <div class="trh-follow-tiles"><div>♡</div><div>✦</div><div>✿</div><div>☼</div><div>♡</div><div>✧</div></div>
-    </section>
+  <section class="ts-confidence ts-section-pad">
+    <div class="ts-confidence-heading ts-rise"><p class="ts-eyebrow">SHOP WITH CONFIDENCE</p><h2>From our door<br>to yours.</h2></div>
+    <div class="ts-confidence-steps"><article class="ts-rise"><span>01</span><h3>Choose with care</h3><p>Find thoughtful pieces made for little lives and everyday moments.</p></article><article class="ts-rise"><span>02</span><h3>We prepare your order</h3><p>We carefully prepare your selected essentials for their journey.</p></article><article class="ts-rise"><span>03</span><h3>Track to your door</h3><p>Follow your delivery with the tracking details provided for your order.</p></article><article class="ts-rise"><span>04</span><h3>Here to help</h3><p>Need a hand? Get in touch with our team and we’ll be happy to help.</p></article></div>
+  </section>
 
-    <section class="trh-newsletter">
-        <p class="trh-eyebrow">A LITTLE NOTE FROM US</p><h2>Good things for little people.</h2><p>Stay close for new arrivals, thoughtful finds and special offers.</p>
-        <div class="trh-newsletter-action"><a class="trh-button trh-button-orange" href="<?php echo esc_url(home_url('/contact/')); ?>">Stay in touch <span>→</span></a></div>
-    </section>
+  <section class="ts-marquee-panel"><div class="ts-marquee-track" aria-hidden="true"><span>Little Moments, Endless Love</span><i>✦</i><span>Little Moments, Endless Love</span><i>✦</i></div><div class="ts-marquee-bottom"><p>Thoughtfully chosen essentials for the little moments and big memories.</p><a class="ts-button ts-button-light" href="<?php echo esc_url($story_url); ?>">Our story <span>↗</span></a></div></section>
+
+  <?php
+  $approved_reviews = function_exists('get_comments') ? get_comments(array('status' => 'approve', 'type' => 'review', 'number' => 3, 'orderby' => 'comment_date_gmt', 'order' => 'DESC')) : array();
+  if (!empty($approved_reviews)) : ?>
+    <section class="ts-reviews ts-section-pad"><div class="ts-section-head ts-rise"><div><p class="ts-eyebrow">LOVED BY PARENTS</p><h2>Little words, big smiles.</h2></div></div><div class="ts-review-grid">
+      <?php foreach ($approved_reviews as $review) : $product = wc_get_product($review->comment_post_ID); $rating = absint(get_comment_meta($review->comment_ID, 'rating', true)); ?>
+        <article class="ts-review-card"><div class="ts-review-stars" aria-label="<?php echo esc_attr(sprintf(__('%d out of 5 stars', 'tasnafi'), $rating)); ?>"><?php echo $rating ? esc_html(str_repeat('★', min(5, $rating))) : ''; ?></div><p><?php echo esc_html(wp_trim_words(wp_strip_all_tags($review->comment_content), 34)); ?></p><strong><?php echo esc_html($review->comment_author); ?></strong><?php if ($product) : ?><small><?php echo esc_html($product->get_name()); ?></small><?php endif; ?></article>
+      <?php endforeach; ?>
+    </div></section>
+  <?php endif; ?>
+
+  <section class="ts-social ts-section-pad"><div class="ts-section-head ts-rise"><div><p class="ts-eyebrow">LITTLE MOMENTS, SHARED</p><h2>Follow along.</h2></div></div><div class="ts-social-note"><span>♡</span><p>Tag your little moments and share the joy with the TASNAFI community.</p></div></section>
+
+  <section class="ts-newsletter ts-section-pad"><p class="ts-eyebrow">A LITTLE NOTE FROM US</p><h2>Good things for<br>little people.</h2><p>Stay close for new arrivals, thoughtful finds and special offers.</p><a class="ts-button ts-button-dark" href="#colophon">Stay in touch <span>↓</span></a></section>
 </main>
 <?php get_footer(); ?>
