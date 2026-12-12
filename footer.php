@@ -1,9 +1,10 @@
+<?php $tasnafi_cms = function_exists("tasnafi_cms_options") ? tasnafi_cms_options() : array(); ?>
 <footer class="site-footer tasnafi-premium-footer">
   <div class="container footer-grid">
     <div class="footer-brand">
       <a class="wordmark" href="<?php echo esc_url(home_url('/')); ?>">tasnafi<span>.</span></a>
-      <p class="tagline">Little Moments, Endless Love.</p>
-      <p><?php esc_html_e('Thoughtfully chosen essentials for the little moments and big memories.', 'tasnafi'); ?></p>
+      <p class="tagline"><?php echo esc_html($tasnafi_cms['footer_tagline'] ?? 'Little Moments, Endless Love.'); ?></p>
+      <p><?php echo esc_html($tasnafi_cms['footer_description'] ?? __('Thoughtfully chosen essentials for the little moments and big memories.','tasnafi')); ?></p>
     </div>
     <div><h3><?php esc_html_e('Explore', 'tasnafi'); ?></h3>
       <?php wp_nav_menu(array('theme_location' => 'footer', 'container' => false, 'fallback_cb' => 'tasnafi_footer_fallback')); ?>
@@ -29,12 +30,13 @@
         <strong><?php esc_html_e('Secure payments', 'tasnafi'); ?></strong>
         <span><?php esc_html_e('Your checkout is protected', 'tasnafi'); ?></span>
       </div>
-      <div class="tasnafi-payment-methods" aria-label="<?php esc_attr_e('Example payment method logos', 'tasnafi'); ?>">
-        <span class="tasnafi-payment-logo payment-gpay" aria-label="Google Pay"><b>G</b><span>Pay</span></span>
-        <span class="tasnafi-payment-logo payment-paypal" aria-label="PayPal"><b>Pay</b><strong>Pal</strong></span>
-        <span class="tasnafi-payment-logo payment-visa" aria-label="Visa">VISA</span>
-        <span class="tasnafi-payment-logo payment-mastercard" aria-label="Mastercard"><i></i><b>mastercard</b></span>
-        <span class="tasnafi-payment-logo payment-amex" aria-label="American Express">AMEX</span>
+      <div class="tasnafi-payment-methods" aria-label="<?php esc_attr_e('Payment methods configured for the store', 'tasnafi'); ?>">
+        <?php $tasnafi_payments = $tasnafi_cms['footer_payment_methods'] ?? array('gpay','paypal','visa','mastercard','amex'); ?>
+        <?php if (in_array('gpay',$tasnafi_payments,true)) : ?><span class="tasnafi-payment-logo payment-gpay" aria-label="Google Pay"><b>G</b><span>Pay</span></span><?php endif; ?>
+        <?php if (in_array('paypal',$tasnafi_payments,true)) : ?><span class="tasnafi-payment-logo payment-paypal" aria-label="PayPal"><b>Pay</b><strong>Pal</strong></span><?php endif; ?>
+        <?php if (in_array('visa',$tasnafi_payments,true)) : ?><span class="tasnafi-payment-logo payment-visa" aria-label="Visa">VISA</span><?php endif; ?>
+        <?php if (in_array('mastercard',$tasnafi_payments,true)) : ?><span class="tasnafi-payment-logo payment-mastercard" aria-label="Mastercard"><i></i><b>mastercard</b></span><?php endif; ?>
+        <?php if (in_array('amex',$tasnafi_payments,true)) : ?><span class="tasnafi-payment-logo payment-amex" aria-label="American Express">AMEX</span><?php endif; ?>
       </div>
       <div class="tasnafi-footer-security">
         <span class="tasnafi-security-icon" aria-hidden="true">✓</span>
