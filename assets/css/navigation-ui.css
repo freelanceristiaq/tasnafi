@@ -1,0 +1,291 @@
+/* TASNAFI navigation UI: sticky header, mobile quick dock and back-to-top. */
+.site-header.tasnafi-premium-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    background: rgba(255,255,255,.96);
+    border-bottom: 1px solid rgba(11,19,32,.08);
+    box-shadow: 0 4px 18px rgba(11,19,32,.035);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    transition: box-shadow .22s ease, background .22s ease;
+}
+.site-header.tasnafi-premium-header.is-scrolled {
+    background: rgba(255,255,255,.985);
+    box-shadow: 0 8px 26px rgba(11,19,32,.085);
+}
+.site-header.tasnafi-premium-header .header-inner {
+    min-height: 68px;
+}
+.site-header .site-branding { flex: 0 0 auto; }
+.site-header .custom-logo { max-height: 48px; width: auto; }
+.site-header .primary-navigation { flex: 1 1 auto; }
+.site-header .primary-navigation ul { justify-content: center; }
+.site-header .primary-navigation a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 42px;
+    color: #17202D;
+    font-weight: 700;
+    transition: color .18s ease;
+}
+.site-header .primary-navigation a:hover,
+.site-header .primary-navigation .current-menu-item > a,
+.site-header .primary-navigation .current_page_item > a { color: #FF5A00; }
+.site-header .header-actions { flex: 0 0 auto; }
+.site-header .header-icon-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    color: #0B1320;
+    transition: background .18s ease, color .18s ease, transform .18s ease;
+}
+.site-header .header-icon-link:hover {
+    color: #FF5A00;
+    background: #FFF1E8;
+    transform: translateY(-1px);
+}
+.site-header .header-icon-link svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.site-header .header-count {
+    position: absolute;
+    top: 0;
+    right: -1px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: 20px;
+    background: #FF5A00;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 800;
+    line-height: 1;
+}
+.site-header .menu-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid #ECEDEF;
+    border-radius: 50%;
+    background: #fff;
+    cursor: pointer;
+}
+.site-header .menu-toggle span {
+    width: 18px;
+    height: 2px;
+    margin: 2px 0;
+    border-radius: 2px;
+    background: #0B1320;
+    transition: transform .2s ease, opacity .2s ease;
+}
+.site-header .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(6px) rotate(45deg); }
+.site-header .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.site-header .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-6px) rotate(-45deg); }
+
+.tasnafi-mobile-dock { display: none; }
+.tasnafi-back-to-top {
+    position: fixed;
+    right: 26px;
+    bottom: 26px;
+    z-index: 990;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #0B1320;
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(11,19,32,.2);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    cursor: pointer;
+    transition: opacity .2s ease, visibility .2s ease, transform .2s ease, background .2s ease;
+}
+.tasnafi-back-to-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+.tasnafi-back-to-top:hover { background: #FF5A00; }
+.tasnafi-back-to-top svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+body.menu-open { overflow: hidden; }
+
+@media (max-width: 850px) {
+    .site-header.tasnafi-premium-header .header-inner { gap: 12px; }
+    .site-header .primary-navigation ul { gap: 14px; }
+    .site-header .primary-navigation a { font-size: 11px; }
+    .site-header .header-actions { gap: 5px; }
+}
+
+@media (max-width: 650px) {
+    body { padding-bottom: calc(82px + env(safe-area-inset-bottom)); }
+    .site-header.tasnafi-premium-header {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+    .site-header.tasnafi-premium-header .header-inner {
+        width: calc(100% - 30px);
+        height: 62px;
+        min-height: 62px;
+        gap: 8px;
+    }
+    .site-header .custom-logo { max-height: 40px; max-width: 150px; }
+    .site-header .wordmark { font-size: 23px; }
+    .site-header .menu-toggle {
+        display: inline-flex;
+        flex-direction: column;
+        order: 3;
+        flex: 0 0 40px;
+        margin-left: 2px;
+    }
+    .site-header .header-actions {
+        margin-left: auto;
+        gap: 2px;
+    }
+    .site-header .header-icon-link {
+        width: 34px;
+        height: 38px;
+    }
+    .site-header .header-icon-link svg { width: 19px; height: 19px; }
+    .site-header .primary-navigation {
+        display: block !important;
+        position: fixed;
+        top: 62px;
+        left: 0;
+        right: 0;
+        z-index: 1001;
+        max-height: calc(100dvh - 145px);
+        overflow-y: auto;
+        padding: 12px 20px 24px;
+        background: rgba(255,255,255,.985);
+        border-top: 1px solid #F0F0F0;
+        border-bottom: 1px solid #ECEDEF;
+        box-shadow: 0 18px 30px rgba(11,19,32,.12);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(-8px);
+        transition: opacity .2s ease, visibility .2s ease, transform .2s ease;
+        -webkit-backdrop-filter: blur(16px);
+        backdrop-filter: blur(16px);
+    }
+    .site-header .primary-navigation.is-open {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+    }
+    .site-header .primary-navigation ul {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        width: min(100%, 560px);
+        margin: 0 auto;
+        padding: 0;
+    }
+    .site-header .primary-navigation li { border-bottom: 1px solid #F1F1F1; }
+    .site-header .primary-navigation li:last-child { border-bottom: 0; }
+    .site-header .primary-navigation a {
+        display: flex;
+        justify-content: space-between;
+        min-height: 52px;
+        padding: 0 4px;
+        font-size: 14px;
+        font-weight: 800;
+    }
+    .tasnafi-mobile-dock {
+        position: fixed;
+        left: 50%;
+        bottom: 0;
+        z-index: 1100;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        align-items: center;
+        width: min(100%, 520px);
+        min-height: 72px;
+        padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+        border: 1px solid rgba(11,19,32,.06);
+        border-bottom: 0;
+        border-radius: 22px 22px 0 0;
+        background: rgba(255,255,255,.97);
+        box-shadow: 0 -8px 28px rgba(11,19,32,.10);
+        transform: translateX(-50%);
+        -webkit-backdrop-filter: blur(18px);
+        backdrop-filter: blur(18px);
+    }
+    .tasnafi-dock-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        min-width: 0;
+        min-height: 54px;
+        padding: 3px 2px;
+        border: 0;
+        border-radius: 13px;
+        background: transparent;
+        color: #A0A4AA;
+        font: 600 10px/1.2 Inter, sans-serif;
+        text-decoration: none;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+    }
+    .tasnafi-dock-item svg {
+        width: 21px;
+        height: 21px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+    .tasnafi-dock-item.is-active,
+    .tasnafi-dock-item[aria-current="page"] { color: #0B1320; }
+    .tasnafi-dock-item:active { background: #FFF1E8; }
+    .tasnafi-back-to-top {
+        right: 16px;
+        bottom: calc(91px + env(safe-area-inset-bottom));
+        width: 42px;
+        height: 42px;
+    }
+    body.menu-open .tasnafi-mobile-dock { opacity: .25; pointer-events: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .site-header, .site-header *, .tasnafi-back-to-top, .tasnafi-mobile-dock * {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}
