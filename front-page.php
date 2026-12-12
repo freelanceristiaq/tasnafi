@@ -22,8 +22,8 @@ $category_data = array(
         <p class="ts-eyebrow ts-l1">A LITTLE LOVE FOR EVERY LITTLE ONE.</p>
         <h1 class="ts-l2">Little moments.<br>Big <span>love.</span></h1>
         <p class="ts-hero-description ts-copy">Thoughtfully chosen essentials for the little people who mean everything. Made for first cuddles, everyday adventures and all the moments in between.</p>
-        <div class="ts-hero-actions ts-copy"><a class="ts-button ts-button-dark" href="<?php echo esc_url($shop_url); ?>">Shop the collection <span aria-hidden="true">↗</span></a><a class="ts-text-link" href="<?php echo esc_url($story_url); ?>">Watch our story <span aria-hidden="true">▶</span></a></div>
-        <div class="ts-hero-benefits ts-l1"><div><b>Thoughtful finds</b><small>Selected with care</small></div><div><b>Little details</b><small>Made for everyday life</small></div><div><b>Worldwide shipping</b><small>Where available</small></div></div>
+        <div class="ts-hero-actions ts-copy"><a class="ts-button ts-button-dark ts-hero-shop-button" href="<?php echo esc_url($shop_url); ?>">Shop the collection</a><a class="ts-hero-story-button" href="<?php echo esc_url($story_url); ?>"><span aria-hidden="true">▷</span> Watch our story</a></div>
+        <div class="ts-hero-benefits ts-l1"><div><i aria-hidden="true">♡</i><span><b>Thoughtful finds</b><small>Selected with care</small></span></div><div><i aria-hidden="true">✧</i><span><b>Little details</b><small>Made for everyday life</small></span></div><div><i aria-hidden="true">◎</i><span><b>Worldwide shipping</b><small>USA, UK, Canada, Australia</small></span></div></div>
       </div>
       <div class="ts-hero-visual">
         <div class="ts-hero-photo ts-clip">
