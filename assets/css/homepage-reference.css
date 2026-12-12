@@ -151,54 +151,439 @@ body.home .tasnafi-home .ts-hero-description{font-size:18px;line-height:1.65;max
 @media(prefers-reduced-motion:reduce){body.home .tasnafi-home .ts-hero-photo{inset:8% 3% 12% 4%!important;border-radius:180px 54px 54px 54px!important}}
 
 
-/* TASNAFI hero scroll restoration + site-width alignment.
-   Keep the original scroll-driven animation sequence from the reference stylesheet. */
+/* =========================================================
+   TASNAFI — hero-only integration from the supplied separated
+   homepage source. All selectors are isolated from the theme.
+   ========================================================= */
+body.home .tasnafi-home .ts-source-hero {
+  position: relative;
+  width: 100%;
+  height: 760px;
+  min-height: 760px;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  isolation: isolate;
+  background: #FFF4EC;
+  z-index: 1;
+}
+body.home .tasnafi-home .ts-source-hero-sticky {
+  position: sticky;
+  top: 74px;
+  width: 100%;
+  height: min(760px, calc(100vh - 74px));
+  min-height: 620px;
+  overflow: hidden;
+  box-sizing: border-box;
+  background: linear-gradient(135deg,#FFF4EC 0%,#FDE3D3 100%);
+  color: #0B1320;
+  font-family: Inter, Arial, sans-serif;
+}
+body.home .tasnafi-home .ts-source-hero-clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #F8D9CB;
+  clip-path: inset(8% 4% 12% 52% round 220px 60px 60px 60px);
+}
+body.home .tasnafi-home .ts-source-hero-zoom {
+  position: absolute;
+  inset: 0;
+  transform: scale(1.12);
+}
+body.home .tasnafi-home .ts-source-hero-zoom img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+body.home .tasnafi-home .ts-source-hero-shade {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: linear-gradient(180deg,rgba(11,19,32,.25),rgba(11,19,32,.75));
+}
+body.home .tasnafi-home .ts-source-hero-copy {
+  position: absolute;
+  left: max(32px, calc((100vw - 1320px) / 2));
+  top: 100px;
+  width: min(720px, 52%);
+  z-index: 2;
+}
+body.home .tasnafi-home .ts-source-hero-copy-item {
+  will-change: transform, opacity;
+}
+body.home .tasnafi-home .ts-source-hero-eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  color: #C74200;
+}
+body.home .tasnafi-home .ts-source-hero-copy h1 {
+  margin: 16px 0 0;
+  padding: 0;
+  color: #0B1320;
+  font-size: clamp(64px, 6.4vw, 92px);
+  line-height: 1;
+  letter-spacing: -3.5px;
+  font-weight: 800;
+}
+body.home .tasnafi-home .ts-source-hero-line-one,
+body.home .tasnafi-home .ts-source-hero-line-two {
+  display: block;
+}
+body.home .tasnafi-home .ts-source-hero-line-two { position: relative; }
+body.home .tasnafi-home .ts-source-hero-love {
+  position: relative;
+  display: inline-block;
+  color: #FF5A00;
+}
+body.home .tasnafi-home .ts-source-hero-love svg {
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 14px;
+  overflow: visible;
+}
+body.home .tasnafi-home .ts-source-hero-copy p {
+  max-width: 440px;
+  margin: 30px 0 0;
+  color: #4A5362;
+  font-size: 20px;
+  line-height: 1.55;
+}
+body.home .tasnafi-home .ts-source-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 28px;
+}
+body.home .tasnafi-home .ts-source-hero-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  box-sizing: border-box;
+  padding: 14px 28px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: transform .2s ease, filter .2s ease;
+}
+body.home .tasnafi-home .ts-source-hero-pill:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+}
+body.home .tasnafi-home .ts-source-hero-primary {
+  color: #fff;
+  background: #FF5A00;
+  box-shadow: 0 12px 24px rgba(255,90,0,.25);
+}
+body.home .tasnafi-home .ts-source-hero-secondary {
+  border: 2px solid #FF5A00;
+  color: #0B1320;
+  background: transparent;
+}
+body.home .tasnafi-home .ts-source-hero-secondary svg {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  stroke: #FF5A00;
+  stroke-width: 2;
+}
+body.home .tasnafi-home .ts-source-hero-benefits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 36px;
+  margin-top: 38px;
+}
+body.home .tasnafi-home .ts-source-hero-benefits > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+body.home .tasnafi-home .ts-source-hero-benefits svg {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  stroke: #FF5A00;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+body.home .tasnafi-home .ts-source-hero-benefits span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+body.home .tasnafi-home .ts-source-hero-benefits b {
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+body.home .tasnafi-home .ts-source-hero-benefits small {
+  color: #5B6472;
+  font-size: 12px;
+  line-height: 1.3;
+}
+body.home .tasnafi-home .ts-source-hero-card {
+  position: absolute;
+  left: max(55%, calc((100vw - 1320px) / 2 + 630px));
+  top: 520px;
+  z-index: 3;
+  width: 250px;
+  box-sizing: border-box;
+  padding: 20px 24px;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 18px 40px rgba(11,19,32,.14);
+  transform: rotate(-4deg);
+  will-change: transform, opacity;
+}
+body.home .tasnafi-home .ts-source-hero-card > div {
+  color: #C74200;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .16em;
+}
+body.home .tasnafi-home .ts-source-hero-card strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -.5px;
+}
+body.home .tasnafi-home .ts-source-hero-card strong span { color: #FF5A00; }
+body.home .tasnafi-home .ts-source-hero-heart {
+  position: absolute;
+  left: max(48%, calc((100vw - 1320px) / 2 + 580px));
+  top: 70px;
+  z-index: 3;
+  width: 70px;
+  height: 90px;
+  will-change: transform, opacity;
+}
+body.home .tasnafi-home .ts-source-hero-finale {
+  display: none;
+  position: absolute;
+  left: max(32px, calc((100vw - 1320px) / 2));
+  right: max(32px, calc((100vw - 1320px) / 2));
+  bottom: 100px;
+  z-index: 4;
+  color: #fff;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+body.home .tasnafi-home .ts-source-hero-finale > div {
+  color: #FFC29E;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .18em;
+}
+body.home .tasnafi-home .ts-source-hero-finale h2 {
+  max-width: 960px;
+  margin: 14px 0 0;
+  color: #fff;
+  font-size: clamp(42px, 5vw, 70px);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -2.5px;
+}
+body.home .tasnafi-home .ts-source-hero-finale .ts-source-hero-pill { margin-top: 26px; }
+body.home .tasnafi-home .ts-source-hero-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 22px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  color: #4A5362;
+  font-size: 12px;
+  font-weight: 600;
+}
+body.home .tasnafi-home .ts-source-hero-mouse {
+  position: relative;
+  display: block;
+  width: 18px;
+  height: 28px;
+  border: 1.6px solid #0B1320;
+  border-radius: 9px;
+}
+body.home .tasnafi-home .ts-source-hero-mouse:after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 7px;
+  width: 2px;
+  height: 5px;
+  border-radius: 2px;
+  background: #0B1320;
+}
+body.home .tasnafi-home .ts-source-hero-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 6;
+  height: 5px;
+  background: #FF5A00;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* Same scroll-linked choreography as the supplied source design. */
 @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: scroll()) {
-    body.home .tasnafi-home .ts-hero {
-      position: relative;
-      height: 1760px !important;
-      min-height: 1760px;
-      width: 100%;
-      max-width: none;
-      margin-inline: 0;
-      overflow: visible;
+    body.home .tasnafi-home .ts-source-hero { height: 1760px; min-height: 1760px; }
+    body.home .tasnafi-home .ts-source-hero-finale { display: block; }
+    body.home .tasnafi-home .ts-source-hero-clip {
+      animation: ts-source-clip  cubic-bezier(.65,0,.35,1) both;
+      animation-timeline: scroll(root);
+      animation-range: 50px 1000px;
     }
-
-    body.home .tasnafi-home .ts-hero-sticky {
-      position: sticky !important;
-      top: 74px !important;
-      height: min(735px, calc(100vh - 74px));
-      min-height: 620px;
-      width: 100%;
-      max-width: none;
-      margin-inline: 0;
-      box-sizing: border-box;
-      padding-left: max(32px, calc((100vw - 1440px) / 2));
-      padding-right: max(32px, calc((100vw - 1440px) / 2));
+    body.home .tasnafi-home .ts-source-hero-zoom {
+      animation: ts-source-zoom cubic-bezier(.65,0,.35,1) both;
+      animation-timeline: scroll(root);
+      animation-range: 50px 1000px;
     }
-
-    body.home .tasnafi-home .ts-hero-visual {
-      inset: 0 0 0 50%;
-      width: 50%;
-      height: 100%;
+    body.home .tasnafi-home .ts-source-hero-shade {
+      animation: ts-source-shade linear both;
+      animation-timeline: scroll(root);
+      animation-range: 450px 1000px;
+    }
+    body.home .tasnafi-home .ts-source-hero-line-one {
+      animation: ts-source-line-one linear both;
+      animation-timeline: scroll(root);
+      animation-range: 50px 560px;
+    }
+    body.home .tasnafi-home .ts-source-hero-line-two {
+      animation: ts-source-line-two linear both;
+      animation-timeline: scroll(root);
+      animation-range: 50px 640px;
+    }
+    body.home .tasnafi-home .ts-source-hero-copy-item {
+      animation: ts-source-copy linear both;
+      animation-timeline: scroll(root);
+      animation-range: 50px 450px;
+    }
+    body.home .tasnafi-home .ts-source-hero-finale {
+      animation: ts-source-finale cubic-bezier(.2,.7,.2,1) both;
+      animation-timeline: scroll(root);
+      animation-range: 640px 1030px;
+    }
+    body.home .tasnafi-home .ts-source-hero-card {
+      animation: ts-source-card linear both;
+      animation-timeline: scroll(root);
+      animation-range: 50px 760px;
+    }
+    body.home .tasnafi-home .ts-source-hero-heart {
+      animation: ts-source-heart linear both;
+      animation-timeline: scroll(root);
+      animation-range: 50px 700px;
+    }
+    body.home .tasnafi-home .ts-source-hero-progress {
+      animation: ts-source-progress linear both;
+      animation-timeline: scroll(root);
+      animation-range: 50px 1044px;
+    }
+    body.home .tasnafi-home .ts-source-hero-hint {
+      animation: ts-source-hint linear both;
+      animation-timeline: scroll(root);
+      animation-range: 50px 250px;
     }
   }
 }
+@keyframes ts-source-clip { to { clip-path: inset(0 0 0 0 round 0); } }
+@keyframes ts-source-zoom { to { transform: scale(1); } }
+@keyframes ts-source-shade { to { opacity: 1; } }
+@keyframes ts-source-line-one { to { transform: translateX(-240px); opacity: 0; } }
+@keyframes ts-source-line-two { to { transform: translateX(-150px); opacity: 0; } }
+@keyframes ts-source-copy { to { transform: translateY(-70px); opacity: 0; } }
+@keyframes ts-source-finale { from { opacity: 0; transform: translateY(70px); } to { opacity: 1; transform: none; } }
+@keyframes ts-source-card { to { transform: translateY(-160px) rotate(-6deg); opacity: 0; } }
+@keyframes ts-source-heart { to { transform: translateY(-200px) rotate(25deg); opacity: 0; } }
+@keyframes ts-source-progress { to { transform: scaleX(1); } }
+@keyframes ts-source-hint { to { opacity: 0; } }
 
-/* Tablet and mobile keep the normal page flow; desktop scroll choreography is
-   intentionally disabled at these widths, matching the original responsive design. */
+@media (max-width: 1100px) and (min-width: 701px) {
+  body.home .tasnafi-home .ts-source-hero-copy { width: 54%; }
+  body.home .tasnafi-home .ts-source-hero-copy h1 { font-size: clamp(56px, 6vw, 76px); }
+  body.home .tasnafi-home .ts-source-hero-benefits { gap: 16px; }
+  body.home .tasnafi-home .ts-source-hero-benefits > div { gap: 7px; }
+  body.home .tasnafi-home .ts-source-hero-benefits b { font-size: 11px; }
+  body.home .tasnafi-home .ts-source-hero-benefits small { font-size: 10px; }
+}
 @media (max-width: 899px) {
-  body.home .tasnafi-home .ts-hero {
+  body.home .tasnafi-home .ts-source-hero {
     height: auto !important;
     min-height: 0;
   }
-  body.home .tasnafi-home .ts-hero-sticky {
-    position: relative !important;
-    top: auto !important;
+  body.home .tasnafi-home .ts-source-hero-sticky {
+    position: relative;
+    top: auto;
     height: auto;
-    min-height: 620px;
-    width: 100%;
-    box-sizing: border-box;
+    min-height: 760px;
+    overflow: hidden;
   }
+  body.home .tasnafi-home .ts-source-hero-copy {
+    left: 24px;
+    top: 55px;
+    width: calc(100% - 48px);
+  }
+  body.home .tasnafi-home .ts-source-hero-copy h1 { font-size: clamp(52px, 11vw, 76px); }
+  body.home .tasnafi-home .ts-source-hero-copy p { max-width: 380px; font-size: 17px; }
+  body.home .tasnafi-home .ts-source-hero-benefits { gap: 14px 20px; }
+  body.home .tasnafi-home .ts-source-hero-clip {
+    inset: 430px 18px 65px 18px;
+    clip-path: inset(0 round 42px);
+  }
+  body.home .tasnafi-home .ts-source-hero-card {
+    left: auto;
+    right: 30px;
+    top: 670px;
+    width: 210px;
+    padding: 14px 18px;
+  }
+  body.home .tasnafi-home .ts-source-hero-heart { display: none; }
+  body.home .tasnafi-home .ts-source-hero-finale { display: none !important; }
+  body.home .tasnafi-home .ts-source-hero-hint,
+  body.home .tasnafi-home .ts-source-hero-progress { display: none; }
+}
+@media (max-width: 520px) {
+  body.home .tasnafi-home .ts-source-hero-sticky { min-height: 820px; }
+  body.home .tasnafi-home .ts-source-hero-copy { top: 38px; }
+  body.home .tasnafi-home .ts-source-hero-copy h1 { font-size: 51px; letter-spacing: -2.5px; }
+  body.home .tasnafi-home .ts-source-hero-copy p { margin-top: 20px; font-size: 15px; }
+  body.home .tasnafi-home .ts-source-hero-pill { min-height: 46px; padding: 12px 18px; font-size: 13px; }
+  body.home .tasnafi-home .ts-source-hero-benefits { gap: 12px; margin-top: 24px; }
+  body.home .tasnafi-home .ts-source-hero-benefits > div { gap: 7px; }
+  body.home .tasnafi-home .ts-source-hero-benefits svg { width: 18px; height: 18px; flex-basis: 18px; }
+  body.home .tasnafi-home .ts-source-hero-benefits b { font-size: 10px; }
+  body.home .tasnafi-home .ts-source-hero-benefits small { font-size: 9px; }
+  body.home .tasnafi-home .ts-source-hero-clip { inset: 500px 14px 45px; }
+  body.home .tasnafi-home .ts-source-hero-card { top: 710px; right: 22px; width: 190px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.home .tasnafi-home .ts-source-hero { height: 760px; min-height: 760px; }
+  body.home .tasnafi-home .ts-source-hero-sticky { position: relative; top: auto; }
+  body.home .tasnafi-home .ts-source-hero-finale { display: none !important; }
+  body.home .tasnafi-home .ts-source-hero-clip { clip-path: inset(8% 4% 12% 52% round 220px 60px 60px 60px); }
+  body.home .tasnafi-home .ts-source-hero-zoom { transform: scale(1.12); }
+  body.home .tasnafi-home .ts-source-hero-shade,
+  body.home .tasnafi-home .ts-source-hero-line-one,
+  body.home .tasnafi-home .ts-source-hero-line-two,
+  body.home .tasnafi-home .ts-source-hero-copy-item,
+  body.home .tasnafi-home .ts-source-hero-card,
+  body.home .tasnafi-home .ts-source-hero-heart,
+  body.home .tasnafi-home .ts-source-hero-progress,
+  body.home .tasnafi-home .ts-source-hero-hint { animation: none !important; opacity: 1 !important; }
 }
