@@ -7,23 +7,40 @@
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
-<header class="site-header tasnafi-premium-header">
+<header class="site-header tasnafi-premium-header" id="site-header">
   <div class="container header-inner">
     <div class="site-branding">
       <?php if (has_custom_logo()) : the_custom_logo(); else : ?>
         <a class="wordmark" href="<?php echo esc_url(home_url('/')); ?>" aria-label="TASNAFI home"><span class="tasnafi-brand-mark" aria-hidden="true">✿</span> TASNAFI</a>
       <?php endif; ?>
     </div>
-    <button class="menu-toggle" aria-label="<?php esc_attr_e('Toggle menu', 'tasnafi'); ?>" aria-expanded="false"><span></span><span></span><span></span></button>
-    <nav class="primary-navigation" aria-label="<?php esc_attr_e('Primary navigation', 'tasnafi'); ?>">
+
+    <button class="menu-toggle" type="button"
+      aria-label="<?php esc_attr_e('Open navigation menu', 'tasnafi'); ?>"
+      aria-controls="primary-navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="primary-navigation" id="primary-navigation" aria-label="<?php esc_attr_e('Primary navigation', 'tasnafi'); ?>">
       <?php wp_nav_menu(array('theme_location' => 'primary', 'container' => false, 'fallback_cb' => 'tasnafi_default_menu')); ?>
     </nav>
+
     <div class="header-actions tasnafi-header-icons">
-      <a class="header-icon-link" href="<?php echo esc_url(home_url('/?s=&post_type=product')); ?>" aria-label="Search products"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></a>
-      <a class="header-icon-link" href="<?php echo esc_url(function_exists('wc_get_page_permalink') ? wc_get_page_permalink('myaccount') : wp_login_url()); ?>" aria-label="My account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"></circle><path d="M4.5 21c.5-4.2 3.2-6.5 7.5-6.5s7 2.3 7.5 6.5"></path></svg></a>
-      <a class="header-icon-link header-wishlist-link" href="<?php echo esc_url(home_url('/wishlist/')); ?>" aria-label="Wishlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"></path></svg><?php echo function_exists('tasnafi_header_wishlist_count') ? tasnafi_header_wishlist_count() : '<span class="header-count">0</span>'; ?></a>
+      <a class="header-icon-link" href="<?php echo esc_url(home_url('/?s=&post_type=product')); ?>" aria-label="<?php esc_attr_e('Search products', 'tasnafi'); ?>">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+      </a>
+      <a class="header-icon-link" href="<?php echo esc_url(function_exists('wc_get_page_permalink') ? wc_get_page_permalink('myaccount') : wp_login_url()); ?>" aria-label="<?php esc_attr_e('My account', 'tasnafi'); ?>">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"></circle><path d="M4.5 21c.5-4.2 3.2-6.5 7.5-6.5s7 2.3 7.5 6.5"></path></svg>
+      </a>
+      <a class="header-icon-link header-wishlist-link" href="<?php echo esc_url(home_url('/wishlist/')); ?>" aria-label="<?php esc_attr_e('Wishlist', 'tasnafi'); ?>">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"></path></svg>
+        <?php echo function_exists('tasnafi_header_wishlist_count') ? tasnafi_header_wishlist_count() : '<span class="header-count">0</span>'; ?>
+      </a>
       <?php if (function_exists('wc_get_cart_url')) : ?>
-        <a class="header-icon-link header-cart-link" href="<?php echo esc_url(wc_get_cart_url()); ?>" aria-label="Shopping cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h2l2.2 12.2a2 2 0 0 0 2 1.6h9.9a2 2 0 0 0 1.9-1.5L22 8H5"></path><circle cx="9" cy="21" r="1.2"></circle><circle cx="18" cy="21" r="1.2"></circle></svg><span class="header-count cart-count"><?php echo esc_html(tasnafi_cart_count()); ?></span></a>
+        <a class="header-icon-link header-cart-link" href="<?php echo esc_url(wc_get_cart_url()); ?>" aria-label="<?php esc_attr_e('Shopping cart', 'tasnafi'); ?>">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h2l2.2 12.2a2 2 0 0 0 2 1.6h9.9a2 2 0 0 0 1.9-1.5L22 8H5"></path><circle cx="9" cy="21" r="1.2"></circle><circle cx="18" cy="21" r="1.2"></circle></svg>
+          <span class="header-count cart-count"><?php echo esc_html(tasnafi_cart_count()); ?></span>
+        </a>
       <?php endif; ?>
     </div>
   </div>
