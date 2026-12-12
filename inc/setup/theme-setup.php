@@ -66,3 +66,24 @@ function tasnafi_woocommerce_breadcrumbs() {
 remove_action('woocommerce_before_main_content', 'woocommerce_breadcrumb', 20);
 remove_action('woocommerce_before_main_content', 'tasnafi_woocommerce_breadcrumbs', 20);
 add_action('woocommerce_before_single_product', 'tasnafi_woocommerce_breadcrumbs', 5);
+
+
+/**
+ * Safe fallback for the Footer Menu when no menu has been assigned.
+ */
+if (!function_exists('tasnafi_footer_fallback')) {
+    function tasnafi_footer_fallback() {
+        echo '<ul class="menu">';
+        $items = array(
+            __('Shop', 'tasnafi') => function_exists('wc_get_page_permalink') ? wc_get_page_permalink('shop') : home_url('/shop/'),
+            __('Our Story', 'tasnafi') => home_url('/our-story/'),
+            __('Contact', 'tasnafi') => home_url('/contact/'),
+            __('Shipping', 'tasnafi') => home_url('/shipping-information/'),
+            __('Returns', 'tasnafi') => home_url('/returns-refunds/'),
+        );
+        foreach ($items as $label => $url) {
+            echo '<li class="menu-item"><a href="' . esc_url($url) . '">' . esc_html($label) . '</a></li>';
+        }
+        echo '</ul>';
+    }
+}
