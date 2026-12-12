@@ -25,6 +25,37 @@
   </div>
   <div class="footer-bottom"><div class="container">© <?php echo esc_html(date_i18n('Y')); ?> TASNAFI. <?php esc_html_e('Made with love for little moments.', 'tasnafi'); ?></div></div>
 </footer>
+
+<?php
+$tasnafi_claims_page = get_page_by_path('claims');
+$tasnafi_rewards_page = get_page_by_path('rewards');
+$tasnafi_claims_url = $tasnafi_claims_page ? get_permalink($tasnafi_claims_page) : (function_exists('wc_get_account_endpoint_url') ? wc_get_account_endpoint_url('orders') : home_url('/my-account/'));
+$tasnafi_rewards_url = $tasnafi_rewards_page ? get_permalink($tasnafi_rewards_page) : home_url('/wishlist/');
+?>
+
+<nav class="tasnafi-mobile-dock" aria-label="<?php esc_attr_e('Mobile quick navigation', 'tasnafi'); ?>">
+  <a class="tasnafi-dock-item <?php echo is_front_page() ? 'is-active' : ''; ?>" href="<?php echo esc_url(home_url('/')); ?>" <?php echo is_front_page() ? 'aria-current="page"' : ''; ?>>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg>
+    <span><?php esc_html_e('Home', 'tasnafi'); ?></span>
+  </a>
+  <a class="tasnafi-dock-item" href="<?php echo esc_url($tasnafi_claims_url); ?>">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5 6.5 4h11L20 7.5v12a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19.5z"></path><path d="M4 8h16M8 4l-1 4m9-4 1 4"></path></svg>
+    <span><?php esc_html_e('Claims', 'tasnafi'); ?></span>
+  </a>
+  <a class="tasnafi-dock-item" href="<?php echo esc_url($tasnafi_rewards_url); ?>">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18v11H3zM2 6h20v4H2zM12 6v15M12 6H7.5a2.5 2.5 0 1 1 2.4-3.2C10.5 4.4 12 6 12 6Zm0 0h4.5a2.5 2.5 0 1 0-2.4-3.2C13.5 4.4 12 6 12 6Z"></path></svg>
+    <span><?php esc_html_e('Rewards', 'tasnafi'); ?></span>
+  </a>
+  <button class="tasnafi-dock-item tasnafi-dock-more" type="button" aria-controls="primary-navigation" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.7"></circle><circle cx="12" cy="12" r="1.7"></circle><circle cx="19" cy="12" r="1.7"></circle></svg>
+    <span><?php esc_html_e('More', 'tasnafi'); ?></span>
+  </button>
+</nav>
+
+<button class="tasnafi-back-to-top" type="button" aria-label="<?php esc_attr_e('Back to top', 'tasnafi'); ?>">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6"></path></svg>
+</button>
+
 <?php wp_footer(); ?>
 </body>
 </html>
