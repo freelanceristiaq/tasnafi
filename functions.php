@@ -12,6 +12,7 @@ define('TASNAFI_VERSION', '1.3.1');
 $tasnafi_includes = array(
     '/inc/setup/theme-setup.php',
     '/inc/setup/customizer.php',
+    '/inc/setup/homepage-cms.php',
     '/inc/setup/enqueue.php',
     '/inc/woocommerce/cart-functions.php',
     '/inc/woocommerce/cart-checkout.php',
