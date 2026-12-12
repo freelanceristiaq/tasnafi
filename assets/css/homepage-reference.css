@@ -149,3 +149,22 @@ body.home .tasnafi-home .ts-hero-description{font-size:18px;line-height:1.65;max
 @media(max-width:1100px) and (min-width:701px){body.home .tasnafi-home .ts-hero-copy{width:52%}body.home .tasnafi-home .ts-hero h1{font-size:clamp(58px,6vw,76px)}body.home .tasnafi-home .ts-hero-benefits{gap:12px}}
 
 @media(prefers-reduced-motion:reduce){body.home .tasnafi-home .ts-hero-photo{inset:8% 3% 12% 4%!important;border-radius:180px 54px 54px 54px!important}}
+
+
+/* TASNAFI live homepage fix: keep the hero at the reference proportion
+   and prevent the sticky wrapper from leaving a large blank spacer. */
+@media (min-width: 701px) {
+  body.home .tasnafi-home .ts-hero {
+    height: 620px;
+    min-height: 620px;
+  }
+  body.home .tasnafi-home .ts-hero-sticky {
+    position: relative;
+    top: auto;
+    height: 620px;
+    min-height: 620px;
+  }
+  body.home .tasnafi-home .ts-hero-visual {
+    height: 100%;
+  }
+}
