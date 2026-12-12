@@ -7,7 +7,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('TASNAFI_VERSION', '1.2.0');
+define('TASNAFI_VERSION', '1.3.0');
 
 $tasnafi_includes = array(
     '/inc/setup/theme-setup.php',
