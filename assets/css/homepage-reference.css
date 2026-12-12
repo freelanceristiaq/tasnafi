@@ -928,3 +928,127 @@ body.home .tasnafi-home .ts-social-note {
         margin-right: auto !important;
     }
 }
+
+
+/* TASNAFI newsletter polish — scoped to this section only.
+   Refines hierarchy, alignment, spacing and button without changing other sections. */
+body.home .site-main.tasnafi-home .ts-newsletter {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    min-height: 470px;
+    padding: clamp(76px, 8vw, 112px) 24px !important;
+    text-align: center !important;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(255, 224, 205, .42), transparent 58%),
+        #FFF4EC !important;
+    overflow: hidden;
+}
+
+body.home .site-main.tasnafi-home .ts-newsletter > .ts-eyebrow {
+    width: auto;
+    max-width: 100%;
+    margin: 0 0 22px !important;
+    color: #E85B25 !important;
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+    font-weight: 800 !important;
+    letter-spacing: .19em !important;
+    text-align: center !important;
+}
+
+body.home .site-main.tasnafi-home .ts-newsletter h2 {
+    width: 100%;
+    max-width: 760px !important;
+    margin: 0 auto 22px !important;
+    color: #0B1320 !important;
+    font-size: clamp(46px, 5.4vw, 72px) !important;
+    line-height: .99 !important;
+    letter-spacing: -.075em !important;
+    font-weight: 850 !important;
+    text-align: center !important;
+    text-wrap: balance;
+}
+
+body.home .site-main.tasnafi-home .ts-newsletter > p:not(.ts-eyebrow) {
+    width: 100%;
+    max-width: 540px !important;
+    margin: 0 auto 30px !important;
+    color: #68707B !important;
+    font-size: clamp(14px, 1.15vw, 16px) !important;
+    line-height: 1.75 !important;
+    text-align: center !important;
+}
+
+body.home .site-main.tasnafi-home .ts-newsletter > .ts-button {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    min-height: 54px;
+    margin: 0 auto !important;
+    padding: 0 27px !important;
+    border: 1px solid #0B1320 !important;
+    border-radius: 999px !important;
+    background: #0B1320 !important;
+    color: #fff !important;
+    box-shadow: 0 8px 22px rgba(11, 19, 32, .10);
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    line-height: 1 !important;
+    transition: transform .22s ease, background .22s ease, box-shadow .22s ease;
+}
+
+body.home .site-main.tasnafi-home .ts-newsletter > .ts-button span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    line-height: 1;
+    transition: transform .22s ease;
+}
+
+body.home .site-main.tasnafi-home .ts-newsletter > .ts-button:hover {
+    transform: translateY(-3px);
+    background: #FF5A00 !important;
+    border-color: #FF5A00 !important;
+    color: #fff !important;
+    box-shadow: 0 12px 26px rgba(255, 90, 0, .18);
+}
+
+body.home .site-main.tasnafi-home .ts-newsletter > .ts-button:hover span {
+    transform: translateY(3px);
+}
+
+@media (max-width: 700px) {
+    body.home .site-main.tasnafi-home .ts-newsletter {
+        min-height: 390px;
+        padding: 76px 22px !important;
+    }
+
+    body.home .site-main.tasnafi-home .ts-newsletter > .ts-eyebrow {
+        margin-bottom: 17px !important;
+        font-size: 10px !important;
+    }
+
+    body.home .site-main.tasnafi-home .ts-newsletter h2 {
+        max-width: 440px !important;
+        margin-bottom: 17px !important;
+        font-size: clamp(40px, 10vw, 52px) !important;
+        line-height: 1 !important;
+    }
+
+    body.home .site-main.tasnafi-home .ts-newsletter > p:not(.ts-eyebrow) {
+        max-width: 360px !important;
+        margin-bottom: 24px !important;
+        font-size: 14px !important;
+    }
+
+    body.home .site-main.tasnafi-home .ts-newsletter > .ts-button {
+        min-height: 50px;
+        padding: 0 23px !important;
+    }
+}
