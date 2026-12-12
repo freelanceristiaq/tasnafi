@@ -11,6 +11,13 @@ function tasnafi_assets() {
     $tasnafi_main_css = get_template_directory() . '/assets/css/main.css';
     $tasnafi_main_css_version = file_exists($tasnafi_main_css) ? (string) filemtime($tasnafi_main_css) : TASNAFI_VERSION;
     wp_enqueue_style('tasnafi-main', get_template_directory_uri() . '/assets/css/main.css', array('tasnafi-style'), $tasnafi_main_css_version);
+    // Reference redesign styles are isolated to the homepage only.
+    if (is_front_page()) {
+        $tasnafi_home_css = get_template_directory() . '/assets/css/homepage-reference.css';
+        if (file_exists($tasnafi_home_css)) {
+            wp_enqueue_style('tasnafi-homepage-reference', get_template_directory_uri() . '/assets/css/homepage-reference.css', array('tasnafi-main'), (string) filemtime($tasnafi_home_css));
+        }
+    }
     $tasnafi_main_js = get_template_directory() . '/assets/js/main.js';
     $tasnafi_main_js_version = file_exists($tasnafi_main_js) ? (string) filemtime($tasnafi_main_js) : TASNAFI_VERSION;
 
@@ -31,44 +38,6 @@ function tasnafi_assets() {
     ));
 }
 add_action('wp_enqueue_scripts', 'tasnafi_assets');
-
-/** Reference-led homepage stylesheet; loaded only on the front page. */
-function tasnafi_homepage_reference_assets() {
-    if (!is_front_page()) {
-        return;
-    }
-    $file_path = get_template_directory() . '/assets/css/homepage-reference.css';
-    if (file_exists($file_path)) {
-        wp_enqueue_style(
-            'tasnafi-homepage-reference',
-            get_template_directory_uri() . '/assets/css/homepage-reference.css',
-            array('tasnafi-main'),
-            (string) filemtime($file_path)
-        );
-    }
-}
-add_action('wp_enqueue_scripts', 'tasnafi_homepage_reference_assets', 20);
-
-/** Scroll reveal, stagger and gentle hero parallax for the reference homepage. */
-function tasnafi_homepage_scroll_effects() {
-    if (!is_front_page()) {
-        return;
-    }
-
-    $file_path = get_template_directory() . '/assets/js/homepage-scroll-effects.js';
-    if (file_exists($file_path)) {
-        wp_enqueue_script(
-            'tasnafi-homepage-scroll-effects',
-            get_template_directory_uri() . '/assets/js/homepage-scroll-effects.js',
-            array(),
-            (string) filemtime($file_path),
-            false
-        );
-    }
-}
-add_action('wp_enqueue_scripts', 'tasnafi_homepage_scroll_effects', 25);
-
-
 
 /** Checkout-only layout enhancement; keeps the native WooCommerce submit flow. */
 function tasnafi_checkout_layout_assets() {
