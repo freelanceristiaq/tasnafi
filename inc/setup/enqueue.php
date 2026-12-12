@@ -32,6 +32,27 @@ function tasnafi_assets() {
 }
 add_action('wp_enqueue_scripts', 'tasnafi_assets');
 
+/**
+ * Homepage-only redesign stylesheet.
+ * Loaded only on the front page; no shop/product/cart/checkout styles are changed.
+ */
+function tasnafi_homepage_redesign_assets() {
+    if (!is_front_page()) {
+        return;
+    }
+    $file_path = get_template_directory() . '/assets/css/homepage-redesign.css';
+    if (file_exists($file_path)) {
+        wp_enqueue_style(
+            'tasnafi-homepage-redesign',
+            get_template_directory_uri() . '/assets/css/homepage-redesign.css',
+            array('tasnafi-main'),
+            (string) filemtime($file_path)
+        );
+    }
+}
+add_action('wp_enqueue_scripts', 'tasnafi_homepage_redesign_assets', 25);
+
+
 /** Checkout-only layout enhancement; keeps the native WooCommerce submit flow. */
 function tasnafi_checkout_layout_assets() {
     if (!function_exists('is_checkout') || !is_checkout() || is_order_received_page()) {
