@@ -5,10 +5,9 @@
  */
 get_header();
 $shop_url = function_exists('wc_get_page_permalink') ? wc_get_page_permalink('shop') : home_url('/shop/');
-$story_page = get_page_by_path('our-story');
-$story_url = $story_page ? get_permalink($story_page) : '#tasnafi-story';
+$story_url = home_url('/our-story/');
 $hero_id = absint(get_theme_mod('tasnafi_hero_image_id', 0));
-$hero_url = $hero_id ? wp_get_attachment_image_url($hero_id, 'full') : 'https://freelanceristiaq.com/tasnafi/wp-content/uploads/2026/12/hero-img.png';
+$hero_url = $hero_id ? wp_get_attachment_image_url($hero_id, 'full') : get_theme_mod('tasnafi_hero_image', '');
 $category_data = array(
     array('slug' => 'newborn-essentials', 'title' => 'Newborn essentials', 'copy' => 'Soft starts for the first days.', 'tone' => 'peach', 'number' => '01', 'symbol' => '✳'),
     array('slug' => 'baby-clothing', 'title' => 'Baby clothing', 'copy' => 'Cozy pieces for every day.', 'tone' => 'blue', 'number' => '02', 'symbol' => '♡'),
@@ -17,27 +16,46 @@ $category_data = array(
 );
 ?>
 <main id="primary" class="site-main tasnafi-home">
-  <section class="ts-hero" aria-label="TASNAFI introduction">
-    <div class="ts-hero-sticky">
-      <div class="ts-hero-copy">
-        <p class="ts-eyebrow ts-l1">A LITTLE LOVE FOR EVERY LITTLE ONE.</p>
-        <h1 class="ts-l2">Little moments.<br>Big <span>love.</span></h1>
-        <p class="ts-hero-description ts-copy">Thoughtfully chosen essentials for the little people who mean everything. Made for first cuddles, everyday adventures and all the moments in between.</p>
-        <div class="ts-hero-actions ts-copy"><a class="ts-button ts-button-dark ts-hero-shop-button" href="<?php echo esc_url($shop_url); ?>">Shop the collection</a><a class="ts-hero-story-button" href="<?php echo esc_url($story_url); ?>"><span aria-hidden="true">▷</span> Watch our story</a></div>
-        <div class="ts-hero-benefits ts-l1"><div><i aria-hidden="true">♡</i><span><b>Thoughtful finds</b><small>Selected with care</small></span></div><div><i aria-hidden="true">✧</i><span><b>Little details</b><small>Made for everyday life</small></span></div><div><i aria-hidden="true">◎</i><span><b>Worldwide shipping</b><small>USA, UK, Canada, Australia</small></span></div></div>
-      </div>
-      <div class="ts-hero-visual">
-        <div class="ts-hero-photo ts-clip">
-          <?php if ($hero_url) : ?><img class="ts-zoom" src="<?php echo esc_url($hero_url); ?>" alt="TASNAFI baby and kids collection" /><?php else : ?>
-            <div class="ts-hero-artwork ts-zoom"><span class="ts-art-sun"></span><span class="ts-art-arch"></span><span class="ts-art-label">made with<br><strong>love.</strong></span><span class="ts-art-caption">LITTLE MOMENTS · ENDLESS LOVE</span></div>
-          <?php endif; ?>
-          <div class="ts-photo-shade"></div>
+  <section class="ts-source-hero" aria-label="TASNAFI introduction">
+    <div class="ts-source-hero-sticky">
+      <div class="ts-source-hero-clip">
+        <div class="ts-source-hero-zoom">
+          <img src="https://freelanceristiaq.com/tasnafi/wp-content/uploads/2026/12/hero-img.png" alt="TASNAFI baby and kids collection" loading="eager" fetchpriority="high">
         </div>
-        <div class="ts-floating-note ts-crd">A little something<br><strong>for your little one</strong> <span>✦</span></div>
-        <div class="ts-heart ts-ht" aria-hidden="true">♡</div>
+        <div class="ts-source-hero-shade"></div>
       </div>
-      <div class="ts-scroll-hint">SCROLL TO DISCOVER <span>↓</span></div>
-      <div class="ts-progress"><span></span></div>
+
+      <div class="ts-source-hero-copy">
+        <div class="ts-source-hero-copy-item ts-source-hero-eyebrow">A LITTLE LOVE FOR EVERY LITTLE ONE.</div>
+        <h1><span class="ts-source-hero-line-one">Little moments.</span><span class="ts-source-hero-line-two">Big <span class="ts-source-hero-love">love.<svg viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9C30 2 70 2 98 8" fill="none" stroke="#FF5A00" stroke-width="4" stroke-linecap="round"></path></svg></span></span></h1>
+        <div class="ts-source-hero-copy-item">
+          <p>Discover thoughtful essentials for the little people who mean everything.</p>
+          <div class="ts-source-hero-actions">
+            <a class="ts-source-hero-pill ts-source-hero-primary" href="<?php echo esc_url($shop_url); ?>">Shop the collection</a>
+            <a class="ts-source-hero-pill ts-source-hero-secondary" href="<?php echo esc_url($story_url); ?>">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M10 8l6 4-6 4z" fill="#FF5A00"></path></svg>
+              Watch our story
+            </a>
+          </div>
+          <div class="ts-source-hero-benefits">
+            <div><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.5 4.5 0 018-2.5A4.5 4.5 0 0120 9c0 6-8 11-8 11z"></path></svg><span><b>Thoughtful finds</b><small>Selected with care</small></span></div>
+            <div><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"></path></svg><span><b>Little details</b><small>Made for everyday life</small></span></div>
+            <div><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"></path></svg><span><b>Worldwide shipping</b><small>USA, UK, Canada, Australia</small></span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ts-source-hero-card">
+        <div>LITTLE THINGS</div><strong>made with love<span>.</span></strong>
+      </div>
+      <svg class="ts-source-hero-heart" viewBox="0 0 70 90" fill="none" aria-hidden="true"><path d="M35 40C20 22 6 28 8 42c2 14 22 22 27 22s25-8 27-22c2-14-12-20-27-2z" stroke="#FF5A00" stroke-width="3" stroke-linecap="round"></path><path d="M35 64c-8 10 6 14 0 24" stroke="#FF5A00" stroke-width="3" stroke-linecap="round"></path></svg>
+      <div class="ts-source-hero-finale">
+        <div>THE TASNAFI PROMISE</div>
+        <h2>Thoughtfully chosen essentials for the little moments and big memories.</h2>
+        <a class="ts-source-hero-pill ts-source-hero-primary" href="<?php echo esc_url($shop_url); ?>">Shop the collection</a>
+      </div>
+      <div class="ts-source-hero-hint"> <span class="ts-source-hero-mouse"></span><span>Scroll to explore</span></div>
+      <div class="ts-source-hero-progress"></div>
     </div>
   </section>
 
@@ -54,9 +72,6 @@ $category_data = array(
     <div class="ts-category-stack">
       <?php foreach ($category_data as $index => $cat) :
         $term = get_term_by('slug', $cat['slug'], 'product_cat');
-        if (!$term || is_wp_error($term)) {
-            $term = get_term_by('name', $cat['title'], 'product_cat');
-        }
         $term_url = ($term && !is_wp_error($term)) ? get_term_link($term) : $shop_url;
         $thumb_id = ($term && !is_wp_error($term)) ? absint(get_term_meta($term->term_id, 'thumbnail_id', true)) : 0;
       ?>
@@ -76,16 +91,7 @@ $category_data = array(
   <section class="ts-favorites ts-section-pad">
     <div class="ts-section-head ts-rise"><div><p class="ts-eyebrow">A FEW THINGS TO LOVE</p><h2>Little favorites</h2></div><a class="ts-text-link" href="<?php echo esc_url($shop_url); ?>">Shop all products <span>↗</span></a></div>
     <?php if (class_exists('WooCommerce')) : ?>
-      <?php
-        // Keep this section connected to the live WooCommerce catalogue.
-        // Use the existing TASNAFI category when available; otherwise show
-        // the latest published products rather than rendering an empty rail.
-        $favorites_category = get_term_by('slug', 'tasnafi-baby-kids', 'product_cat');
-        $favorites_shortcode = ($favorites_category && !is_wp_error($favorites_category))
-            ? '[products limit="8" columns="4" category="tasnafi-baby-kids" orderby="date" order="DESC" visibility="visible"]'
-            : '[products limit="8" columns="4" orderby="date" order="DESC" visibility="visible"]';
-        echo do_shortcode($favorites_shortcode);
-        ?>
+      <?php echo do_shortcode('[products limit="8" columns="4" category="tasnafi-baby-kids" orderby="date" order="DESC" visibility="visible"]'); ?>
     <?php else : ?><p>Our products will be available here soon.</p><?php endif; ?>
   </section>
 
