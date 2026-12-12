@@ -49,6 +49,26 @@ function tasnafi_homepage_reference_assets() {
 }
 add_action('wp_enqueue_scripts', 'tasnafi_homepage_reference_assets', 20);
 
+/** Scroll reveal, stagger and gentle hero parallax for the reference homepage. */
+function tasnafi_homepage_scroll_effects() {
+    if (!is_front_page()) {
+        return;
+    }
+
+    $file_path = get_template_directory() . '/assets/js/homepage-scroll-effects.js';
+    if (file_exists($file_path)) {
+        wp_enqueue_script(
+            'tasnafi-homepage-scroll-effects',
+            get_template_directory_uri() . '/assets/js/homepage-scroll-effects.js',
+            array(),
+            (string) filemtime($file_path),
+            false
+        );
+    }
+}
+add_action('wp_enqueue_scripts', 'tasnafi_homepage_scroll_effects', 25);
+
+
 
 /** Checkout-only layout enhancement; keeps the native WooCommerce submit flow. */
 function tasnafi_checkout_layout_assets() {
