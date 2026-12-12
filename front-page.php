@@ -20,7 +20,7 @@ $category_data = array(
     <div class="ts-source-hero-sticky">
       <div class="ts-source-hero-clip">
         <div class="ts-source-hero-zoom">
-          <img src="https://freelanceristiaq.com/tasnafi/wp-content/uploads/2026/12/hero-img.png" alt="TASNAFI baby and kids collection" loading="eager" fetchpriority="high">
+          <img src="<?php echo esc_url($hero_url ? $hero_url : get_template_directory_uri() . '/assets/images/tasnafi-home-hero.png'); ?>" alt="<?php echo esc_attr(get_theme_mod('tasnafi_hero_image_alt', 'TASNAFI baby and kids collection')); ?>" loading="eager" fetchpriority="high">
         </div>
         <div class="ts-source-hero-shade"></div>
       </div>
@@ -114,6 +114,6 @@ $category_data = array(
 
   <section class="ts-social ts-section-pad"><div class="ts-section-head ts-rise"><div><p class="ts-eyebrow">LITTLE MOMENTS, SHARED</p><h2>Follow along.</h2></div></div><div class="ts-social-note"><span>♡</span><p>Tag your little moments and share the joy with the TASNAFI community.</p></div></section>
 
-  <section class="ts-newsletter ts-section-pad"><p class="ts-eyebrow">A LITTLE NOTE FROM US</p><h2>Good things for<br>little people.</h2><p>Stay close for new arrivals, thoughtful finds and special offers.</p><a class="ts-button ts-button-dark" href="#colophon">Stay in touch <span>↓</span></a></section>
+  <section class="ts-newsletter ts-section-pad"><p class="ts-eyebrow">A LITTLE NOTE FROM US</p><h2>Good things for<br>little people.</h2><p>Stay close for new arrivals, thoughtful finds and special offers.</p><a class="ts-button ts-button-dark" href="#tasnafi-footer-newsletter">Stay in touch <span>↓</span></a></section>
 </main>
 <?php get_footer(); ?>
