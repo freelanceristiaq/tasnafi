@@ -106,3 +106,32 @@ function tasnafi_variation_swatches_assets() {
     }
 }
 add_action('wp_enqueue_scripts', 'tasnafi_variation_swatches_assets', 30);
+
+
+/**
+ * TASNAFI sticky header, mobile bottom navigation and back-to-top assets.
+ * Loaded site-wide without changing WooCommerce page templates or interactions.
+ */
+function tasnafi_navigation_ui_assets() {
+    $css_path = get_template_directory() . '/assets/css/navigation-ui.css';
+    if (file_exists($css_path)) {
+        wp_enqueue_style(
+            'tasnafi-navigation-ui',
+            get_template_directory_uri() . '/assets/css/navigation-ui.css',
+            array('tasnafi-main'),
+            (string) filemtime($css_path)
+        );
+    }
+
+    $js_path = get_template_directory() . '/assets/js/navigation-ui.js';
+    if (file_exists($js_path)) {
+        wp_enqueue_script(
+            'tasnafi-navigation-ui',
+            get_template_directory_uri() . '/assets/js/navigation-ui.js',
+            array(),
+            (string) filemtime($js_path),
+            true
+        );
+    }
+}
+add_action('wp_enqueue_scripts', 'tasnafi_navigation_ui_assets', 60);
