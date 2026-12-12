@@ -1,4 +1,4 @@
-<footer class="site-footer">
+<footer class="site-footer tasnafi-premium-footer">
   <div class="container footer-grid">
     <div class="footer-brand">
       <a class="wordmark" href="<?php echo esc_url(home_url('/')); ?>">tasnafi<span>.</span></a>
@@ -23,7 +23,32 @@
       <?php endif; ?>
     </div>
   </div>
-  <div class="footer-bottom"><div class="container">© <?php echo esc_html(date_i18n('Y')); ?> TASNAFI. <?php esc_html_e('Made with love for little moments.', 'tasnafi'); ?></div></div>
+  <div class="tasnafi-footer-trust">
+    <div class="container tasnafi-footer-trust-inner">
+      <div class="tasnafi-footer-payment-copy">
+        <strong><?php esc_html_e('Secure payments', 'tasnafi'); ?></strong>
+        <span><?php esc_html_e('Your checkout is protected', 'tasnafi'); ?></span>
+      </div>
+      <div class="tasnafi-payment-methods" aria-label="<?php esc_attr_e('Example payment method logos', 'tasnafi'); ?>">
+        <span class="tasnafi-payment-logo payment-gpay" aria-label="Google Pay"><b>G</b><span>Pay</span></span>
+        <span class="tasnafi-payment-logo payment-paypal" aria-label="PayPal"><b>Pay</b><strong>Pal</strong></span>
+        <span class="tasnafi-payment-logo payment-visa" aria-label="Visa">VISA</span>
+        <span class="tasnafi-payment-logo payment-mastercard" aria-label="Mastercard"><i></i><b>mastercard</b></span>
+        <span class="tasnafi-payment-logo payment-amex" aria-label="American Express">AMEX</span>
+      </div>
+      <div class="tasnafi-footer-security">
+        <span class="tasnafi-security-icon" aria-hidden="true">✓</span>
+        <span><?php esc_html_e('Safe & secure checkout', 'tasnafi'); ?></span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom"><div class="container tasnafi-footer-bottom-inner">
+    <span>© <?php echo esc_html(date_i18n('Y')); ?> TASNAFI. <?php esc_html_e('Made with love for little moments.', 'tasnafi'); ?></span>
+    <span class="tasnafi-footer-legal">
+      <a href="<?php echo esc_url(home_url('/privacy-policy/')); ?>"><?php esc_html_e('Privacy', 'tasnafi'); ?></a>
+      <a href="<?php echo esc_url(home_url('/terms-and-conditions/')); ?>"><?php esc_html_e('Terms', 'tasnafi'); ?></a>
+    </span>
+  </div></div>
 </footer>
 
 <?php
