@@ -16,7 +16,7 @@
         <li><a href="<?php echo esc_url(home_url('/privacy-policy/')); ?>">Privacy Policy</a></li>
       </ul>
     </div>
-    <div class="footer-signup"><h3><?php esc_html_e('Stay in the loop', 'tasnafi'); ?></h3>
+    <div class="footer-signup" id="tasnafi-footer-newsletter"><h3><?php esc_html_e('Stay in the loop', 'tasnafi'); ?></h3>
       <p><?php esc_html_e('Get updates on new arrivals and little joys.', 'tasnafi'); ?></p>
       <?php if (is_active_sidebar('footer-widgets')) : dynamic_sidebar('footer-widgets'); else : ?>
         <p class="small-note"><?php esc_html_e('Add your email signup form in Appearance → Widgets → Footer Newsletter / Widgets.', 'tasnafi'); ?></p>
