@@ -151,20 +151,54 @@ body.home .tasnafi-home .ts-hero-description{font-size:18px;line-height:1.65;max
 @media(prefers-reduced-motion:reduce){body.home .tasnafi-home .ts-hero-photo{inset:8% 3% 12% 4%!important;border-radius:180px 54px 54px 54px!important}}
 
 
-/* TASNAFI live homepage fix: keep the hero at the reference proportion
-   and prevent the sticky wrapper from leaving a large blank spacer. */
-@media (min-width: 701px) {
+/* TASNAFI hero scroll restoration + site-width alignment.
+   Keep the original scroll-driven animation sequence from the reference stylesheet. */
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    body.home .tasnafi-home .ts-hero {
+      position: relative;
+      height: 1760px !important;
+      min-height: 1760px;
+      width: 100%;
+      max-width: none;
+      margin-inline: 0;
+      overflow: visible;
+    }
+
+    body.home .tasnafi-home .ts-hero-sticky {
+      position: sticky !important;
+      top: 74px !important;
+      height: min(735px, calc(100vh - 74px));
+      min-height: 620px;
+      width: 100%;
+      max-width: none;
+      margin-inline: 0;
+      box-sizing: border-box;
+      padding-left: max(32px, calc((100vw - 1440px) / 2));
+      padding-right: max(32px, calc((100vw - 1440px) / 2));
+    }
+
+    body.home .tasnafi-home .ts-hero-visual {
+      inset: 0 0 0 50%;
+      width: 50%;
+      height: 100%;
+    }
+  }
+}
+
+/* Tablet and mobile keep the normal page flow; desktop scroll choreography is
+   intentionally disabled at these widths, matching the original responsive design. */
+@media (max-width: 899px) {
   body.home .tasnafi-home .ts-hero {
-    height: 620px;
-    min-height: 620px;
+    height: auto !important;
+    min-height: 0;
   }
   body.home .tasnafi-home .ts-hero-sticky {
-    position: relative;
-    top: auto;
-    height: 620px;
+    position: relative !important;
+    top: auto !important;
+    height: auto;
     min-height: 620px;
-  }
-  body.home .tasnafi-home .ts-hero-visual {
-    height: 100%;
+    width: 100%;
+    box-sizing: border-box;
   }
 }
