@@ -42,6 +42,9 @@
           <span class="header-count cart-count"><?php echo esc_html(tasnafi_cart_count()); ?></span>
         </a>
       <?php endif; ?>
+      <a class="tasnafi-header-shop-cta" href="<?php echo esc_url(function_exists('wc_get_page_permalink') ? wc_get_page_permalink('shop') : home_url('/shop/')); ?>">
+        <?php esc_html_e('Shop now', 'tasnafi'); ?>
+      </a>
     </div>
   </div>
 </header>
