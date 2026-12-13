@@ -1172,6 +1172,25 @@ body.home .tasnafi-home .ts-social-note .ts-social-link svg {
 }
 
 
+/* TASNAFI Social Gallery enhancement — image links, lightbox and Instagram CTA */
+body.home .tasnafi-home .ts-social-gallery { align-items:stretch; }
+.ts-social-card { position:relative; min-width:0; overflow:hidden; border-radius:14px; background:#f5ede6; }
+.ts-social-card-link,.ts-social-card-media { display:block; width:100%; height:100%; }
+.ts-social-gallery-image { transition:transform .35s ease; }
+.ts-social-card:hover .ts-social-gallery-image { transform:scale(1.045); }
+.ts-social-lightbox-trigger { position:absolute; right:10px; bottom:10px; width:34px; height:34px; display:flex; align-items:center; justify-content:center; border:0; border-radius:50%; background:rgba(255,255,255,.94); color:#151a22; font-size:24px; line-height:1; cursor:pointer; box-shadow:0 2px 12px rgba(0,0,0,.12); opacity:0; transition:opacity .2s ease; }
+.ts-social-card:hover .ts-social-lightbox-trigger,.ts-social-lightbox-trigger:focus-visible { opacity:1; }
+.ts-social-lightbox { position:fixed; inset:0; z-index:999999; display:flex; align-items:center; justify-content:center; padding:28px; background:rgba(10,12,16,.88); }
+.ts-social-lightbox[hidden] { display:none !important; }
+.ts-social-lightbox img { display:block; max-width:min(92vw,1000px); max-height:88vh; width:auto; height:auto; object-fit:contain; border-radius:12px; box-shadow:0 18px 70px rgba(0,0,0,.3); }
+.ts-social-lightbox-close { position:absolute; top:20px; right:24px; width:44px; height:44px; border:0; border-radius:50%; background:#fff; color:#111820; font-size:30px; line-height:1; cursor:pointer; }
+.ts-social-instagram-cta { display:inline-flex; align-items:center; justify-content:center; gap:9px; padding:12px 18px; border-radius:999px; background:#151a22; color:#fff !important; font-size:13px; font-weight:700; text-decoration:none !important; white-space:nowrap; transition:background .2s ease,transform .2s ease; }
+.ts-social-instagram-cta:hover { background:var(--ts-orange,#f15a24); transform:translateY(-1px); }
+.ts-social-instagram-cta svg { width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.8; }
+.ts-social-instagram-cta .ts-instagram-dot { fill:currentColor; stroke:none; }
+@media (hover:none) { .ts-social-lightbox-trigger { opacity:1; } }
+@media (max-width:767px) { .ts-social-note { gap:14px; } .ts-social-instagram-cta { white-space:normal; } .ts-social-lightbox { padding:16px; } }
+
 body.home .tasnafi-home .ts-social-note .ts-social-link:hover, body.home .tasnafi-home .ts-social-note .ts-social-link:focus-visible {
     color: var(--ts-orange);
     background: #fff;
