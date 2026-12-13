@@ -1,5 +1,5 @@
 TASNAFI Complete WordPress Theme
-Version: 1.2.0
+Version: 1.4.1
 
 INSTALLATION
 1. In WordPress, go to Appearance > Themes > Add New > Upload Theme.
@@ -49,3 +49,42 @@ GITHUB DEPLOYMENT
 - This package is arranged at repository root for the existing GitHub Actions workflow.
 - Commit the files to the main branch. The workflow deploys to the configured active theme directory.
 - Do not upload the repository ZIP in WordPress when using the existing GitHub Actions deployment.
+
+
+PHASE 1 & PRODUCT DATA CLEANUP — 1.3.1
+- Deployment workflow now detects the theme root at repository root or inside tasnafi-main/.
+- Existing live deployment path is preserved by default; optional CPANEL_THEME_DIR secret can override it.
+- Removed the enqueue attempt for a missing variation-swatches.js file; native WooCommerce variation script and swatches in main.js are used.
+- Product detail CSS/JS and cart/checkout CSS/JS are loaded with filemtime cache-busting when their relevant pages are viewed.
+- Homepage hero image now uses the Customizer media/URL setting with a bundled image fallback.
+- Newsletter anchor now targets the footer newsletter widget area.
+- Removed sample/demo ratings, demo dispatch claims, sample feature lists, and placeholder specifications from product detail output.
+- Added supplier-verified product information fields in the WooCommerce product editor: Features, Dimensions/Specifications, Material, Care Instructions, and optional Dispatch Note.
+- Product tabs appear only when corresponding verified information is entered.
+- Native WooCommerce price, stock, attributes, variations, gallery, add-to-cart, reviews, and related products remain the source of truth.
+
+IMPORTANT DEPLOYMENT NOTE
+- The workflow keeps the existing default target directory for compatibility. Confirm the active theme folder on the server before deploying. If it is not tasnafi-complete, set the GitHub Actions secret CPANEL_THEME_DIR to the exact active theme path.
+- Payment gateways, shipping zones, taxes and merchant eligibility must be configured in WooCommerce separately.
+
+
+PHASE 2 — HOMEPAGE CMS DASHBOARD (1.4.0)
+- Added Appearance > TASNAFI Homepage CMS.
+- Editable hero copy, CTA labels/links, hero media and benefit points.
+- Editable ticker messages and story copy.
+- Four configurable product category cards with category slug, title, description, optional image, optional custom URL and visual tone.
+- Editable promise panel, WooCommerce featured product category and product count.
+- Four shopping confidence steps.
+- Editable marquee banner, review heading/count, social profile and up to six social gallery images.
+- Editable newsletter callout, header shop button label, footer brand copy and payment logo visibility.
+- Settings are stored using WordPress options and sanitized on save.
+- Homepage layout and existing design classes are retained.
+- Phase 1 enqueue/deployment and product-data fixes are included in this package.
+
+
+= Version 1.4.1 — Phase 3 Product Data =
+* Added an optional Brand field to the WooCommerce product editor.
+* Brand, product features, specifications, material, care instructions and dispatch notes are displayed only when entered for that product.
+* Product stock messaging now distinguishes backorders from ordinary in-stock products.
+* Product title, pricing, sale pricing, images, gallery, attributes, SKU, ratings, reviews and related products continue to use native WooCommerce product data.
+* No fabricated ratings, review counts, product claims or delivery promises are added by the theme.
