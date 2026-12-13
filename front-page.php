@@ -101,58 +101,24 @@ $category_data = $cms['categories'];
 
   <section class="ts-marquee-panel"><div class="ts-marquee-track" aria-hidden="true"><span><?php echo esc_html($cms["marquee"]); ?></span><i>✦</i><span><?php echo esc_html($cms["marquee"]); ?></span><i>✦</i></div><div class="ts-marquee-bottom"><p><?php echo esc_html($cms["marquee_text"]); ?></p><a class="ts-button ts-button-light" href="<?php echo tasnafi_cms_url($cms["marquee_url"], $story_url); ?>"><?php echo esc_html($cms["marquee_button"]); ?> <span>↗</span></a></div></section>
 
-  <?php
-  $approved_reviews = function_exists('get_comments') ? get_comments(array('status' => 'approve', 'type' => 'review', 'number' => max(1,min(12,absint($cms['reviews_limit']))), 'orderby' => 'comment_date_gmt', 'order' => 'DESC')) : array();
-  if (!empty($approved_reviews)) : ?>
-    <section class="ts-reviews ts-section-pad"><div class="ts-section-head ts-rise"><div><p class="ts-eyebrow"><?php echo esc_html($cms["reviews_eyebrow"]); ?></p><h2><?php echo esc_html($cms["reviews_title"]); ?></h2></div></div><div class="ts-review-grid">
-      <?php foreach ($approved_reviews as $review) : $product = wc_get_product($review->comment_post_ID); $rating = absint(get_comment_meta($review->comment_ID, 'rating', true)); ?>
-        <article class="ts-review-card"><div class="ts-review-stars" aria-label="<?php echo esc_attr(sprintf(__('%d out of 5 stars', 'tasnafi'), $rating)); ?>"><?php echo $rating ? esc_html(str_repeat('★', min(5, $rating))) : ''; ?></div><p><?php echo esc_html(wp_trim_words(wp_strip_all_tags($review->comment_content), 34)); ?></p><strong><?php echo esc_html($review->comment_author); ?></strong><?php if ($product) : ?><small><?php echo esc_html($product->get_name()); ?></small><?php endif; ?></article>
-      <?php endforeach; ?>
-    </div></section>
-  <?php endif; ?>
+  <?php if (!empty($cms['reviews_enabled'])) :
+    $review_source = $cms['reviews_source'] ?? 'both';
+    $manual_testimonials = ($review_source === 'woocommerce') ? array() : array_filter((array)($cms['testimonials'] ?? array()), function($item) { return !empty($item['quote']) && !empty($item['name']); });
+    $approved_reviews = (in_array($review_source, array('woocommerce','both'), true) && function_exists('get_comments') && class_exists('WooCommerce')) ? get_comments(array('status'=>'approve','type'=>'review','number'=>max(1,min(12,absint($cms['reviews_limit']))),'orderby'=>'comment_date_gmt','order'=>'DESC')) : array();
+    if (!empty($manual_testimonials) || !empty($approved_reviews)) : ?>
+      <section class="ts-reviews ts-section-pad"><div class="ts-section-head ts-rise"><div><p class="ts-eyebrow"><?php echo esc_html($cms['reviews_eyebrow']); ?></p><h2><?php echo esc_html($cms['reviews_title']); ?></h2></div></div><div class="ts-review-grid">
+        <?php foreach ($manual_testimonials as $testimonial) : ?><article class="ts-review-card"><div class="ts-review-stars" aria-label="<?php echo esc_attr(sprintf(__('%d out of 5 stars','tasnafi'), max(1,min(5,absint($testimonial['rating'] ?? 5))))); ?>"><?php echo esc_html(str_repeat('★', max(1,min(5,absint($testimonial['rating'] ?? 5))))); ?></div><p><?php echo esc_html(wp_trim_words(wp_strip_all_tags($testimonial['quote']), 34)); ?></p><strong><?php echo esc_html($testimonial['name']); ?></strong><?php if (!empty($testimonial['location'])) : ?><small><?php echo esc_html($testimonial['location']); ?></small><?php endif; ?><?php if (!empty($testimonial['product'])) : ?><small><?php echo esc_html($testimonial['product']); ?></small><?php endif; ?><?php if (!empty($testimonial['image'])) : ?><?php echo wp_get_attachment_image(absint($testimonial['image']), 'thumbnail', false, array('class'=>'ts-review-avatar','loading'=>'lazy')); ?><?php endif; ?></article><?php endforeach; ?>
+        <?php foreach ($approved_reviews as $review) : $product = function_exists('wc_get_product') ? wc_get_product($review->comment_post_ID) : false; $rating = absint(get_comment_meta($review->comment_ID, 'rating', true)); ?><article class="ts-review-card"><div class="ts-review-stars" aria-label="<?php echo esc_attr(sprintf(__('%d out of 5 stars', 'tasnafi'), $rating)); ?>"><?php echo $rating ? esc_html(str_repeat('★', min(5, $rating))) : ''; ?></div><p><?php echo esc_html(wp_trim_words(wp_strip_all_tags($review->comment_content), 34)); ?></p><strong><?php echo esc_html($review->comment_author); ?></strong><?php if ($product) : ?><small><?php echo esc_html($product->get_name()); ?></small><?php endif; ?></article><?php endforeach; ?>
+      </div></section>
+    <?php endif; endif; ?>
 
-  <?php
-  $social_items = array();
-  if (!empty($cms['social_items']) && is_array($cms['social_items'])) {
-      $social_items = array_values(array_filter($cms['social_items'], function($item){ return !empty($item['image']); }));
-  } else {
-      foreach (array_slice(array_filter(array_map('absint',(array)($cms['social_images'] ?? array()))),0,8) as $legacy_id) {
-          $social_items[] = array('image'=>$legacy_id,'link'=>'','alt'=>'','order'=>count($social_items)+1);
-      }
-  }
-  $social_cta_url = !empty($cms['social_cta_url']) ? $cms['social_cta_url'] : ($cms['social_networks']['instagram']['url'] ?? '');
-  ?>
-  <section class="ts-social ts-section-pad">
-    <div class="ts-section-head ts-rise"><div><p class="ts-eyebrow"><?php echo esc_html($cms['social_eyebrow']); ?></p><h2><?php echo esc_html($cms['social_title']); ?></h2></div></div>
-    <?php if ($social_items) : ?><div class="ts-social-gallery">
-      <?php foreach ($social_items as $social_item) :
-        $social_id = absint($social_item['image']);
-        $full_url = wp_get_attachment_image_url($social_id, 'full');
-        $alt_text = !empty($social_item['alt']) ? $social_item['alt'] : get_post_meta($social_id,'_wp_attachment_image_alt',true);
-        $thumb = wp_get_attachment_image($social_id, 'medium_large', false, array('loading'=>'lazy','class'=>'ts-social-gallery-image','alt'=>$alt_text));
-        if (!$full_url || !$thumb) continue;
-      ?>
-        <article class="ts-social-card">
-          <?php if (!empty($social_item['link'])) : ?><a class="ts-social-card-link" href="<?php echo esc_url($social_item['link']); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr($alt_text ?: __('View social gallery post','tasnafi')); ?>"><?php echo $thumb; ?></a>
-          <?php else : ?><div class="ts-social-card-media"><?php echo $thumb; ?></div><?php endif; ?>
-          <button class="ts-social-lightbox-trigger" type="button" data-full="<?php echo esc_url($full_url); ?>" data-alt="<?php echo esc_attr($alt_text); ?>" aria-label="<?php esc_attr_e('Preview image','tasnafi'); ?>"><span aria-hidden="true">⌕</span></button>
-        </article>
+  <section class="ts-social ts-section-pad"><div class="ts-section-head ts-rise"><div><p class="ts-eyebrow"><?php echo esc_html($cms["social_eyebrow"]); ?></p><h2><?php echo esc_html($cms["social_title"]); ?></h2></div></div><?php $social_gallery = array_slice(array_filter(array_map('absint',(array)$cms['social_images'])),0,6); ?>
+    <?php if ($social_gallery) : ?><div class="ts-social-gallery">
+      <?php foreach ($social_gallery as $social_image_id) : ?>
+        <?php echo wp_get_attachment_image($social_image_id,'medium',false,array('loading'=>'lazy','class'=>'ts-social-gallery-image')); ?>
       <?php endforeach; ?>
     </div><?php endif; ?>
-    <div class="ts-social-note"><span class="ts-social-heart" aria-hidden="true">♡</span><p><?php echo esc_html($cms['social_handle']); ?> — <?php esc_html_e('Tag your little moments and share the joy with the TASNAFI community.','tasnafi'); ?></p>
-      <?php
-      $social_networks=$cms['social_networks']??array();
-      $social_labels=array('facebook'=>'Facebook','instagram'=>'Instagram','tiktok'=>'TikTok','youtube'=>'YouTube','pinterest'=>'Pinterest','x'=>'X','linkedin'=>'LinkedIn','snapchat'=>'Snapchat','whatsapp'=>'WhatsApp','telegram'=>'Telegram');
-      $enabled_socials=array();
-      foreach($social_labels as $platform=>$label) { $network=$social_networks[$platform]??array(); if(!empty($network['enabled']) && !empty($network['url'])) $enabled_socials[$platform]=array('label'=>$label,'url'=>$network['url']); }
-      ?>
-      <?php if($enabled_socials): ?><nav class="ts-social-links" aria-label="<?php esc_attr_e('Follow TASNAFI on social media','tasnafi'); ?>">
-        <?php foreach($enabled_socials as $platform=>$network): ?><a class="ts-social-link ts-social-link-<?php echo esc_attr($platform); ?>" href="<?php echo esc_url($network['url']); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr('TASNAFI on '.$network['label']); ?>" title="<?php echo esc_attr($network['label']); ?>"><?php echo tasnafi_social_icon_svg($platform); ?></a><?php endforeach; ?>
-      </nav><?php endif; ?>
-      <?php if($social_cta_url): ?><a class="ts-social-instagram-cta" href="<?php echo esc_url($social_cta_url); ?>" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="18" cy="6" r=".8" class="ts-instagram-dot"/></svg><?php echo esc_html($cms['social_cta_label'] ?: __('Follow us on Instagram','tasnafi')); ?><span aria-hidden="true">↗</span></a><?php elseif(!empty($cms['social_url'])): ?><a class="ts-text-link" href="<?php echo esc_url($cms['social_url']); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e('Follow us','tasnafi'); ?> ↗</a><?php endif; ?>
-    </div>
-    <div class="ts-social-lightbox" hidden role="dialog" aria-modal="true" aria-label="<?php esc_attr_e('Gallery image preview','tasnafi'); ?>"><button type="button" class="ts-social-lightbox-close" aria-label="<?php esc_attr_e('Close preview','tasnafi'); ?>">×</button><img src="" alt=""></div>
-  </section>
+    <div class="ts-social-note"><span>♡</span><p><?php echo esc_html($cms["social_handle"]); ?> — <?php esc_html_e('Tag your little moments and share the joy with the TASNAFI community.','tasnafi'); ?></p><?php if($cms["social_url"]): ?><a class="ts-text-link" href="<?php echo esc_url($cms["social_url"]); ?>" target="_blank" rel="noopener"><?php esc_html_e('Follow us','tasnafi'); ?> ↗</a><?php endif; ?></div></section>
 
   <section class="ts-newsletter ts-section-pad"><p class="ts-eyebrow"><?php echo esc_html($cms["newsletter_eyebrow"]); ?></p><h2><?php echo wp_kses_post(nl2br(esc_html($cms["newsletter_title"]))); ?></h2><p><?php echo esc_html($cms["newsletter_text"]); ?></p><a class="ts-button ts-button-dark" href="<?php echo esc_url($cms["newsletter_url"]); ?>"><?php echo esc_html($cms["newsletter_button"]); ?> <span>↓</span></a></section>
 </main>
