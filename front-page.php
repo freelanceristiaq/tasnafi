@@ -117,7 +117,23 @@ $category_data = $cms['categories'];
         <?php echo wp_get_attachment_image($social_image_id,'medium',false,array('loading'=>'lazy','class'=>'ts-social-gallery-image')); ?>
       <?php endforeach; ?>
     </div><?php endif; ?>
-    <div class="ts-social-note"><span>♡</span><p><?php echo esc_html($cms["social_handle"]); ?> — <?php esc_html_e('Tag your little moments and share the joy with the TASNAFI community.','tasnafi'); ?></p><?php if($cms["social_url"]): ?><a class="ts-text-link" href="<?php echo esc_url($cms["social_url"]); ?>" target="_blank" rel="noopener"><?php esc_html_e('Follow us','tasnafi'); ?> ↗</a><?php endif; ?></div></section>
+    <div class="ts-social-note"><span class="ts-social-heart" aria-hidden="true">♡</span><p><?php echo esc_html($cms["social_handle"]); ?> — <?php esc_html_e('Tag your little moments and share the joy with the TASNAFI community.','tasnafi'); ?></p>
+      <?php
+      $social_networks=$cms['social_networks']??array();
+      $social_labels=array('facebook'=>'Facebook','instagram'=>'Instagram','tiktok'=>'TikTok','youtube'=>'YouTube','pinterest'=>'Pinterest','x'=>'X','linkedin'=>'LinkedIn','snapchat'=>'Snapchat','whatsapp'=>'WhatsApp','telegram'=>'Telegram');
+      $enabled_socials=array();
+      foreach($social_labels as $platform=>$label) {
+          $network=$social_networks[$platform]??array();
+          if(!empty($network['enabled']) && !empty($network['url'])) $enabled_socials[$platform]=array('label'=>$label,'url'=>$network['url']);
+      }
+      ?>
+      <?php if($enabled_socials): ?><nav class="ts-social-links" aria-label="<?php esc_attr_e('Follow TASNAFI on social media','tasnafi'); ?>">
+        <?php foreach($enabled_socials as $platform=>$network): ?>
+          <a class="ts-social-link ts-social-link-<?php echo esc_attr($platform); ?>" href="<?php echo esc_url($network['url']); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr('TASNAFI on '.$network['label']); ?>" title="<?php echo esc_attr($network['label']); ?>"><?php echo tasnafi_social_icon_svg($platform); ?></a>
+        <?php endforeach; ?>
+      </nav><?php endif; ?>
+      <?php if($cms["social_url"]): ?><a class="ts-text-link" href="<?php echo esc_url($cms["social_url"]); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e('Follow us','tasnafi'); ?> ↗</a><?php endif; ?>
+    </div></section>
 
   <section class="ts-newsletter ts-section-pad"><p class="ts-eyebrow"><?php echo esc_html($cms["newsletter_eyebrow"]); ?></p><h2><?php echo wp_kses_post(nl2br(esc_html($cms["newsletter_title"]))); ?></h2><p><?php echo esc_html($cms["newsletter_text"]); ?></p><a class="ts-button ts-button-dark" href="<?php echo esc_url($cms["newsletter_url"]); ?>"><?php echo esc_html($cms["newsletter_button"]); ?> <span>↓</span></a></section>
 </main>
