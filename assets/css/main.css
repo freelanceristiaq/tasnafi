@@ -10238,3 +10238,11 @@ body.woocommerce-checkout .wc-block-checkout .tasnafi-checkout-proxy-ready .wc-b
         width: 100% !important;
     }
 }
+
+
+/* TASNAFI footer social profile icons */
+.tasnafi-footer-social{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:18px}
+.tasnafi-footer-social .tasnafi-social-icon{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(28,35,48,.14);border-radius:50%;background:#fff;color:#171d2a;text-decoration:none;font-size:16px;font-weight:800;line-height:1;transition:background .2s ease,color .2s ease,border-color .2s ease,transform .2s ease}
+.tasnafi-footer-social .tasnafi-social-icon:hover{background:#f36b3f;border-color:#f36b3f;color:#fff;transform:translateY(-2px)}
+.tasnafi-footer-social .tasnafi-social-linkedin span{font-size:13px}
+.tasnafi-footer-social .tasnafi-social-snapchat span{font-size:18px}
