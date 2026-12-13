@@ -64,6 +64,9 @@ function tasnafi_cms_defaults() {
         'social_title'=>'Follow along.',
         'social_handle'=>'@YOURHANDLE',
         'social_url'=>'',
+        'social_cta_label'=>'Follow us on Instagram',
+        'social_cta_url'=>'',
+        'social_items'=>array(),
         'social_networks'=>array(
             'facebook'=>array('enabled'=>0,'url'=>''),
             'instagram'=>array('enabled'=>0,'url'=>''),
@@ -125,13 +128,23 @@ function tasnafi_cms_sanitize($input) {
     $d=tasnafi_cms_defaults(); $out=array();
     foreach($d as $key=>$default) {
         if($key==='categories' || $key==='steps' || $key==='social_networks') continue;
+        if($key==='social_items') {
+            $items=array();
+            for($i=0;$i<8;$i++) {
+                $r=is_array($input[$key][$i]??null)?$input[$key][$i]:array();
+                $image=absint($r['image']??0); if(!$image) continue;
+                $items[]=array('image'=>$image,'link'=>esc_url_raw($r['link']??''),'alt'=>sanitize_text_field($r['alt']??''),'order'=>absint($r['order']??($i+1)));
+            }
+            usort($items,function($a,$b){return $a['order']<=>$b['order'];});
+            $out[$key]=$items; continue;
+        }
         if($key==='social_images') { $out[$key]=array_values(array_filter(array_map('absint',(array)($input[$key]??array())))); continue; }
         if($key==='footer_payment_methods') {
             $allowed=array('gpay','paypal','visa','mastercard','amex');
             $out[$key]=array_values(array_intersect($allowed,(array)($input[$key]??array()))); continue;
         }
         if($key==='hero_image_id' || $key==='favorites_limit' || $key==='reviews_limit') { $out[$key]=absint($input[$key]??$default); continue; }
-        if(in_array($key,array('hero_primary_url','hero_secondary_url','promise_url','marquee_url','social_url','newsletter_url'),true)) {
+        if(in_array($key,array('hero_primary_url','hero_secondary_url','promise_url','marquee_url','social_url','social_cta_url','newsletter_url'),true)) {
             $v=sanitize_text_field($input[$key]??$default);
             $out[$key]=(strpos($v,'#')===0)?$v:esc_url_raw($v); continue;
         }
@@ -267,7 +280,7 @@ function tasnafi_cms_render() {
       <?php tasnafi_cms_text('Eyebrow','reviews_eyebrow',$o['reviews_eyebrow']); tasnafi_cms_text('Heading','reviews_title',$o['reviews_title']); tasnafi_cms_text('Approved reviews to show','reviews_limit',$o['reviews_limit'],'number'); ?>
       </table>
       <h2>10. Social section</h2><table class="form-table">
-      <?php foreach(array('social_eyebrow'=>'Eyebrow','social_title'=>'Heading','social_handle'=>'Social handle','social_url'=>'Main follow link (optional)') as $k=>$label) tasnafi_cms_text($label,$k,$o[$k]); ?>
+      <?php foreach(array('social_eyebrow'=>'Eyebrow','social_title'=>'Heading','social_handle'=>'Social handle','social_url'=>'Main follow link (optional)','social_cta_label'=>'Instagram CTA button label','social_cta_url'=>'Instagram CTA URL') as $k=>$label) tasnafi_cms_text($label,$k,$o[$k]); ?>
       </table>
       <h3>Social media icons</h3>
       <p class="description">Enable a platform with its checkbox and add its profile URL. Icons without a URL will not appear on the website.</p>
@@ -287,9 +300,12 @@ function tasnafi_cms_render() {
         </tr>
       <?php endforeach; ?>
       </tbody></table>
-      <h3>Social gallery images</h3><table class="form-table">
-      <?php for($i=0;$i<6;$i++): $social_id=absint($o['social_images'][$i]??0); ?>
-        <?php tasnafi_cms_image('Social image '.($i+1),'social_images]['.$i,$social_id); ?>
+      <h3>Social gallery images (up to 8)</h3><p class="description">Choose an image, add an optional destination URL and alt text, and set its display order. Without a destination URL, visitors can preview the image in the lightbox.</p><table class="form-table">
+      <?php for($i=0;$i<8;$i++): $item=$o['social_items'][$i]??array(); $social_id=absint($item['image']??($o['social_images'][$i]??0)); ?>
+        <?php tasnafi_cms_image('Social image '.($i+1),'social_items]['.$i.'][image',$social_id); ?>
+        <tr><th>Image <?php echo esc_html($i+1); ?> link URL</th><td><input type="url" class="large-text" name="<?php echo esc_attr($base); ?>[social_items][<?php echo esc_attr($i); ?>][link]" value="<?php echo esc_attr($item['link']??''); ?>" placeholder="https://... (optional)"></td></tr>
+        <tr><th>Image <?php echo esc_html($i+1); ?> alt text</th><td><input class="regular-text" name="<?php echo esc_attr($base); ?>[social_items][<?php echo esc_attr($i); ?>][alt]" value="<?php echo esc_attr($item['alt']??''); ?>"></td></tr>
+        <tr><th>Image <?php echo esc_html($i+1); ?> display order</th><td><input type="number" min="1" max="8" name="<?php echo esc_attr($base); ?>[social_items][<?php echo esc_attr($i); ?>][order]" value="<?php echo esc_attr($item['order']??($i+1)); ?>"></td></tr>
       <?php endfor; ?></table>
       <h2>11. Newsletter callout</h2><table class="form-table">
       <?php foreach(array('newsletter_eyebrow'=>'Eyebrow','newsletter_title'=>'Heading','newsletter_text'=>'Description','newsletter_button'=>'Button label','newsletter_url'=>'Button URL') as $k=>$label) tasnafi_cms_text($label,$k,$o[$k],in_array($k,array('newsletter_title','newsletter_text'),true)?'textarea':'text'); ?>
