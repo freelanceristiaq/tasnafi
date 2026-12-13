@@ -266,3 +266,4 @@ function tasnafi_cms_render() {
     </div>
     <?php
 }
+
