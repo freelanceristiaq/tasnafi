@@ -5,6 +5,18 @@
       <a class="wordmark" href="<?php echo esc_url(home_url('/')); ?>">tasnafi<span>.</span></a>
       <p class="tagline"><?php echo esc_html($tasnafi_cms['footer_tagline'] ?? 'Little Moments, Endless Love.'); ?></p>
       <p><?php echo esc_html($tasnafi_cms['footer_description'] ?? __('Thoughtfully chosen essentials for the little moments and big memories.','tasnafi')); ?></p>
+      <?php
+      $tasnafi_social_links = $tasnafi_cms['social_links'] ?? array();
+      $tasnafi_social_glyphs = array('facebook'=>'f','instagram'=>'◎','tiktok'=>'♪','youtube'=>'▶','pinterest'=>'p','x'=>'𝕏','linkedin'=>'in','snapchat'=>'👻','whatsapp'=>'◔','telegram'=>'➤');
+      $tasnafi_social_labels = array('facebook'=>'Facebook','instagram'=>'Instagram','tiktok'=>'TikTok','youtube'=>'YouTube','pinterest'=>'Pinterest','x'=>'X','linkedin'=>'LinkedIn','snapchat'=>'Snapchat','whatsapp'=>'WhatsApp','telegram'=>'Telegram');
+      $tasnafi_has_social_links = false;
+      foreach($tasnafi_social_glyphs as $network=>$glyph) { if(!empty($tasnafi_social_links[$network]['enabled']) && !empty($tasnafi_social_links[$network]['url'])) { $tasnafi_has_social_links=true; break; } }
+      ?>
+      <?php if($tasnafi_has_social_links): ?><nav class="tasnafi-footer-social" aria-label="<?php esc_attr_e('Social media links','tasnafi'); ?>">
+        <?php foreach($tasnafi_social_glyphs as $network=>$glyph): if(empty($tasnafi_social_links[$network]['enabled']) || empty($tasnafi_social_links[$network]['url'])) continue; ?>
+          <a class="tasnafi-social-icon tasnafi-social-<?php echo esc_attr($network); ?>" href="<?php echo esc_url($tasnafi_social_links[$network]['url']); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr($tasnafi_social_labels[$network]); ?>"><span aria-hidden="true"><?php echo esc_html($glyph); ?></span></a>
+        <?php endforeach; ?>
+      </nav><?php endif; ?>
     </div>
     <div><h3><?php esc_html_e('Explore', 'tasnafi'); ?></h3>
       <?php wp_nav_menu(array('theme_location' => 'footer', 'container' => false, 'fallback_cb' => 'tasnafi_footer_fallback')); ?>
