@@ -111,29 +111,48 @@ $category_data = $cms['categories'];
     </div></section>
   <?php endif; ?>
 
-  <section class="ts-social ts-section-pad"><div class="ts-section-head ts-rise"><div><p class="ts-eyebrow"><?php echo esc_html($cms["social_eyebrow"]); ?></p><h2><?php echo esc_html($cms["social_title"]); ?></h2></div></div><?php $social_gallery = array_slice(array_filter(array_map('absint',(array)$cms['social_images'])),0,6); ?>
-    <?php if ($social_gallery) : ?><div class="ts-social-gallery">
-      <?php foreach ($social_gallery as $social_image_id) : ?>
-        <?php echo wp_get_attachment_image($social_image_id,'medium',false,array('loading'=>'lazy','class'=>'ts-social-gallery-image')); ?>
+  <?php
+  $social_items = array();
+  if (!empty($cms['social_items']) && is_array($cms['social_items'])) {
+      $social_items = array_values(array_filter($cms['social_items'], function($item){ return !empty($item['image']); }));
+  } else {
+      foreach (array_slice(array_filter(array_map('absint',(array)($cms['social_images'] ?? array()))),0,8) as $legacy_id) {
+          $social_items[] = array('image'=>$legacy_id,'link'=>'','alt'=>'','order'=>count($social_items)+1);
+      }
+  }
+  $social_cta_url = !empty($cms['social_cta_url']) ? $cms['social_cta_url'] : ($cms['social_networks']['instagram']['url'] ?? '');
+  ?>
+  <section class="ts-social ts-section-pad">
+    <div class="ts-section-head ts-rise"><div><p class="ts-eyebrow"><?php echo esc_html($cms['social_eyebrow']); ?></p><h2><?php echo esc_html($cms['social_title']); ?></h2></div></div>
+    <?php if ($social_items) : ?><div class="ts-social-gallery">
+      <?php foreach ($social_items as $social_item) :
+        $social_id = absint($social_item['image']);
+        $full_url = wp_get_attachment_image_url($social_id, 'full');
+        $alt_text = !empty($social_item['alt']) ? $social_item['alt'] : get_post_meta($social_id,'_wp_attachment_image_alt',true);
+        $thumb = wp_get_attachment_image($social_id, 'medium_large', false, array('loading'=>'lazy','class'=>'ts-social-gallery-image','alt'=>$alt_text));
+        if (!$full_url || !$thumb) continue;
+      ?>
+        <article class="ts-social-card">
+          <?php if (!empty($social_item['link'])) : ?><a class="ts-social-card-link" href="<?php echo esc_url($social_item['link']); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr($alt_text ?: __('View social gallery post','tasnafi')); ?>"><?php echo $thumb; ?></a>
+          <?php else : ?><div class="ts-social-card-media"><?php echo $thumb; ?></div><?php endif; ?>
+          <button class="ts-social-lightbox-trigger" type="button" data-full="<?php echo esc_url($full_url); ?>" data-alt="<?php echo esc_attr($alt_text); ?>" aria-label="<?php esc_attr_e('Preview image','tasnafi'); ?>"><span aria-hidden="true">⌕</span></button>
+        </article>
       <?php endforeach; ?>
     </div><?php endif; ?>
-    <div class="ts-social-note"><span class="ts-social-heart" aria-hidden="true">♡</span><p><?php echo esc_html($cms["social_handle"]); ?> — <?php esc_html_e('Tag your little moments and share the joy with the TASNAFI community.','tasnafi'); ?></p>
+    <div class="ts-social-note"><span class="ts-social-heart" aria-hidden="true">♡</span><p><?php echo esc_html($cms['social_handle']); ?> — <?php esc_html_e('Tag your little moments and share the joy with the TASNAFI community.','tasnafi'); ?></p>
       <?php
       $social_networks=$cms['social_networks']??array();
       $social_labels=array('facebook'=>'Facebook','instagram'=>'Instagram','tiktok'=>'TikTok','youtube'=>'YouTube','pinterest'=>'Pinterest','x'=>'X','linkedin'=>'LinkedIn','snapchat'=>'Snapchat','whatsapp'=>'WhatsApp','telegram'=>'Telegram');
       $enabled_socials=array();
-      foreach($social_labels as $platform=>$label) {
-          $network=$social_networks[$platform]??array();
-          if(!empty($network['enabled']) && !empty($network['url'])) $enabled_socials[$platform]=array('label'=>$label,'url'=>$network['url']);
-      }
+      foreach($social_labels as $platform=>$label) { $network=$social_networks[$platform]??array(); if(!empty($network['enabled']) && !empty($network['url'])) $enabled_socials[$platform]=array('label'=>$label,'url'=>$network['url']); }
       ?>
       <?php if($enabled_socials): ?><nav class="ts-social-links" aria-label="<?php esc_attr_e('Follow TASNAFI on social media','tasnafi'); ?>">
-        <?php foreach($enabled_socials as $platform=>$network): ?>
-          <a class="ts-social-link ts-social-link-<?php echo esc_attr($platform); ?>" href="<?php echo esc_url($network['url']); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr('TASNAFI on '.$network['label']); ?>" title="<?php echo esc_attr($network['label']); ?>"><?php echo tasnafi_social_icon_svg($platform); ?></a>
-        <?php endforeach; ?>
+        <?php foreach($enabled_socials as $platform=>$network): ?><a class="ts-social-link ts-social-link-<?php echo esc_attr($platform); ?>" href="<?php echo esc_url($network['url']); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr('TASNAFI on '.$network['label']); ?>" title="<?php echo esc_attr($network['label']); ?>"><?php echo tasnafi_social_icon_svg($platform); ?></a><?php endforeach; ?>
       </nav><?php endif; ?>
-      <?php if($cms["social_url"]): ?><a class="ts-text-link" href="<?php echo esc_url($cms["social_url"]); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e('Follow us','tasnafi'); ?> ↗</a><?php endif; ?>
-    </div></section>
+      <?php if($social_cta_url): ?><a class="ts-social-instagram-cta" href="<?php echo esc_url($social_cta_url); ?>" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="18" cy="6" r=".8" class="ts-instagram-dot"/></svg><?php echo esc_html($cms['social_cta_label'] ?: __('Follow us on Instagram','tasnafi')); ?><span aria-hidden="true">↗</span></a><?php elseif(!empty($cms['social_url'])): ?><a class="ts-text-link" href="<?php echo esc_url($cms['social_url']); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e('Follow us','tasnafi'); ?> ↗</a><?php endif; ?>
+    </div>
+    <div class="ts-social-lightbox" hidden role="dialog" aria-modal="true" aria-label="<?php esc_attr_e('Gallery image preview','tasnafi'); ?>"><button type="button" class="ts-social-lightbox-close" aria-label="<?php esc_attr_e('Close preview','tasnafi'); ?>">×</button><img src="" alt=""></div>
+  </section>
 
   <section class="ts-newsletter ts-section-pad"><p class="ts-eyebrow"><?php echo esc_html($cms["newsletter_eyebrow"]); ?></p><h2><?php echo wp_kses_post(nl2br(esc_html($cms["newsletter_title"]))); ?></h2><p><?php echo esc_html($cms["newsletter_text"]); ?></p><a class="ts-button ts-button-dark" href="<?php echo esc_url($cms["newsletter_url"]); ?>"><?php echo esc_html($cms["newsletter_button"]); ?> <span>↓</span></a></section>
 </main>
