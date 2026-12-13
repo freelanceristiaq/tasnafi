@@ -72,6 +72,18 @@ function tasnafi_cms_defaults() {
         'social_handle'=>'@YOURHANDLE',
         'social_url'=>'',
         'social_images'=>array(),
+        'social_links'=>array(
+            'facebook'=>array('enabled'=>0,'url'=>''),
+            'instagram'=>array('enabled'=>0,'url'=>''),
+            'tiktok'=>array('enabled'=>0,'url'=>''),
+            'youtube'=>array('enabled'=>0,'url'=>''),
+            'pinterest'=>array('enabled'=>0,'url'=>''),
+            'x'=>array('enabled'=>0,'url'=>''),
+            'linkedin'=>array('enabled'=>0,'url'=>''),
+            'snapchat'=>array('enabled'=>0,'url'=>''),
+            'whatsapp'=>array('enabled'=>0,'url'=>''),
+            'telegram'=>array('enabled'=>0,'url'=>''),
+        ),
         'newsletter_eyebrow'=>'A LITTLE NOTE FROM US',
         'newsletter_title'=>"Good things for\nlittle people.",
         'newsletter_text'=>'Stay close for new arrivals, thoughtful finds and special offers.',
@@ -101,6 +113,18 @@ function tasnafi_cms_sanitize($input) {
     $d=tasnafi_cms_defaults(); $out=array();
     foreach($d as $key=>$default) {
         if($key==='categories' || $key==='steps' || $key==='testimonials') continue;
+        if($key==='social_links') {
+            $allowed=array('facebook','instagram','tiktok','youtube','pinterest','x','linkedin','snapchat','whatsapp','telegram');
+            $out[$key]=array();
+            foreach($allowed as $network) {
+                $row=(array)($input[$key][$network]??array());
+                $out[$key][$network]=array(
+                    'enabled'=>empty($row['enabled'])?0:1,
+                    'url'=>esc_url_raw(trim((string)($row['url']??'')))
+                );
+            }
+            continue;
+        }
         if($key==='social_images') { $out[$key]=array_values(array_filter(array_map('absint',(array)($input[$key]??array())))); continue; }
         if($key==='footer_payment_methods') {
             $allowed=array('gpay','paypal','visa','mastercard','amex');
@@ -249,6 +273,16 @@ function tasnafi_cms_render() {
       </table><?php endforeach; ?>
       <h2>10. Social section</h2><table class="form-table">
       <?php foreach(array('social_eyebrow'=>'Eyebrow','social_title'=>'Heading','social_handle'=>'Social handle','social_url'=>'Social profile URL') as $k=>$label) tasnafi_cms_text($label,$k,$o[$k]); ?>
+      </table>
+      <h3>Social media profile icons</h3>
+      <p class="description">Enable each network and add its full profile URL. Enabled icons appear in the website footer.</p>
+      <table class="form-table">
+      <?php foreach(array('facebook'=>'Facebook','instagram'=>'Instagram','tiktok'=>'TikTok','youtube'=>'YouTube','pinterest'=>'Pinterest','x'=>'X / Twitter','linkedin'=>'LinkedIn','snapchat'=>'Snapchat','whatsapp'=>'WhatsApp','telegram'=>'Telegram') as $network=>$label): $social_link=$o['social_links'][$network]??array('enabled'=>0,'url'=>''); ?>
+        <tr><th><?php echo esc_html($label); ?></th><td>
+          <label><input type="checkbox" name="<?php echo esc_attr($base); ?>[social_links][<?php echo esc_attr($network); ?>][enabled]" value="1" <?php checked(!empty($social_link['enabled'])); ?>> Show icon</label>
+          <input class="regular-text" type="url" style="margin-left:12px" placeholder="https://..." name="<?php echo esc_attr($base); ?>[social_links][<?php echo esc_attr($network); ?>][url]" value="<?php echo esc_attr($social_link['url']??''); ?>">
+        </td></tr>
+      <?php endforeach; ?>
       </table>
       <h3>Social gallery images</h3><table class="form-table">
       <?php for($i=0;$i<6;$i++): $social_id=absint($o['social_images'][$i]??0); ?>
