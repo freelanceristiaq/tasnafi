@@ -868,6 +868,25 @@ body.home .tasnafi-home .ts-social > * {
     box-sizing: border-box;
 }
 
+/* Align the Shopping Confidence content edges with the desktop header
+   inner container (1500px max width with 64px side gutters). */
+body.home .tasnafi-home .ts-confidence > * {
+    width: min(1500px, calc(100vw - 128px));
+    max-width: 1500px;
+}
+
+@media (max-width: 850px) {
+    body.home .tasnafi-home .ts-confidence > * {
+        width: calc(100vw - 44px);
+    }
+}
+
+@media (max-width: 650px) {
+    body.home .tasnafi-home .ts-confidence > * {
+        width: calc(100vw - 40px);
+    }
+}
+
 /* Keep the existing rounded feature panels, but align their outside edges
    with the same content canvas as the category and product sections. */
 body.home .tasnafi-home .ts-promise,
