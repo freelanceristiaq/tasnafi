@@ -7,12 +7,13 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('TASNAFI_VERSION', '1.4.1');
+define('TASNAFI_VERSION', '1.5.1');
 
 $tasnafi_includes = array(
     '/inc/setup/theme-setup.php',
     '/inc/setup/customizer.php',
     '/inc/setup/homepage-cms.php',
+    '/inc/setup/country-homepages.php',
     '/inc/setup/enqueue.php',
     '/inc/woocommerce/cart-functions.php',
     '/inc/woocommerce/cart-checkout.php',
