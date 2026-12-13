@@ -621,14 +621,13 @@ body.menu-open { overflow: hidden; }
     }
 }
 
-
-/* TASNAFI header width alignment fix — desktop only.
-   Align the header content container with the homepage hero content width. */
-@media (min-width: 851px) {
-    .site-header.tasnafi-premium-header .header-inner {
-        width: min(1500px, calc(100% - 128px));
-        max-width: 1500px;
-        margin-left: auto;
-        margin-right: auto;
-    }
+/* TASNAFI header/body width alignment.
+   Use the same responsive horizontal gutters and 1320px content canvas
+   as the homepage body sections. This changes container width only. */
+.site-header.tasnafi-premium-header .header-inner {
+    width: min(1320px, calc(100% - clamp(40px, 10.4vw, 152px))) !important;
+    max-width: 1320px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box;
 }
