@@ -39,6 +39,7 @@ add_action('add_meta_boxes_product', 'tasnafi_register_product_information_field
 function tasnafi_render_product_information_fields($post) {
     wp_nonce_field('tasnafi_save_product_information', 'tasnafi_product_information_nonce');
     $fields = array(
+        '_tasnafi_brand' => array(__('Brand (optional)', 'tasnafi'), 'text'),
         '_tasnafi_features' => array(__('Product features (one item per line)', 'tasnafi'), 'textarea'),
         '_tasnafi_dimensions' => array(__('Dimensions / specifications', 'tasnafi'), 'textarea'),
         '_tasnafi_material' => array(__('Material', 'tasnafi'), 'text'),
@@ -66,6 +67,7 @@ function tasnafi_save_product_information_fields($post_id) {
     if (defined('DOING_AUTOSAVE') && DOING_AUTOSAVE) return;
     if (!current_user_can('edit_post', $post_id)) return;
     $fields = array(
+        '_tasnafi_brand' => 'text',
         '_tasnafi_features' => 'textarea',
         '_tasnafi_dimensions' => 'textarea',
         '_tasnafi_material' => 'text',
@@ -115,8 +117,12 @@ function tasnafi_product_stock_note() {
         echo '<div class="tasnafi-stock-note is-out-of-stock">' . esc_html__('Currently unavailable', 'tasnafi') . '</div>';
         return;
     }
+
+    $is_backorder = $product->is_on_backorder(1);
     $dispatch = get_post_meta($product->get_id(), '_tasnafi_dispatch_note', true);
-    echo '<div class="tasnafi-stock-note"><span class="tasnafi-stock-dot"></span><strong>' . esc_html__('In stock', 'tasnafi') . '</strong>';
+    $status_label = $is_backorder ? __('Available on backorder', 'tasnafi') : __('In stock', 'tasnafi');
+
+    echo '<div class="tasnafi-stock-note' . ($is_backorder ? ' is-backorder' : '') . '"><span class="tasnafi-stock-dot"></span><strong>' . esc_html($status_label) . '</strong>';
     if ($dispatch) echo '<span class="tasnafi-stock-separator">|</span><span>' . esc_html($dispatch) . '</span>';
     echo '</div>';
 }
