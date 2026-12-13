@@ -25,6 +25,7 @@
       <?php wp_nav_menu(array('theme_location' => 'primary', 'container' => false, 'fallback_cb' => 'tasnafi_default_menu')); ?>
     </nav>
 
+
     <div class="header-actions tasnafi-header-icons">
       <a class="header-icon-link" href="<?php echo esc_url(home_url('/?s=&post_type=product')); ?>" aria-label="<?php esc_attr_e('Search products', 'tasnafi'); ?>">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
