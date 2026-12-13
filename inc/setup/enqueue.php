@@ -89,6 +89,10 @@ function tasnafi_assets() {
         if (file_exists($tasnafi_home_css)) {
             wp_enqueue_style('tasnafi-homepage-reference', get_template_directory_uri() . '/assets/css/homepage-reference.css', array('tasnafi-main'), (string) filemtime($tasnafi_home_css));
         }
+        $tasnafi_social_js = get_template_directory() . '/assets/js/social-gallery.js';
+        if (file_exists($tasnafi_social_js)) {
+            wp_enqueue_script('tasnafi-social-gallery', get_template_directory_uri() . '/assets/js/social-gallery.js', array(), (string) filemtime($tasnafi_social_js), true);
+        }
     }
     $tasnafi_main_js = get_template_directory() . '/assets/js/main.js';
     $tasnafi_main_js_version = file_exists($tasnafi_main_js) ? (string) filemtime($tasnafi_main_js) : TASNAFI_VERSION;
