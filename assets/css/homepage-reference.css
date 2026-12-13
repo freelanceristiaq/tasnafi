@@ -1170,3 +1170,11 @@ body.home .tasnafi-home .ts-social-note .ts-social-link svg {
         height: 36px;
     }
 }
+
+
+body.home .tasnafi-home .ts-social-note .ts-social-link:hover, body.home .tasnafi-home .ts-social-note .ts-social-link:focus-visible {
+    color: var(--ts-orange);
+    background: #fff;
+    border-color: var(--ts-orange);
+    transform: translateY(-2px);
+}
