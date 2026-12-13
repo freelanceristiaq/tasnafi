@@ -620,3 +620,15 @@ body.menu-open { overflow: hidden; }
         gap: 9px;
     }
 }
+
+
+/* TASNAFI header width alignment fix — desktop only.
+   Align the header content container with the homepage hero content width. */
+@media (min-width: 851px) {
+    .site-header.tasnafi-premium-header .header-inner {
+        width: min(1500px, calc(100% - 128px));
+        max-width: 1500px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
