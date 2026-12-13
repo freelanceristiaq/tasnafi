@@ -858,7 +858,6 @@ body.home .tasnafi-home .ts-categories > .ts-category-stack,
 body.home .tasnafi-home .ts-favorites > .ts-section-head,
 body.home .tasnafi-home .ts-favorites > .products,
 body.home .tasnafi-home .ts-favorites > ul.products,
-body.home .tasnafi-home .ts-confidence > *,
 body.home .tasnafi-home .ts-reviews > *,
 body.home .tasnafi-home .ts-social > * {
     width: 100%;
@@ -1089,4 +1088,32 @@ body.home .site-main.tasnafi-home .ts-newsletter > .ts-button:hover span {
 }
 @media (max-width: 767px) {
   .ts-social-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+}
+
+
+/* FIX: keep the Shopping Confidence grid children inside their own columns.
+   Do not assign each child the full width of the entire grid container. */
+body.home .tasnafi-home .ts-confidence > .ts-confidence-heading,
+body.home .tasnafi-home .ts-confidence > .ts-confidence-steps {
+    width: auto !important;
+    max-width: none !important;
+    min-width: 0;
+    margin-left: 0;
+    margin-right: 0;
+    box-sizing: border-box;
+}
+
+body.home .tasnafi-home .ts-confidence-steps {
+    min-width: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+body.home .tasnafi-home .ts-confidence-steps article {
+    min-width: 0;
+}
+
+@media (max-width: 900px) {
+    body.home .tasnafi-home .ts-confidence {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }
