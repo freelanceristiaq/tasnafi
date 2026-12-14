@@ -1,5 +1,5 @@
 TASNAFI Complete WordPress Theme
-Version: 1.4.1
+Version: 1.5.2
 
 INSTALLATION
 1. In WordPress, go to Appearance > Themes > Add New > Upload Theme.
