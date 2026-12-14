@@ -7,7 +7,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('TASNAFI_VERSION', '1.5.2');
+define('TASNAFI_VERSION', '1.5.3');
 
 $tasnafi_includes = array(
     '/inc/setup/theme-setup.php',
@@ -22,6 +22,7 @@ $tasnafi_includes = array(
     '/inc/woocommerce/shop-experience.php',
     '/inc/woocommerce/product-presentation.php',
     '/inc/helpers/template-functions.php',
+    '/inc/helpers/brand-icons.php',
     '/inc/wishlist/wishlist-functions.php',
     '/inc/wishlist/wishlist-ajax.php',
     '/inc/wishlist/wishlist-shortcode.php',
