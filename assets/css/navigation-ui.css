@@ -805,19 +805,29 @@ body.menu-open { overflow: hidden; }
 }
 
 
-/* TASNAFI footer bottom background fix: remove the white strip */
+/* TASNAFI footer polish v2: lift the wordmark watermark and simplify separators */
+.tasnafi-premium-footer .tasnafi-footer-watermark {
+    margin: -88px auto -120px !important;
+    line-height: .76 !important;
+}
+
+/* Remove excess horizontal rules; retain one subtle divider above the payment row. */
+.tasnafi-premium-footer .tasnafi-footer-benefits {
+    border-bottom: 0 !important;
+}
+.tasnafi-premium-footer .tasnafi-footer-trust {
+    border-top: 1px solid rgba(255,255,255,.10) !important;
+    border-bottom: 0 !important;
+}
+.tasnafi-premium-footer .tasnafi-footer-bottom-inner {
+    border-top: 0 !important;
+}
 .tasnafi-premium-footer .footer-bottom {
-    background: #0B1422 !important;
-    background-color: #0B1422 !important;
-    color: #AAB4C2 !important;
+    border-top: 0 !important;
+    padding-top: 16px !important;
 }
-.tasnafi-premium-footer .footer-bottom .tasnafi-footer-bottom-inner {
-    background: transparent !important;
-}
-.tasnafi-premium-footer .footer-bottom .tasnafi-footer-bottom-inner span,
-.tasnafi-premium-footer .footer-bottom .tasnafi-footer-legal a {
-    color: #AAB4C2 !important;
-}
-.tasnafi-premium-footer .footer-bottom .tasnafi-footer-legal a:hover {
-    color: var(--ts-orange, #F36B3F) !important;
+@media (max-width: 600px) {
+    .tasnafi-premium-footer .tasnafi-footer-watermark {
+        margin: -34px auto -48px !important;
+    }
 }
