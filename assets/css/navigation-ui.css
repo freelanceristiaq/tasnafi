@@ -803,3 +803,21 @@ body.menu-open { overflow: hidden; }
     .tasnafi-premium-footer .tasnafi-footer-bottom-inner { flex-direction:column; align-items:flex-start; gap:10px; }
     .tasnafi-premium-footer .tasnafi-footer-watermark { margin:-8px auto -35px; font-size:clamp(100px, 28vw, 170px); }
 }
+
+
+/* TASNAFI footer bottom background fix: remove the white strip */
+.tasnafi-premium-footer .footer-bottom {
+    background: #0B1422 !important;
+    background-color: #0B1422 !important;
+    color: #AAB4C2 !important;
+}
+.tasnafi-premium-footer .footer-bottom .tasnafi-footer-bottom-inner {
+    background: transparent !important;
+}
+.tasnafi-premium-footer .footer-bottom .tasnafi-footer-bottom-inner span,
+.tasnafi-premium-footer .footer-bottom .tasnafi-footer-legal a {
+    color: #AAB4C2 !important;
+}
+.tasnafi-premium-footer .footer-bottom .tasnafi-footer-legal a:hover {
+    color: var(--ts-orange, #F36B3F) !important;
+}
