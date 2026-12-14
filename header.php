@@ -7,6 +7,23 @@
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open(); $tasnafi_cms = function_exists('tasnafi_cms_options') ? tasnafi_cms_options() : array(); ?>
+<?php if (!empty($tasnafi_cms['header_announcement_enabled'])) : ?>
+<div class="tasnafi-topbar"><div class="container tasnafi-topbar-inner">
+  <p class="tasnafi-shipping-announcement"><?php echo esc_html($tasnafi_cms['header_announcement_text'] ?? 'Free shipping on orders over $75'); ?></p>
+  <?php if (class_exists('TASNAFI_Global_Commerce')) : $tgc=TASNAFI_Global_Commerce::instance(); $tgc_settings=$tgc->settings(); $tgc_markets=$tgc_settings['markets'] ?? array(); $tgc_current=$tgc->current_market(); $tgc_flags=array('us'=>'🇺🇸','uk'=>'🇬🇧','ca'=>'🇨🇦','au'=>'🇦🇺'); ?>
+  <form class="tasnafi-market-form" method="post" action="">
+    <label class="screen-reader-text" for="tasnafi-market-select">Country and currency</label>
+    <span class="tasnafi-market-globe" aria-hidden="true">◎</span>
+    <select id="tasnafi-market-select" name="tgc_market_select" aria-label="Choose country and currency" onchange="this.form.submit()">
+      <?php foreach ($tgc_markets as $slug=>$market) : if (empty($market['enabled'])) continue; ?>
+        <option value="<?php echo esc_attr($slug); ?>" <?php selected($tgc_current,$slug); ?>><?php echo esc_html(($tgc_flags[$slug] ?? '🌐').' '.$market['name'].' ('.$market['currency'].')'); ?></option>
+      <?php endforeach; ?>
+    </select>
+    <noscript><button type="submit">Update</button></noscript>
+  </form>
+  <?php endif; ?>
+</div></div>
+<?php endif; ?>
 <header class="site-header tasnafi-premium-header" id="site-header">
   <div class="container header-inner">
     <div class="site-branding">
