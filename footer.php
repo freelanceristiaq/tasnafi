@@ -1,5 +1,13 @@
 <?php $tasnafi_cms = function_exists("tasnafi_cms_options") ? tasnafi_cms_options() : array(); ?>
 <footer class="site-footer tasnafi-premium-footer">
+  <div class="tasnafi-footer-benefits">
+    <div class="container tasnafi-footer-benefits-inner">
+      <div class="tasnafi-footer-benefit"><span class="tasnafi-benefit-icon" aria-hidden="true">↗</span><span><strong>Tracked delivery</strong><small>On every order, to your door</small></span></div>
+      <div class="tasnafi-footer-benefit"><span class="tasnafi-benefit-icon" aria-hidden="true">↶</span><span><strong>Easy returns</strong><small>Clear returns and refunds</small></span></div>
+      <div class="tasnafi-footer-benefit"><span class="tasnafi-benefit-icon" aria-hidden="true">♙</span><span><strong>Secure checkout</strong><small>Your details stay protected</small></span></div>
+      <div class="tasnafi-footer-benefit"><span class="tasnafi-benefit-icon" aria-hidden="true">▱</span><span><strong>Friendly support</strong><small>We are here to help</small></span></div>
+    </div>
+  </div>
   <div class="container footer-grid">
     <div class="footer-brand">
       <a class="wordmark" href="<?php echo esc_url(home_url('/')); ?>">tasnafi<span>.</span></a>
@@ -27,6 +35,13 @@
         <li><a href="<?php echo esc_url(home_url('/shipping-information/')); ?>">Shipping Information</a></li>
         <li><a href="<?php echo esc_url(home_url('/returns-refunds/')); ?>">Returns &amp; Refunds</a></li>
         <li><a href="<?php echo esc_url(home_url('/privacy-policy/')); ?>">Privacy Policy</a></li>
+      </ul>
+    </div>
+    <div class="tasnafi-footer-company"><h3><?php esc_html_e('Company', 'tasnafi'); ?></h3>
+      <ul>
+        <li><a href="<?php echo esc_url(home_url('/our-story/')); ?>"><?php esc_html_e('Our story', 'tasnafi'); ?></a></li>
+        <li><a href="<?php echo esc_url(home_url('/privacy-policy/')); ?>"><?php esc_html_e('Privacy Policy', 'tasnafi'); ?></a></li>
+        <li><a href="<?php echo esc_url(home_url('/terms-and-conditions/')); ?>"><?php esc_html_e('Terms & Conditions', 'tasnafi'); ?></a></li>
       </ul>
     </div>
     <div class="footer-signup" id="tasnafi-footer-newsletter"><h3><?php esc_html_e('Stay in the loop', 'tasnafi'); ?></h3>
@@ -63,6 +78,7 @@
       <a href="<?php echo esc_url(home_url('/terms-and-conditions/')); ?>"><?php esc_html_e('Terms', 'tasnafi'); ?></a>
     </span>
   </div></div>
+  <div class="tasnafi-footer-watermark" aria-hidden="true">tasnafi<span>.</span></div>
 </footer>
 
 <?php
