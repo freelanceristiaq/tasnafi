@@ -61,6 +61,11 @@ function tasnafi_cms_defaults() {
         'reviews_title'=>'Little words, big smiles.',
         'reviews_limit'=>3,
         'reviews_enabled'=>1,
+        'section_visibility'=>array(
+            'hero'=>1,'ticker'=>1,'story'=>1,'categories'=>1,'promise'=>1,
+            'favorites'=>1,'confidence'=>1,'marquee'=>1,'reviews'=>1,'social'=>1,'newsletter'=>1,
+        ),
+        'section_order'=>array('hero','ticker','story','categories','promise','favorites','confidence','marquee','reviews','social','newsletter'),
         'reviews_source'=>'both',
         'testimonials'=>array(
             array('name'=>'A happy parent','location'=>'Verified customer','quote'=>'Beautiful quality and thoughtful details. We love our little finds from TASNAFI.','rating'=>5,'product'=>'','image'=>0),
@@ -113,6 +118,20 @@ function tasnafi_cms_sanitize($input) {
     $d=tasnafi_cms_defaults(); $out=array();
     foreach($d as $key=>$default) {
         if($key==='categories' || $key==='steps' || $key==='testimonials') continue;
+        if($key==='section_visibility') {
+            $out[$key]=array();
+            foreach(array_keys($default) as $section) $out[$key][$section]=empty($input[$key][$section])?0:1;
+            continue;
+        }
+        if($key==='section_order') {
+            $allowed=array_keys($d['section_visibility']);
+            $submitted=(array)($input[$key]??array());
+            $positions=array();
+            foreach($allowed as $section) $positions[$section]=max(1,absint($submitted[$section]??(array_search($section,$allowed,true)+1)));
+            asort($positions,SORT_NUMERIC);
+            $out[$key]=array_keys($positions);
+            continue;
+        }
         if($key==='social_links') {
             $allowed=array('facebook','instagram','tiktok','youtube','pinterest','x','linkedin','snapchat','whatsapp','telegram');
             $out[$key]=array();
@@ -223,6 +242,33 @@ function tasnafi_cms_render() {
       <p>Update the homepage content and imagery here. The storefront layout and design are preserved.</p>
       <form method="post" action="options.php">
       <?php settings_fields('tasnafi_cms_group'); ?>
+      <h2>Homepage section visibility &amp; order</h2>
+      <p class="description">Enable or hide each homepage section and choose its display position. The header and footer are not affected.</p>
+      <?php
+      $section_labels=array(
+        'hero'=>'Hero section','ticker'=>'Announcement ticker','story'=>'Brand story intro',
+        'categories'=>'Shop by category','promise'=>'TASNAFI promise','favorites'=>'Little favorites',
+        'confidence'=>'Shopping confidence steps','marquee'=>'Marquee banner','reviews'=>'Customer reviews',
+        'social'=>'Social / Follow along','newsletter'=>'Newsletter callout'
+      );
+      $section_order=(array)($o['section_order']??array_keys($section_labels));
+      $section_visibility=(array)($o['section_visibility']??array());
+      ?>
+      <table class="widefat striped" style="max-width:1000px;margin:12px 0 28px">
+        <thead><tr><th>Section</th><th>Show / Hide</th><th>Display order</th></tr></thead><tbody>
+        <?php foreach($section_labels as $section_key=>$section_label):
+          $position=array_search($section_key,$section_order,true); if($position===false) $position=count($section_order);
+        ?>
+        <tr>
+          <td><strong><?php echo esc_html($section_label); ?></strong></td>
+          <td><label><input type="checkbox" name="<?php echo esc_attr($base); ?>[section_visibility][<?php echo esc_attr($section_key); ?>]" value="1" <?php checked(!isset($section_visibility[$section_key]) || !empty($section_visibility[$section_key])); ?>> Show this section</label></td>
+          <td><select name="<?php echo esc_attr($base); ?>[section_order][<?php echo esc_attr($section_key); ?>]">
+            <?php for($n=1;$n<=count($section_labels);$n++): ?><option value="<?php echo esc_attr($n); ?>" <?php selected($position+1,$n); ?>><?php echo esc_html($n); ?></option><?php endfor; ?>
+          </select></td>
+        </tr>
+        <?php endforeach; ?>
+        </tbody>
+      </table>
       <h2>1. Hero section</h2><table class="form-table">
       <?php
       foreach(array('hero_eyebrow'=>'Eyebrow','hero_title_one'=>'Heading line 1','hero_title_two'=>'Heading line 2','hero_love'=>'Highlighted word','hero_description'=>'Description','hero_primary_label'=>'Primary button label','hero_primary_url'=>'Primary button URL','hero_secondary_label'=>'Secondary button label','hero_secondary_url'=>'Secondary button URL','hero_alt'=>'Image alt text') as $k=>$label) tasnafi_cms_text($label,$k,$o[$k],$k==='hero_description'?'textarea':'text');
