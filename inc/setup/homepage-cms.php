@@ -94,6 +94,8 @@ function tasnafi_cms_defaults() {
         'newsletter_text'=>'Stay close for new arrivals, thoughtful finds and special offers.',
         'newsletter_button'=>'Stay in touch',
         'newsletter_url'=>'#tasnafi-footer-newsletter',
+        'header_announcement_enabled'=>1,
+        'header_announcement_text'=>'Free shipping on orders over $75',
         'header_shop_label'=>'Shop now',
         'footer_tagline'=>'Little Moments, Endless Love.',
         'footer_description'=>'Thoughtfully chosen essentials for the little moments and big memories.',
@@ -150,7 +152,8 @@ function tasnafi_cms_sanitize($input) {
             $out[$key]=array_values(array_intersect($allowed,(array)($input[$key]??array()))); continue;
         }
         if($key==='hero_image_id' || $key==='favorites_limit' || $key==='reviews_limit') { $out[$key]=absint($input[$key]??$default); continue; }
-        if($key==='reviews_enabled') { $out[$key]=empty($input[$key])?0:1; continue; }
+        if(in_array($key,array('reviews_enabled','header_announcement_enabled'),true)) { $out[$key]=empty($input[$key])?0:1; continue; }
+        if($key==='header_announcement_text') { $out[$key]=sanitize_text_field($input[$key]??$default); continue; }
         if($key==='reviews_source') { $v=sanitize_key($input[$key]??$default); $out[$key]=in_array($v,array('manual','woocommerce','both'),true)?$v:'both'; continue; }
         if(in_array($key,array('hero_primary_url','hero_secondary_url','promise_url','marquee_url','social_url','newsletter_url'),true)) {
             $v=sanitize_text_field($input[$key]??$default);
@@ -338,6 +341,8 @@ function tasnafi_cms_render() {
       <?php foreach(array('newsletter_eyebrow'=>'Eyebrow','newsletter_title'=>'Heading','newsletter_text'=>'Description','newsletter_button'=>'Button label','newsletter_url'=>'Button URL') as $k=>$label) tasnafi_cms_text($label,$k,$o[$k],in_array($k,array('newsletter_title','newsletter_text'),true)?'textarea':'text'); ?>
       </table>
       <h2>12. Header and footer</h2><table class="form-table">
+      <tr><th>Top announcement bar</th><td><label><input type="checkbox" name="<?php echo esc_attr($base); ?>[header_announcement_enabled]" value="1" <?php checked(!empty($o['header_announcement_enabled'])); ?>> Show announcement bar</label></td></tr>
+      <?php tasnafi_cms_text('Announcement message','header_announcement_text',$o['header_announcement_text']); ?>
       <?php tasnafi_cms_text('Header Shop button label','header_shop_label',$o['header_shop_label']); tasnafi_cms_text('Footer tagline','footer_tagline',$o['footer_tagline']); tasnafi_cms_text('Footer description','footer_description',$o['footer_description'],'textarea'); ?>
       <tr><th>Payment icons to show</th><td><?php foreach(array('gpay'=>'Google Pay','paypal'=>'PayPal','visa'=>'Visa','mastercard'=>'Mastercard','amex'=>'Amex') as $key=>$label): ?><label style="display:inline-block;margin:0 16px 8px 0"><input type="checkbox" name="<?php echo esc_attr($base); ?>[footer_payment_methods][]" value="<?php echo esc_attr($key); ?>" <?php checked(in_array($key,$o['footer_payment_methods'],true)); ?>> <?php echo esc_html($label); ?></label><?php endforeach; ?></td></tr>
       </table>
