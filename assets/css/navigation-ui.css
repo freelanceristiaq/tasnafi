@@ -631,3 +631,175 @@ body.menu-open { overflow: hidden; }
     margin-right: auto !important;
     box-sizing: border-box;
 }
+
+
+/* TASNAFI premium dark footer — scoped to the site footer only */
+.tasnafi-premium-footer {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    padding: 0 !important;
+    margin-top: 0;
+    color: #F8FAFC;
+    background: #0B1422 !important;
+    border: 0 !important;
+}
+.tasnafi-premium-footer .container {
+    width: min(100% - 48px, 1320px);
+    margin-left: auto;
+    margin-right: auto;
+}
+.tasnafi-premium-footer .tasnafi-footer-benefits {
+    border-bottom: 1px solid rgba(255,255,255,.10);
+}
+.tasnafi-premium-footer .tasnafi-footer-benefits-inner {
+    min-height: 150px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0,1fr));
+    align-items: center;
+    gap: 28px;
+}
+.tasnafi-premium-footer .tasnafi-footer-benefit {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+.tasnafi-premium-footer .tasnafi-benefit-icon {
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255,255,255,.16);
+    border-radius: 50%;
+    color: var(--ts-orange, #F36B3F);
+    font-size: 21px;
+}
+.tasnafi-premium-footer .tasnafi-footer-benefit strong,
+.tasnafi-premium-footer .tasnafi-footer-benefit small {
+    display: block;
+}
+.tasnafi-premium-footer .tasnafi-footer-benefit strong {
+    color: #F8FAFC;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+.tasnafi-premium-footer .tasnafi-footer-benefit small {
+    margin-top: 5px;
+    color: #AAB4C2;
+    font-size: 11px;
+    line-height: 1.5;
+}
+.tasnafi-premium-footer .footer-grid {
+    position: relative;
+    z-index: 1;
+    width: min(100% - 48px, 1320px);
+    grid-template-columns: 1.35fr .8fr 1fr .9fr 1.2fr;
+    gap: clamp(22px, 3vw, 48px);
+    padding-top: 48px;
+    padding-bottom: 44px;
+}
+.tasnafi-premium-footer .footer-grid h3 {
+    margin: 4px 0 18px;
+    color: #F8FAFC;
+    font-size: 13px;
+    font-weight: 800;
+}
+.tasnafi-premium-footer .footer-grid p,
+.tasnafi-premium-footer .footer-grid li,
+.tasnafi-premium-footer .footer-grid a,
+.tasnafi-premium-footer .footer-brand p:last-child {
+    color: #AAB4C2;
+    font-size: 12px;
+    line-height: 1.8;
+}
+.tasnafi-premium-footer .footer-grid li { margin-bottom: 10px; }
+.tasnafi-premium-footer .footer-grid a { text-decoration: none; transition: color .2s ease; }
+.tasnafi-premium-footer .footer-grid a:hover,
+.tasnafi-premium-footer .footer-legal a:hover {
+    color: var(--ts-orange, #F36B3F);
+}
+.tasnafi-premium-footer .footer-brand .wordmark { color: #fff; }
+.tasnafi-premium-footer .footer-brand .tagline { color: #fff; }
+.tasnafi-premium-footer .footer-brand .wordmark span,
+.tasnafi-premium-footer .tasnafi-footer-watermark span { color: var(--ts-orange, #F36B3F); }
+.tasnafi-premium-footer .tasnafi-footer-social { display:flex; flex-wrap:wrap; gap:9px; margin-top:20px; }
+.tasnafi-premium-footer .tasnafi-footer-social .tasnafi-social-icon {
+    width:36px; height:36px; display:inline-flex; align-items:center; justify-content:center;
+    border:1px solid rgba(255,255,255,.22); border-radius:50%; color:#fff;
+    background:transparent; font-size:14px; transition:all .2s ease;
+}
+.tasnafi-premium-footer .tasnafi-footer-social .tasnafi-social-icon:hover {
+    color:var(--ts-orange, #F36B3F); background:#fff; border-color:var(--ts-orange, #F36B3F); transform:translateY(-2px);
+}
+.tasnafi-premium-footer .tasnafi-footer-trust {
+    position:relative; z-index:1;
+    border-top:1px solid rgba(255,255,255,.10);
+    border-bottom:1px solid rgba(255,255,255,.10);
+    background:transparent;
+}
+.tasnafi-premium-footer .tasnafi-footer-trust-inner {
+    width:min(100% - 48px, 1320px);
+    min-height:86px;
+    display:flex; align-items:center; justify-content:space-between; gap:24px;
+    padding-top:16px; padding-bottom:16px;
+}
+.tasnafi-premium-footer .tasnafi-footer-payment-copy strong { color:#F8FAFC; font-size:12px; }
+.tasnafi-premium-footer .tasnafi-footer-payment-copy span,
+.tasnafi-premium-footer .tasnafi-footer-security { color:#AAB4C2; font-size:11px; }
+.tasnafi-premium-footer .footer-bottom {
+    position:relative; z-index:1;
+    border-top:0;
+    padding:18px 0 22px;
+    color:#AAB4C2;
+    text-align:left;
+}
+.tasnafi-premium-footer .tasnafi-footer-bottom-inner {
+    display:flex; justify-content:space-between; align-items:center; gap:20px;
+    border-top:1px solid rgba(255,255,255,.10);
+    padding-top:18px;
+}
+.tasnafi-premium-footer .tasnafi-footer-bottom-inner span { color:#AAB4C2; font-size:11px; }
+.tasnafi-premium-footer .tasnafi-footer-legal { display:flex; gap:20px; }
+.tasnafi-premium-footer .tasnafi-footer-legal a { color:#AAB4C2; text-decoration:none; }
+.tasnafi-premium-footer .tasnafi-footer-watermark {
+    position:relative;
+    z-index:0;
+    margin:-20px auto -105px;
+    width:min(100% - 48px, 1320px);
+    overflow:hidden;
+    color:rgba(40,55,91,.30);
+    font-size:clamp(150px, 26vw, 360px);
+    font-weight:950;
+    line-height:.82;
+    letter-spacing:-.09em;
+    text-align:center;
+    white-space:nowrap;
+    pointer-events:none;
+}
+@media (max-width: 900px) {
+    .tasnafi-premium-footer .tasnafi-footer-benefits-inner { grid-template-columns:repeat(2,minmax(0,1fr)); padding-top:28px; padding-bottom:28px; }
+    .tasnafi-premium-footer .footer-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .tasnafi-premium-footer .footer-brand { grid-column:1/-1; }
+}
+@media (max-width: 600px) {
+    .tasnafi-premium-footer .container,
+    .tasnafi-premium-footer .footer-grid,
+    .tasnafi-premium-footer .tasnafi-footer-trust-inner { width:calc(100% - 36px); }
+    .tasnafi-premium-footer .tasnafi-footer-benefits-inner { grid-template-columns:1fr 1fr; gap:20px 12px; min-height:0; }
+    .tasnafi-premium-footer .tasnafi-footer-benefit { gap:9px; align-items:flex-start; }
+    .tasnafi-premium-footer .tasnafi-benefit-icon { width:38px; height:38px; flex-basis:38px; font-size:17px; }
+    .tasnafi-premium-footer .tasnafi-footer-benefit strong { font-size:11px; }
+    .tasnafi-premium-footer .tasnafi-footer-benefit small { font-size:10px; }
+    .tasnafi-premium-footer .footer-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:26px 18px; padding-top:34px; }
+    .tasnafi-premium-footer .footer-brand,
+    .tasnafi-premium-footer .footer-signup { grid-column:1/-1; }
+    .tasnafi-premium-footer .tasnafi-footer-trust-inner { flex-direction:column; align-items:flex-start; gap:14px; padding:20px 0; }
+    .tasnafi-premium-footer .tasnafi-payment-methods { justify-content:flex-start; }
+    .tasnafi-premium-footer .tasnafi-footer-security { display:none; }
+    .tasnafi-premium-footer .tasnafi-footer-bottom-inner { flex-direction:column; align-items:flex-start; gap:10px; }
+    .tasnafi-premium-footer .tasnafi-footer-watermark { margin:-8px auto -35px; font-size:clamp(100px, 28vw, 170px); }
+}
