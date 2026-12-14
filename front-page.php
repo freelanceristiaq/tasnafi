@@ -14,6 +14,7 @@ $category_data = $cms['categories'];
 
 ?>
 <main id="primary" class="site-main tasnafi-home">
+  <?php $tasnafi_section_html=array(); ob_start(); ?>
   <section class="ts-source-hero" aria-label="<?php echo esc_attr($cms["hero_eyebrow"]); ?>">
     <div class="ts-source-hero-sticky">
       <div class="ts-source-hero-clip">
@@ -57,14 +58,17 @@ $category_data = $cms['categories'];
     </div>
   </section>
 
+  <?php $tasnafi_section_html['hero']=ob_get_clean(); ob_start(); ?>
   <div class="ts-ticker" aria-label="TASNAFI shopping benefits"><div class="ts-track" aria-hidden="true"><?php $ticker_items=array_filter(array_map('trim',preg_split('/\r\n|\r|\n/',$cms['ticker']))); for($i=0;$i<2;$i++): foreach($ticker_items as $item): ?><span><?php echo esc_html($item); ?></span><i></i><?php endforeach; endfor; ?></div></div>
 
+  <?php $tasnafi_section_html['ticker']=ob_get_clean(); ob_start(); ?>
   <section class="ts-story-intro ts-section-pad" id="tasnafi-story">
     <p class="ts-eyebrow ts-rise"><?php echo esc_html($cms["story_eyebrow"]); ?></p>
     <h2 class="ts-fill"><?php echo esc_html($cms["story_title"]); ?></h2>
     <p class="ts-story-lead ts-rise"><?php echo esc_html($cms["story_text"]); ?></p>
   </section>
 
+  <?php $tasnafi_section_html['story']=ob_get_clean(); ob_start(); ?>
   <section class="ts-categories ts-section-pad">
     <div class="ts-section-head ts-rise"><div><p class="ts-eyebrow">EXPLORE OUR COLLECTIONS</p><h2><?php echo esc_html($cms["category_heading"]); ?></h2></div><a class="ts-text-link" href="<?php echo esc_url($shop_url); ?>"><?php echo esc_html($cms["category_link_label"]); ?> <span>↗</span></a></div>
     <div class="ts-category-stack">
@@ -81,11 +85,13 @@ $category_data = $cms['categories'];
     </div>
   </section>
 
+  <?php $tasnafi_section_html['categories']=ob_get_clean(); ob_start(); ?>
   <section class="ts-promise ts-rise">
     <div class="ts-promise-copy"><p class="ts-eyebrow"><?php echo esc_html($cms["promise_eyebrow"]); ?></p><h2><?php echo esc_html($cms["promise_title"]); ?></h2><p><?php echo esc_html($cms["promise_text"]); ?></p><a class="ts-button ts-button-dark" href="<?php echo tasnafi_cms_url($cms["promise_url"], $story_url); ?>"><?php echo esc_html($cms["promise_button"]); ?> <span>↗</span></a></div>
     <div class="ts-promise-art" aria-hidden="true"><span class="ts-promise-orb"></span><span class="ts-promise-arch"></span><span class="ts-promise-stamp">MADE FOR<br><b>LITTLE LOVE</b></span></div>
   </section>
 
+  <?php $tasnafi_section_html['promise']=ob_get_clean(); ob_start(); ?>
   <section class="ts-favorites ts-section-pad">
     <div class="ts-section-head ts-rise"><div><p class="ts-eyebrow"><?php echo esc_html($cms["favorites_eyebrow"]); ?></p><h2><?php echo esc_html($cms["favorites_title"]); ?></h2></div><a class="ts-text-link" href="<?php echo esc_url($shop_url); ?>"><?php echo esc_html($cms["favorites_link"]); ?> <span>↗</span></a></div>
     <?php if (class_exists('WooCommerce')) : ?>
@@ -94,13 +100,16 @@ $category_data = $cms['categories'];
     <?php else : ?><p>Our products will be available here soon.</p><?php endif; ?>
   </section>
 
+  <?php $tasnafi_section_html['favorites']=ob_get_clean(); ob_start(); ?>
   <section class="ts-confidence ts-section-pad">
     <div class="ts-confidence-heading ts-rise"><p class="ts-eyebrow"><?php echo esc_html($cms["steps_eyebrow"]); ?></p><h2><?php echo wp_kses_post(nl2br(esc_html($cms["steps_title"]))); ?></h2></div>
     <div class="ts-confidence-steps"><?php foreach($cms["steps"] as $i=>$step): ?><article class="ts-rise"><span><?php echo esc_html(sprintf("%02d",$i+1)); ?></span><h3><?php echo esc_html($step["title"]); ?></h3><p><?php echo esc_html($step["copy"]); ?></p></article><?php endforeach; ?></div>
   </section>
 
+  <?php $tasnafi_section_html['confidence']=ob_get_clean(); ob_start(); ?>
   <section class="ts-marquee-panel"><div class="ts-marquee-track" aria-hidden="true"><span><?php echo esc_html($cms["marquee"]); ?></span><i>✦</i><span><?php echo esc_html($cms["marquee"]); ?></span><i>✦</i></div><div class="ts-marquee-bottom"><p><?php echo esc_html($cms["marquee_text"]); ?></p><a class="ts-button ts-button-light" href="<?php echo tasnafi_cms_url($cms["marquee_url"], $story_url); ?>"><?php echo esc_html($cms["marquee_button"]); ?> <span>↗</span></a></div></section>
 
+  <?php $tasnafi_section_html['marquee']=ob_get_clean(); ob_start(); ?>
   <?php if (!empty($cms['reviews_enabled'])) :
     $review_source = $cms['reviews_source'] ?? 'both';
     $manual_testimonials = ($review_source === 'woocommerce') ? array() : array_filter((array)($cms['testimonials'] ?? array()), function($item) { return !empty($item['quote']) && !empty($item['name']); });
@@ -112,6 +121,7 @@ $category_data = $cms['categories'];
       </div></section>
     <?php endif; endif; ?>
 
+  <?php $tasnafi_section_html['reviews']=ob_get_clean(); ob_start(); ?>
   <section class="ts-social ts-section-pad"><div class="ts-section-head ts-rise"><div><p class="ts-eyebrow"><?php echo esc_html($cms["social_eyebrow"]); ?></p><h2><?php echo esc_html($cms["social_title"]); ?></h2></div></div><?php $social_gallery = array_slice(array_filter(array_map('absint',(array)$cms['social_images'])),0,6); ?>
     <?php if ($social_gallery) : ?><div class="ts-social-gallery">
       <?php foreach ($social_gallery as $social_image_id) : ?>
@@ -120,6 +130,18 @@ $category_data = $cms['categories'];
     </div><?php endif; ?>
     <div class="ts-social-note"><span>♡</span><p><?php echo esc_html($cms["social_handle"]); ?> — <?php esc_html_e('Tag your little moments and share the joy with the TASNAFI community.','tasnafi'); ?></p><?php if($cms["social_url"]): ?><a class="ts-text-link" href="<?php echo esc_url($cms["social_url"]); ?>" target="_blank" rel="noopener"><?php esc_html_e('Follow us','tasnafi'); ?> ↗</a><?php endif; ?></div></section>
 
+  <?php $tasnafi_section_html['social']=ob_get_clean(); ob_start(); ?>
   <section class="ts-newsletter ts-section-pad"><p class="ts-eyebrow"><?php echo esc_html($cms["newsletter_eyebrow"]); ?></p><h2><?php echo wp_kses_post(nl2br(esc_html($cms["newsletter_title"]))); ?></h2><p><?php echo esc_html($cms["newsletter_text"]); ?></p><a class="ts-button ts-button-dark" href="<?php echo esc_url($cms["newsletter_url"]); ?>"><?php echo esc_html($cms["newsletter_button"]); ?> <span>↓</span></a></section>
+  <?php
+    $tasnafi_section_html['newsletter']=ob_get_clean();
+    $section_order=(array)($cms['section_order']??array_keys($tasnafi_section_html));
+    $section_visibility=(array)($cms['section_visibility']??array());
+    foreach($section_order as $section_key) {
+      if(!array_key_exists($section_key,$tasnafi_section_html)) continue;
+      if(isset($section_visibility[$section_key]) && empty($section_visibility[$section_key])) continue;
+      if($section_key==='reviews' && empty($cms['reviews_enabled'])) continue;
+      echo $tasnafi_section_html[$section_key];
+    }
+  ?>
 </main>
 <?php get_footer(); ?>
