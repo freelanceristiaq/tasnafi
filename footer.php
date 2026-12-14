@@ -22,7 +22,7 @@
       ?>
       <?php if($tasnafi_has_social_links): ?><nav class="tasnafi-footer-social" aria-label="<?php esc_attr_e('Social media links','tasnafi'); ?>">
         <?php foreach($tasnafi_social_glyphs as $network=>$glyph): if(empty($tasnafi_social_links[$network]['enabled']) || empty($tasnafi_social_links[$network]['url'])) continue; ?>
-          <a class="tasnafi-social-icon tasnafi-social-<?php echo esc_attr($network); ?>" href="<?php echo esc_url($tasnafi_social_links[$network]['url']); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr($tasnafi_social_labels[$network]); ?>"><span aria-hidden="true"><?php echo esc_html($glyph); ?></span></a>
+          <a class="tasnafi-social-icon tasnafi-social-<?php echo esc_attr($network); ?>" href="<?php echo esc_url($tasnafi_social_links[$network]['url']); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr($tasnafi_social_labels[$network]); ?>"><?php echo tasnafi_social_icon_svg($network); ?></a>
         <?php endforeach; ?>
       </nav><?php endif; ?>
     </div>
