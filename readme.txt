@@ -1,5 +1,5 @@
 TASNAFI Complete WordPress Theme
-Version: 1.5.2
+Version: 1.5.3
 
 INSTALLATION
 1. In WordPress, go to Appearance > Themes > Add New > Upload Theme.
@@ -88,3 +88,19 @@ PHASE 2 — HOMEPAGE CMS DASHBOARD (1.4.0)
 * Product stock messaging now distinguishes backorders from ordinary in-stock products.
 * Product title, pricing, sale pricing, images, gallery, attributes, SKU, ratings, reviews and related products continue to use native WooCommerce product data.
 * No fabricated ratings, review counts, product claims or delivery promises are added by the theme.
+
+
+/* TASNAFI v1.5.3: align topbar with the full-width header container */
+.tasnafi-topbar-inner.container{width:min(1328px,calc(100% - 64px));}
+.tasnafi-market-form{gap:9px;}
+.tasnafi-market-flag{display:inline-flex;width:18px;height:12px;flex:0 0 18px;overflow:hidden;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.22);}
+.tasnafi-market-flag svg{display:block;width:100%;height:100%;}
+.tasnafi-market-form select{max-width:190px;}
+.tasnafi-premium-footer .tasnafi-footer-social .tasnafi-social-icon svg{display:block;width:17px;height:17px;fill:currentColor;}
+.tasnafi-premium-footer .tasnafi-footer-social .tasnafi-social-icon{font-size:0;}
+@media(max-width:650px){
+ .tasnafi-topbar-inner.container{width:calc(100% - 32px);}
+ .tasnafi-market-form{gap:6px;}
+ .tasnafi-market-flag{width:16px;height:11px;flex-basis:16px;}
+ .tasnafi-market-form select{max-width:142px;}
+}
