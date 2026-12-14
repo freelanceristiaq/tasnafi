@@ -10265,3 +10265,151 @@ body.woocommerce-checkout .wc-block-checkout .tasnafi-checkout-proxy-ready .wc-b
 .tasnafi-market-form select option{color:#0B1320;background:#fff}
 .tasnafi-market-form button{font-size:10px}
 @media(max-width:650px){.tasnafi-topbar-inner{min-height:34px;gap:8px}.tasnafi-shipping-announcement{font-size:9px;line-height:1.25;max-width:58%}.tasnafi-market-form{gap:4px}.tasnafi-market-globe{display:none}.tasnafi-market-form select{font-size:9px;max-width:145px;padding-right:15px!important}}
+
+
+/* =========================================================
+   TASNAFI v1.5.4 — topbar alignment, visible country flags,
+   and premium footer social interaction.
+========================================================= */
+/* Match the announcement bar content width to the wide header layout. */
+.tasnafi-topbar-inner.container {
+    width: min(1392px, calc(100% - 64px));
+    max-width: 1392px;
+    margin-inline: auto;
+    padding-inline: 0;
+}
+
+/* Crisp, consistently sized inline country flags. */
+.tasnafi-market-form {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 9px;
+    flex: 0 0 auto;
+    min-width: 0;
+}
+.tasnafi-market-flag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 16px;
+    flex: 0 0 22px;
+    overflow: hidden;
+    border-radius: 2px;
+    background: rgba(255,255,255,.12);
+    box-shadow: 0 0 0 1px rgba(255,255,255,.22);
+    line-height: 0;
+}
+.tasnafi-market-flag svg {
+    display: block !important;
+    width: 22px !important;
+    height: 16px !important;
+    max-width: none !important;
+    min-width: 22px;
+    vertical-align: middle;
+}
+.tasnafi-market-form select {
+    max-width: 190px;
+    min-width: 0;
+}
+
+/* Premium social buttons: restrained, consistent and smooth. */
+.tasnafi-footer-social {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+.tasnafi-footer-social .tasnafi-social-icon {
+    position: relative;
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 42px;
+    border: 1px solid rgba(11,19,32,.10);
+    border-radius: 50%;
+    background: #fff;
+    color: #172131;
+    text-decoration: none;
+    box-shadow: 0 2px 7px rgba(11,19,32,.045);
+    transform: translateY(0) scale(1);
+    transition: color .28s cubic-bezier(.2,.75,.25,1),
+                background-color .28s cubic-bezier(.2,.75,.25,1),
+                border-color .28s cubic-bezier(.2,.75,.25,1),
+                box-shadow .32s cubic-bezier(.2,.75,.25,1),
+                transform .32s cubic-bezier(.2,.75,.25,1);
+    -webkit-tap-highlight-color: transparent;
+}
+.tasnafi-footer-social .tasnafi-social-icon svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+    overflow: visible;
+    transition: transform .32s cubic-bezier(.2,.75,.25,1);
+}
+.tasnafi-footer-social .tasnafi-social-instagram svg {
+    fill: none;
+}
+.tasnafi-footer-social .tasnafi-social-icon:hover,
+.tasnafi-footer-social .tasnafi-social-icon:focus-visible {
+    color: #fff;
+    background: var(--orange, #FF5A00);
+    border-color: var(--orange, #FF5A00);
+    box-shadow: 0 8px 18px rgba(255,90,0,.22);
+    transform: translateY(-4px) scale(1.045);
+    outline: none;
+}
+.tasnafi-footer-social .tasnafi-social-icon:hover svg,
+.tasnafi-footer-social .tasnafi-social-icon:focus-visible svg {
+    transform: scale(1.06);
+}
+.tasnafi-footer-social .tasnafi-social-icon:focus-visible {
+    outline: 3px solid rgba(255,90,0,.22);
+    outline-offset: 3px;
+}
+@media (hover: none) {
+    .tasnafi-footer-social .tasnafi-social-icon:hover {
+        transform: none;
+        box-shadow: 0 2px 7px rgba(11,19,32,.045);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .tasnafi-footer-social .tasnafi-social-icon,
+    .tasnafi-footer-social .tasnafi-social-icon svg {
+        transition: none;
+    }
+}
+@media (max-width: 850px) {
+    .tasnafi-topbar-inner.container {
+        width: min(100% - 36px, 700px);
+    }
+}
+@media (max-width: 650px) {
+    .tasnafi-topbar-inner.container {
+        width: calc(100% - 32px);
+    }
+    .tasnafi-market-flag {
+        width: 19px;
+        height: 14px;
+        flex-basis: 19px;
+    }
+    .tasnafi-market-flag svg {
+        width: 19px !important;
+        height: 14px !important;
+        min-width: 19px;
+    }
+    .tasnafi-market-form select {
+        max-width: 145px;
+    }
+    .tasnafi-footer-social { gap: 10px; }
+    .tasnafi-footer-social .tasnafi-social-icon {
+        width: 40px;
+        height: 40px;
+        flex-basis: 40px;
+    }
+}
