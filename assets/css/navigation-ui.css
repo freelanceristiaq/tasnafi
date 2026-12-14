@@ -831,3 +831,66 @@ body.menu-open { overflow: hidden; }
         margin: -34px auto -48px !important;
     }
 }
+
+
+/* TASNAFI footer reference match v3: one continuous navy surface, no extra panels or rules */
+.tasnafi-premium-footer,
+.tasnafi-premium-footer .tasnafi-footer-benefits,
+.tasnafi-premium-footer .footer-grid,
+.tasnafi-premium-footer .tasnafi-footer-trust,
+.tasnafi-premium-footer .footer-bottom,
+.tasnafi-premium-footer .tasnafi-footer-bottom-inner {
+    background: #0B1422 !important;
+    background-color: #0B1422 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Remove all decorative separator lines inside the footer. */
+.tasnafi-premium-footer .tasnafi-footer-benefits,
+.tasnafi-premium-footer .tasnafi-footer-trust,
+.tasnafi-premium-footer .footer-bottom,
+.tasnafi-premium-footer .tasnafi-footer-bottom-inner,
+.tasnafi-premium-footer .footer-grid {
+    border-top: 0 !important;
+    border-right: 0 !important;
+    border-bottom: 0 !important;
+    border-left: 0 !important;
+}
+
+/* Keep the watermark behind the lower footer edge, not behind the link columns. */
+.tasnafi-premium-footer {
+    position: relative !important;
+    overflow: hidden !important;
+    isolation: isolate;
+}
+.tasnafi-premium-footer .footer-grid,
+.tasnafi-premium-footer .tasnafi-footer-benefits,
+.tasnafi-premium-footer .tasnafi-footer-trust,
+.tasnafi-premium-footer .footer-bottom {
+    position: relative;
+    z-index: 2;
+}
+.tasnafi-premium-footer .tasnafi-footer-watermark {
+    position: absolute !important;
+    z-index: 1 !important;
+    left: 50% !important;
+    bottom: -118px !important;
+    transform: translateX(-50%) !important;
+    width: 100% !important;
+    margin: 0 !important;
+    line-height: .72 !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    pointer-events: none !important;
+    color: rgba(40, 55, 91, .30) !important;
+}
+.tasnafi-premium-footer .tasnafi-footer-bottom-inner {
+    padding-bottom: 18px !important;
+}
+@media (max-width: 600px) {
+    .tasnafi-premium-footer .tasnafi-footer-watermark {
+        bottom: -48px !important;
+        font-size: clamp(100px, 28vw, 170px) !important;
+    }
+}
