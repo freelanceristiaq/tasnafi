@@ -303,7 +303,7 @@ body.menu-open { overflow: hidden; }
     gap: clamp(18px, 2vw, 34px);
 }
 .site-header.tasnafi-premium-header .site-branding .custom-logo {
-    max-height: 100px;
+    max-height: 80px;
 }
 .site-header.tasnafi-premium-header .primary-navigation ul {
     gap: clamp(16px, 2.15vw, 34px);
