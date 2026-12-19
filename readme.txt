@@ -104,3 +104,13 @@ PHASE 2 — HOMEPAGE CMS DASHBOARD (1.4.0)
  .tasnafi-market-flag{width:16px;height:11px;flex-basis:16px;}
  .tasnafi-market-form select{max-width:142px;}
 }
+
+
+PHASE 1 — CORE BRAND PAGES (v1.6.0)
+- Adds dedicated Our Story, FAQ and Contact pages with responsive styling consistent with the existing TASNAFI palette.
+- Creates the three pages automatically on an administrator's next wp-admin visit if they do not already exist. Existing pages and content are preserved.
+- Contact form uses WordPress nonce validation and sends enquiries to the WordPress Administration Email (Settings > General). Configure reliable SMTP delivery before launch.
+- FAQ content is general store guidance. Shipping, returns, payment, taxes, privacy and legal details must be completed and verified by the store owner before launch.
+- Adds Our Story, FAQs and Contact to the fallback primary navigation and adds FAQ to the footer support links.
+- Does not modify the approved homepage layout or country homepage routing.
+\n= 1.7.0 =\n* Added WordPress Dashboard CMS for Our Story, FAQ and Contact pages.\n* Added FAQ custom post type and FAQ categories.\n* Added editable contact form recipient and message settings.\n* Preserved existing TASNAFI homepage and country routing.\n
