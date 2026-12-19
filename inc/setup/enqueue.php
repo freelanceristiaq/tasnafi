@@ -83,8 +83,12 @@ function tasnafi_assets() {
         }
     }
 
-    // Reference redesign styles are isolated to the homepage only.
-    if (is_front_page()) {
+    // Reference redesign styles are required on the global homepage and on
+    // the custom country homepage routes, which render front-page.php but
+    // are not necessarily considered is_front_page() by the main query.
+    $tasnafi_is_country_home = function_exists('tasnafi_country_current')
+        && (bool) tasnafi_country_current();
+    if (is_front_page() || $tasnafi_is_country_home) {
         $tasnafi_home_css = get_template_directory() . '/assets/css/homepage-reference.css';
         if (file_exists($tasnafi_home_css)) {
             wp_enqueue_style('tasnafi-homepage-reference', get_template_directory_uri() . '/assets/css/homepage-reference.css', array('tasnafi-main'), (string) filemtime($tasnafi_home_css));
