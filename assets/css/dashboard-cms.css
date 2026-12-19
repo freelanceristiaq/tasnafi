@@ -1,0 +1,35 @@
+
+/* TASNAFI Dashboard CMS core pages */
+.tasnafi-core-page{padding:64px 0 88px;background:#fff}
+.tasnafi-core-container{max-width:980px}
+.tasnafi-core-heading{max-width:760px;margin:0 auto 42px;text-align:center}
+.tasnafi-core-heading h1{font-family:var(--font-head);font-size:clamp(34px,5vw,54px);line-height:1.12;letter-spacing:-1.5px;margin:0 0 18px;color:var(--ink)}
+.tasnafi-page-intro{color:var(--muted);font-size:16px;line-height:1.85}
+.tasnafi-page-intro>*:last-child{margin-bottom:0}
+.tasnafi-core-eyebrow{display:inline-block;color:var(--orange);font-size:11px;font-weight:800;letter-spacing:.14em;margin-bottom:12px}
+.tasnafi-faq-group{margin:38px 0}
+.tasnafi-faq-group h2,.tasnafi-contact-copy h2{font-family:var(--font-head);font-size:clamp(24px,3vw,34px);line-height:1.2;letter-spacing:-.7px;margin:0 0 18px;color:var(--ink)}
+.tasnafi-faq-item{border:1px solid var(--line);border-radius:12px;background:#fff;margin:0 0 12px;padding:0 20px}
+.tasnafi-faq-item summary{cursor:pointer;list-style:none;padding:19px 34px 19px 0;font-weight:700;font-size:15px;position:relative}
+.tasnafi-faq-item summary::-webkit-details-marker{display:none}
+.tasnafi-faq-item summary:after{content:"+";position:absolute;right:2px;top:14px;color:var(--orange);font-size:24px;font-weight:500}
+.tasnafi-faq-item[open] summary:after{content:"−"}
+.tasnafi-faq-answer{color:var(--muted);padding:0 0 18px;line-height:1.8}
+.tasnafi-faq-answer>*:last-child{margin-bottom:0}
+.tasnafi-empty-note{padding:24px;background:var(--cream);border-radius:12px;text-align:center;color:var(--muted)}
+.tasnafi-contact-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:52px;align-items:start}
+.tasnafi-contact-copy{padding:28px 0}
+.tasnafi-contact-copy p{color:var(--muted);font-size:15px;line-height:1.85}
+.tasnafi-contact-form-wrap{padding:30px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 12px 38px rgba(11,19,32,.045)}
+.tasnafi-form-row{margin:0 0 17px}
+.tasnafi-form-row label{display:block;font-size:12px;font-weight:700;margin:0 0 7px;color:var(--ink)}
+.tasnafi-form-row input,.tasnafi-form-row textarea{width:100%;border:1px solid #dfe2e6;border-radius:8px;padding:12px 13px;font:inherit;color:var(--ink);background:#fff;outline:none}
+.tasnafi-form-row input:focus,.tasnafi-form-row textarea:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,90,0,.1)}
+.tasnafi-form-row textarea{resize:vertical;min-height:130px}
+.tasnafi-contact-submit{border:0;border-radius:999px;background:var(--orange);color:#fff;padding:13px 24px;font:inherit;font-weight:700;cursor:pointer}
+.tasnafi-contact-submit:hover{filter:brightness(.95)}
+.tasnafi-form-notice{padding:13px 16px;border-radius:8px;margin:0 0 18px;font-weight:600}
+.tasnafi-form-notice.is-success{background:#eaf6ed;color:#176b31}
+.tasnafi-form-notice.is-error{background:#fff0ed;color:#a52b18}
+.tasnafi-honeypot{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+@media(max-width:720px){.tasnafi-core-page{padding:42px 0 62px}.tasnafi-contact-layout{grid-template-columns:1fr;gap:18px}.tasnafi-contact-copy{padding:0}.tasnafi-contact-form-wrap{padding:20px}.tasnafi-faq-item{padding:0 15px}}
