@@ -482,3 +482,19 @@
   .tn-story-cta h2 { font-size: 43px; }
   .tn-cta-tagline { margin-top: 65px; }
 }
+
+
+.tn-story-intro,
+.tn-values {
+    width: min(1400px, calc(100% - 128px));
+    margin-inline: auto;
+}
+
+.tn-story-hero-inner {
+    width: min(1400px, calc(100% - 128px));
+    margin-inline: auto;
+}
+
+.tn-section-heading h2 {
+    max-width: 1150px;
+}
