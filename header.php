@@ -10,7 +10,7 @@
 <?php if (!empty($tasnafi_cms['header_announcement_enabled'])) : ?>
 <div class="tasnafi-topbar"><div class="container tasnafi-topbar-inner">
   <p class="tasnafi-shipping-announcement"><?php echo esc_html($tasnafi_cms['header_announcement_text'] ?? 'Free shipping on orders over $75'); ?></p>
-  <?php if (class_exists('TASNAFI_Global_Commerce')) : $tgc=TASNAFI_Global_Commerce::instance(); $tgc_settings=$tgc->settings(); $tgc_markets=$tgc_settings['markets'] ?? array(); $tgc_current=$tgc->current_market(); $tgc_flags=array('us'=>'🇺🇸','uk'=>'🇬🇧','ca'=>'🇨🇦','au'=>'🇦🇺'); ?>
+  <?php if (class_exists('TASNAFI_Global_Commerce')) : $tgc=TASNAFI_Global_Commerce::instance(); $tgc_settings=$tgc->settings(); $tgc_markets=$tgc_settings['markets'] ?? array(); $tgc_current=(function_exists('tasnafi_country_current') && tasnafi_country_current()) ? tasnafi_country_current() : $tgc->current_market(); $tgc_flags=array('us'=>'🇺🇸','uk'=>'🇬🇧','ca'=>'🇨🇦','au'=>'🇦🇺'); ?>
   <form class="tasnafi-market-form" method="post" action="">
     <label class="screen-reader-text" for="tasnafi-market-select">Country and currency</label>
     <span class="tasnafi-market-flag" aria-hidden="true"><?php echo tasnafi_country_flag_svg($tgc_current); ?></span>
