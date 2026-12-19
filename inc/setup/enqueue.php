@@ -191,3 +191,33 @@ function tasnafi_dashboard_cms_assets() {
     }
 }
 add_action('wp_enqueue_scripts', 'tasnafi_dashboard_cms_assets', 70);
+
+
+
+/**
+ * TASNAFI Content Pages CSS
+ * Our Story and FAQ pages
+ */
+function tasnafi_content_pages_assets() {
+
+    if (is_page(array(
+        'our-story',
+        'our-success-story',
+        'faq'
+    ))) {
+
+        $css_path = get_template_directory() . '/assets/css/content-pages.css';
+
+        if (file_exists($css_path)) {
+
+            wp_enqueue_style(
+                'tasnafi-content-pages',
+                get_template_directory_uri() . '/assets/css/content-pages.css',
+                array('tasnafi-main'),
+                filemtime($css_path)
+            );
+
+        }
+    }
+}
+add_action('wp_enqueue_scripts', 'tasnafi_content_pages_assets', 30);
