@@ -335,66 +335,101 @@ body:has(.tn-story) .wp-block-post-content {
 
 
 /* =========================================================
-   TASNAFI — SUCCESS STORY PAGE TITLE WIDTH FIX
+   TASNAFI — ACTUAL SUCCESS STORY PAGE WIDTH FIX
+   Targets: tasnafi-core-page
    ========================================================= */
 
-/* Match page title container with story content */
+/* Main page container */
+#primary.tasnafi-editorial-page.tasnafi-core-page
+.tasnafi-core-container {
+    width: min(1120px, calc(100% - 48px)) !important;
+    max-width: 1120px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
 
-body:has(.tn-story) .entry-header,
-body:has(.tn-story) .page-header,
-body:has(.tn-story) .entry-title-wrap {
-    width: min(1400px, calc(100% - 128px)) !important;
-    max-width: 1400px !important;
-    margin: 0 auto !important;
+/* Page heading wrapper */
+#primary.tasnafi-editorial-page.tasnafi-core-page
+.tasnafi-core-heading {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 0 30px !important;
     padding: 55px 0 25px !important;
     text-align: center !important;
 }
 
-/* Heading itself */
-
-body:has(.tn-story) .entry-title,
-body:has(.tn-story) .page-title,
-body:has(.tn-story) .entry-header h1 {
-    width: 100% !important;
-    max-width: none !important;
-    margin: 0 auto !important;
-    padding: 0 !important;
-    text-align: center !important;
-    font-size: clamp(36px, 4vw, 52px) !important;
-    line-height: 1.12 !important;
-    letter-spacing: -0.055em !important;
-    font-weight: 800 !important;
+/* Page eyebrow */
+#primary.tasnafi-editorial-page.tasnafi-core-page
+.tasnafi-core-heading .tasnafi-core-eyebrow {
+    display: block;
+    text-align: center;
 }
 
-/* Keep hero and page heading aligned */
+/* Our Success Story title */
+#primary.tasnafi-editorial-page.tasnafi-core-page
+.tasnafi-core-heading h1 {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    text-align: center !important;
+    font-size: clamp(38px, 4vw, 52px) !important;
+    line-height: 1.12 !important;
+    letter-spacing: -0.055em !important;
+}
 
-body:has(.tn-story) .tn-story-hero-inner {
-    width: min(1400px, calc(100% - 128px)) !important;
-    max-width: 1400px !important;
+/* Story article */
+#primary.tasnafi-editorial-page.tasnafi-core-page
+.tasnafi-story-editor-content {
+    display: block;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+}
+
+/* Hero inner — same width as page heading */
+#primary.tasnafi-editorial-page.tasnafi-core-page
+.tn-story-hero-inner {
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
 }
 
 /* Tablet */
+@media (max-width: 767px) {
 
-@media (max-width: 1024px) {
-    body:has(.tn-story) .entry-header,
-    body:has(.tn-story) .page-header,
-    body:has(.tn-story) .entry-title-wrap {
-        width: calc(100% - 64px) !important;
+    #primary.tasnafi-editorial-page.tasnafi-core-page
+    .tasnafi-core-container {
+        width: calc(100% - 36px) !important;
+    }
+
+    #primary.tasnafi-editorial-page.tasnafi-core-page
+    .tasnafi-core-heading {
+        padding-top: 38px !important;
+        padding-bottom: 20px !important;
+    }
+
+    #primary.tasnafi-editorial-page.tasnafi-core-page
+    .tasnafi-core-heading h1 {
+        font-size: 36px !important;
     }
 }
 
-/* Mobile */
+/* Small mobile */
+@media (max-width: 480px) {
 
-@media (max-width: 767px) {
-    body:has(.tn-story) .entry-header,
-    body:has(.tn-story) .page-header,
-    body:has(.tn-story) .entry-title-wrap {
-        width: calc(100% - 40px) !important;
-        padding: 40px 0 20px !important;
+    #primary.tasnafi-editorial-page.tasnafi-core-page
+    .tasnafi-core-container {
+        width: calc(100% - 32px) !important;
     }
 
-    body:has(.tn-story) .entry-title,
-    body:has(.tn-story) .page-title {
-        font-size: 34px !important;
+    #primary.tasnafi-editorial-page.tasnafi-core-page
+    .tasnafi-core-heading h1 {
+        font-size: 32px !important;
     }
 }
