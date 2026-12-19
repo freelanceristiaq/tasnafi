@@ -180,3 +180,14 @@ function tasnafi_navigation_ui_assets() {
     }
 }
 add_action('wp_enqueue_scripts', 'tasnafi_navigation_ui_assets', 60);
+
+
+/** Dashboard-managed Our Story, FAQ and Contact page presentation. */
+function tasnafi_dashboard_cms_assets() {
+    if (!is_page()) { return; }
+    $path = get_template_directory() . '/assets/css/dashboard-cms.css';
+    if (file_exists($path)) {
+        wp_enqueue_style('tasnafi-dashboard-cms', get_template_directory_uri() . '/assets/css/dashboard-cms.css', array('tasnafi-main'), (string) filemtime($path));
+    }
+}
+add_action('wp_enqueue_scripts', 'tasnafi_dashboard_cms_assets', 70);
