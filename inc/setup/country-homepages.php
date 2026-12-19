@@ -58,6 +58,17 @@ function tasnafi_country_register_routes() {
 }
 add_action('init','tasnafi_country_register_routes');
 add_filter('query_vars',function($vars){$vars[]='tasnafi_country';return $vars;});
+
+/** Ensure custom country routes receive the same homepage body class used by homepage-reference.css. */
+function tasnafi_country_home_body_classes($classes) {
+    if (tasnafi_country_current()) {
+        if (!in_array('home', $classes, true)) { $classes[] = 'home'; }
+        if (!in_array('tasnafi-country-home', $classes, true)) { $classes[] = 'tasnafi-country-home'; }
+        $classes[] = 'tasnafi-market-' . sanitize_html_class(tasnafi_country_current());
+    }
+    return $classes;
+}
+add_filter('body_class', 'tasnafi_country_home_body_classes', 20);
 add_filter('template_include',function($template){
     $country=tasnafi_country_current();
     if($country){$options=tasnafi_country_options();if(empty($options[$country]['enabled']))return get_404_template();return get_template_directory().'/front-page.php';}
