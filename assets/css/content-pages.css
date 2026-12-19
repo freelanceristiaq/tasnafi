@@ -1,393 +1,841 @@
-
 /* =========================================================
    TASNAFI — OUR SUCCESS STORY
-   FINAL LAYOUT CORRECTION
+   Premium Editorial Layout
+   File: assets/css/content-pages.css
+   Scope: Our Success Story page only
    ========================================================= */
 
-/* 01. Remove WordPress parent width restriction */
+/* ---------- 01. Page width and reset ---------- */
 
-body:has(.tn-story) .site-main,
-body:has(.tn-story) main,
-body:has(.tn-story) .site-content,
-body:has(.tn-story) .content-area,
-body:has(.tn-story) article,
-body:has(.tn-story) .entry-content,
-body:has(.tn-story) .wp-block-post-content {
-    width: 100% !important;
-    max-width: none !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-}
-
-/* 02. Story page full width */
-
-.tn-story {
-    display: block;
-    width: 100% !important;
-    max-width: none !important;
-    margin: 0 auto !important;
-    overflow: clip;
-}
-
-/* 03. Main content width */
-
-.tn-story-hero-inner,
-.tn-story-intro,
-.tn-story-section-inner,
-.tn-values,
-.tn-story-promise-inner,
-.tn-story-cta-inner {
-    width: min(1400px, calc(100% - 128px)) !important;
-    max-width: 1400px !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-}
-
-/* 04. Hero layout */
-
-.tn-story-hero {
-    width: 100%;
-    min-height: 620px;
-    padding: 85px 0;
-    background: #FFF8F2;
-}
-
-.tn-story-hero-inner {
-    display: grid !important;
-    grid-template-columns: 0.9fr 1.1fr;
-    align-items: center;
-    gap: 70px;
-}
-
-.tn-story-hero-content {
-    max-width: 620px;
-}
-
-.tn-story-hero h1 {
-    font-size: clamp(58px, 6vw, 88px);
-    line-height: 0.98;
-    letter-spacing: -0.075em;
-}
-
-.tn-story-hero-image img {
-    width: 100%;
-    height: 540px;
-    object-fit: cover;
-    border-radius: 28px;
-}
-
-/* 05. Intro section */
-
-.tn-story-intro {
-    padding-top: 125px;
-    padding-bottom: 120px;
-    text-align: center;
-}
-
-.tn-story-intro h2 {
-    max-width: 1150px;
-    margin: 0 auto 25px;
-    font-size: clamp(48px, 5.5vw, 76px);
-    line-height: 1.05;
-}
-
-.tn-story-intro .tn-story-lead {
-    max-width: 680px;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-/* 06. Purpose and story sections */
-
-.tn-story-section {
-    padding: 100px 0;
-}
-
-.tn-story-section-inner {
-    display: grid !important;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: 90px;
-}
-
-.tn-story-section-content {
-    max-width: 620px;
-}
-
-.tn-story-section-image img {
-    width: 100%;
-    height: 480px;
-    object-fit: cover;
-}
-
-/* 07. Values — desktop 2 column */
-
-.tn-values {
-    padding-top: 100px;
-    padding-bottom: 120px;
-}
-
-.tn-values-grid {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-}
-
-.tn-value-card {
-    min-height: 230px;
-    padding: 38px;
-    border: 1px solid #F0DED0;
-    border-radius: 22px;
-    background: #FFFFFF;
-}
-
-.tn-value-card h3 {
-    font-size: 23px;
-    line-height: 1.25;
-}
-
-.tn-value-card p {
-    max-width: 440px;
-    font-size: 14px;
-    line-height: 1.85;
-}
-
-/* 08. Promise section */
-
-.tn-story-promise {
-    width: 100%;
-    padding: 110px 0;
-    background: #0B1320;
-}
-
-.tn-story-promise-inner {
-    display: grid !important;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: 80px;
-}
-
-.tn-story-promise-image img {
-    width: 100%;
-    height: 470px;
-    object-fit: cover;
-}
-
-/* 09. Final CTA */
-
-.tn-story-cta {
-    width: min(1400px, calc(100% - 80px));
-    max-width: 1400px;
-    margin: 80px auto !important;
-    padding: 110px 50px;
-    border-radius: 28px;
-    background: #FFF1E8;
-    text-align: center;
-}
-
-.tn-story-cta h2 {
-    max-width: 900px;
-    margin: 0 auto 25px;
-    font-size: clamp(46px, 5vw, 70px);
-    line-height: 1.08;
-}
-
-/* 10. Tablet */
-
-@media (max-width: 1024px) {
-
-    .tn-story-hero-inner,
-    .tn-story-intro,
-    .tn-story-section-inner,
-    .tn-values,
-    .tn-story-promise-inner {
-        width: calc(100% - 64px) !important;
-    }
-
-    .tn-story-hero-inner {
-        gap: 35px;
-    }
-
-    .tn-story-section-inner,
-    .tn-story-promise-inner {
-        gap: 40px;
-    }
-
-    .tn-story-hero-image img {
-        height: 420px;
-    }
-
-}
-
-/* 11. Mobile */
-
-@media (max-width: 767px) {
-
-    .tn-story-hero-inner,
-    .tn-story-intro,
-    .tn-story-section-inner,
-    .tn-values,
-    .tn-story-promise-inner {
-        width: calc(100% - 40px) !important;
-    }
-
-    .tn-story-hero {
-        min-height: auto;
-        padding: 65px 0;
-    }
-
-    .tn-story-hero-inner,
-    .tn-story-section-inner,
-    .tn-story-promise-inner {
-        grid-template-columns: 1fr !important;
-        gap: 35px;
-    }
-
-    .tn-story-hero h1 {
-        font-size: clamp(44px, 11vw, 60px);
-    }
-
-    .tn-story-hero-image img {
-        height: 340px;
-    }
-
-    .tn-story-intro {
-        padding-top: 80px;
-        padding-bottom: 75px;
-    }
-
-    .tn-story-intro h2 {
-        font-size: 42px;
-    }
-
-    .tn-story-section {
-        padding: 70px 0;
-    }
-
-    .tn-story-section-image img,
-    .tn-story-promise-image img {
-        height: 320px;
-    }
-
-    .tn-values {
-        padding-top: 75px;
-        padding-bottom: 75px;
-    }
-
-    .tn-values-grid {
-        grid-template-columns: 1fr !important;
-        gap: 14px;
-    }
-
-    .tn-value-card {
-        min-height: auto;
-        padding: 28px;
-    }
-
-    .tn-story-promise {
-        padding: 75px 0;
-    }
-
-    .tn-story-cta {
-        width: calc(100% - 32px);
-        margin: 45px auto !important;
-        padding: 75px 20px;
-        border-radius: 20px;
-    }
-
-    .tn-story-cta h2 {
-        font-size: 40px;
-    }
-
-}
-
-/* 12. Small mobile */
-
-@media (max-width: 480px) {
-
-    .tn-story-hero-inner,
-    .tn-story-intro,
-    .tn-story-section-inner,
-    .tn-values,
-    .tn-story-promise-inner {
-        width: calc(100% - 32px) !important;
-    }
-
-    .tn-story-hero-image img {
-        height: 280px;
-    }
-
-    .tn-story-intro h2 {
-        font-size: 36px;
-    }
-
-    .tn-story-section-content h2,
-    .tn-story-promise h2 {
-        font-size: 36px;
-    }
-
-    .tn-story-cta h2 {
-        font-size: 34px;
-    }
-
-}
-
-
-
-/* =========================================================
-   TASNAFI — HEADER & SUCCESS STORY WIDTH ALIGNMENT
-   ========================================================= */
-
-/* Match editorial page container with premium header */
-
-#primary.tasnafi-editorial-page.tasnafi-core-page
-.tasnafi-core-container {
+#primary.tasnafi-editorial-page.tasnafi-core-page .tasnafi-core-container {
     width: min(1440px, calc(100% - 64px)) !important;
     max-width: 1440px !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-    padding-left: 0 !important;
-    padding-right: 0 !important;
+    margin-inline: auto !important;
+    padding-inline: 0 !important;
 }
 
-/* Page title */
-
-#primary.tasnafi-editorial-page.tasnafi-core-page
-.tasnafi-core-heading {
+#primary.tasnafi-editorial-page.tasnafi-core-page .tasnafi-core-heading {
     width: 100% !important;
     max-width: none !important;
-    margin: 0 0 30px !important;
-    padding: 55px 0 25px !important;
+    margin: 0 0 34px !important;
+    padding: 54px 0 0 !important;
     text-align: center !important;
 }
 
-/* Hero section */
+#primary.tasnafi-editorial-page.tasnafi-core-page .tasnafi-core-heading .tasnafi-core-eyebrow {
+    display: block;
+    margin: 0 0 12px;
+    color: #C85A22;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .18em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
 
-#primary.tasnafi-editorial-page.tasnafi-core-page
-.tn-story-hero {
+#primary.tasnafi-editorial-page.tasnafi-core-page .tasnafi-core-heading h1 {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    color: #101B2A;
+    font-size: clamp(38px, 4.2vw, 58px) !important;
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -.055em;
+    text-align: center !important;
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tasnafi-story-editor-content {
+    display: block;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-story,
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-story * {
+    box-sizing: border-box;
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-story {
+    --tn-ink: #101B2A;
+    --tn-copy: #626B76;
+    --tn-orange: #F15A24;
+    --tn-cream: #FFF7F0;
+    --tn-peach: #FFF0E7;
+    --tn-line: #EDE4DC;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    color: var(--tn-ink);
+    font-family: inherit;
+    overflow: clip;
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-story img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-story h1,
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-story h2,
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-story h3,
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-story p {
+    margin-top: 0;
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-story h1,
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-story h2,
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-story h3 {
+    color: var(--tn-ink);
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-story p {
+    color: var(--tn-copy);
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-eyebrow {
+    display: block;
+    margin: 0 0 18px;
+    color: var(--tn-orange);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .17em;
+    line-height: 1.5;
+    text-transform: uppercase;
+}
+
+/* ---------- 02. Hero ---------- */
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-story-hero {
+    position: relative;
+    width: 100%;
+    margin: 0;
+    padding: clamp(58px, 7vw, 104px) 0 28px;
+    background: var(--tn-cream);
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-story-hero-inner {
+    display: grid;
+    width: 100%;
+    max-width: none;
+    grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+    align-items: center;
+    gap: clamp(42px, 6vw, 92px);
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-story-hero-copy {
+    min-width: 0;
+    max-width: 590px;
+    padding: 12px 0;
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-story-hero-copy h1 {
+    margin: 0 0 26px;
+    color: var(--tn-ink);
+    font-size: clamp(58px, 7vw, 100px);
+    font-weight: 850;
+    line-height: .91;
+    letter-spacing: -.075em;
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-story-hero-copy h1 em {
+    color: var(--tn-orange);
+    font-style: italic;
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-story-hero-copy > p {
+    max-width: 430px;
+    margin: 0 0 26px;
+    color: var(--tn-copy);
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-button {
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 0 24px;
+    border: 1px solid var(--tn-orange);
+    border-radius: 999px;
+    background: var(--tn-orange);
+    color: #fff !important;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .045em;
+    text-decoration: none;
+    transition: transform .22s ease, background .22s ease, box-shadow .22s ease;
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-button:hover {
+    transform: translateY(-2px);
+    background: #D94B1B;
+    box-shadow: 0 10px 24px rgba(241, 90, 36, .18);
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-story-hero-visual {
+    position: relative;
+    min-width: 0;
+    padding-right: 34px;
+    padding-bottom: 30px;
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-story-hero-visual > img {
+    width: 100%;
+    height: clamp(360px, 39vw, 540px);
+    border-radius: 4px;
+    object-fit: cover;
+    object-position: center;
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-image-note {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    width: min(250px, 58%);
+    flex-direction: column;
+    gap: 7px;
+    padding: 20px 22px;
+    background: #fff;
+    box-shadow: 0 12px 35px rgba(16, 27, 42, .08);
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-image-note span {
+    color: var(--tn-orange);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .13em;
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-image-note strong {
+    color: var(--tn-ink);
+    font-size: 14px;
+    line-height: 1.35;
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-round-stamp {
+    position: absolute;
+    top: 22px;
+    right: 0;
+    display: grid;
+    width: 88px;
+    height: 88px;
+    place-content: center;
+    border: 1px solid rgba(255,255,255,.75);
+    border-radius: 50%;
+    background: var(--tn-orange);
+    color: #fff;
+    font-size: 9px;
+    font-weight: 800;
+    line-height: 1.45;
+    letter-spacing: .08em;
+    text-align: center;
+    transform: rotate(9deg);
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-hero-bottom {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+    width: 100%;
+    margin-top: 44px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(16, 27, 42, .13);
+    color: #727B84;
+    font-size: 9px;
+    font-weight: 750;
+    letter-spacing: .12em;
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-hero-bottom span:nth-child(2) {
+    text-align: center;
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-hero-bottom span:last-child {
+    text-align: right;
+}
+
+/* ---------- 03. Brand introduction ---------- */
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-story-intro {
+    display: grid;
+    grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+    align-items: center;
+    gap: clamp(48px, 8vw, 120px);
+    width: 100%;
+    margin: 0;
+    padding: clamp(100px, 11vw, 160px) 0;
+    text-align: left;
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-intro-image {
+    position: relative;
+    min-width: 0;
+    padding-bottom: 30px;
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-intro-image img {
+    width: 100%;
+    height: clamp(390px, 43vw, 570px);
+    object-fit: cover;
+    object-position: center;
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-photo-caption {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    padding: 13px 18px;
+    background: var(--tn-cream);
+    color: #68717B;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .12em;
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-intro-copy {
+    max-width: 620px;
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-intro-copy h2 {
+    margin: 0 0 26px;
+    font-size: clamp(42px, 4.5vw, 66px);
+    font-weight: 820;
+    line-height: 1.02;
+    letter-spacing: -.065em;
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-intro-copy p {
+    max-width: 560px;
+    margin: 0 0 16px;
+    font-size: 14px;
+    line-height: 1.95;
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-signature {
+    display: inline-block;
+    margin-top: 10px;
+    color: var(--tn-ink);
+    font-size: 13px;
+    font-weight: 750;
+    font-style: italic;
+}
+
+/* ---------- 04. Purpose ---------- */
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-purpose {
+    width: 100%;
+    margin: 0;
+    padding: clamp(80px, 9vw, 125px) 0;
+    background: #F8F8F6;
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-purpose-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    column-gap: clamp(50px, 9vw, 140px);
+    row-gap: 18px;
     width: 100%;
 }
 
-#primary.tasnafi-editorial-page.tasnafi-core-page
-.tn-story-hero-inner {
-    width: 100% !important;
-    max-width: none !important;
-    margin: 0 auto !important;
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-purpose-inner > .tn-eyebrow {
+    grid-column: 1 / -1;
+    margin-bottom: 2px;
 }
 
-/* Full article width */
-
-#primary.tasnafi-editorial-page.tasnafi-core-page
-.tasnafi-story-editor-content {
-    width: 100% !important;
-    max-width: none !important;
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-purpose-inner h2 {
+    margin: 0;
+    font-size: clamp(40px, 4.5vw, 64px);
+    line-height: 1.04;
+    letter-spacing: -.06em;
 }
 
-/* Responsive */
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-purpose-inner h2 em {
+    color: var(--tn-orange);
+    font-style: italic;
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-purpose-inner > p {
+    max-width: 500px;
+    margin: 5px 0 0;
+    font-size: 15px;
+    line-height: 2;
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-purpose-decoration {
+    grid-column: 2;
+    align-self: end;
+    margin-top: 16px;
+    color: var(--tn-orange);
+    font-size: 11px;
+    font-weight: 850;
+    letter-spacing: .12em;
+}
+
+/* ---------- 05. Values ---------- */
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-values {
+    width: 100%;
+    margin: 0;
+    padding: clamp(100px, 11vw, 150px) 0;
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 50px;
+    margin-bottom: 48px;
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-section-heading > div {
+    max-width: 700px;
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-section-heading h2 {
+    margin: 0;
+    font-size: clamp(40px, 4.5vw, 64px);
+    line-height: 1.03;
+    letter-spacing: -.065em;
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-section-heading h2 em {
+    color: var(--tn-orange);
+    font-style: italic;
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-section-heading > p {
+    max-width: 330px;
+    margin: 0 0 5px;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-value-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-value-card {
+    display: flex;
+    min-height: 300px;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 30px 25px;
+    border: 1px solid var(--tn-line);
+    border-radius: 18px;
+    background: #fff;
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-value-card:hover {
+    transform: translateY(-6px);
+    border-color: #F3C6B1;
+    box-shadow: 0 18px 42px rgba(16, 27, 42, .07);
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-value-number {
+    color: var(--tn-orange);
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: .15em;
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-value-icon {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    margin: 28px 0 22px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--tn-peach);
+    color: var(--tn-orange);
+    font-size: 21px;
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-value-card h3 {
+    margin: 0 0 14px;
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -.04em;
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-value-card p {
+    margin: auto 0 0;
+    font-size: 12px;
+    line-height: 1.85;
+}
+
+/* ---------- 06. Brand promise ---------- */
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-promise {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+    align-items: center;
+    gap: clamp(50px, 8vw, 120px);
+    width: 100%;
+    margin: 0;
+    padding: clamp(90px, 10vw, 135px) 0;
+    background: var(--tn-cream);
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-promise-image img {
+    width: 100%;
+    height: clamp(380px, 42vw, 540px);
+    object-fit: cover;
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-promise-copy {
+    max-width: 560px;
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-promise-copy h2 {
+    margin: 0 0 24px;
+    font-size: clamp(40px, 4.5vw, 62px);
+    line-height: 1.04;
+    letter-spacing: -.06em;
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-promise-copy h2 em {
+    color: var(--tn-orange);
+    font-style: italic;
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-promise-copy p {
+    margin: 0 0 18px;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-promise-copy ul {
+    display: grid;
+    gap: 12px;
+    margin: 22px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-promise-copy li {
+    position: relative;
+    padding-left: 25px;
+    color: var(--tn-copy);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-promise-copy li::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    color: var(--tn-orange);
+    content: "✳";
+    font-size: 13px;
+}
+
+/* ---------- 07. Looking ahead ---------- */
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-future {
+    width: min(900px, 100%);
+    margin: 0 auto;
+    padding: clamp(100px, 11vw, 150px) 0;
+    text-align: center;
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-future h2 {
+    margin: 0 0 24px;
+    font-size: clamp(42px, 5vw, 68px);
+    line-height: 1.03;
+    letter-spacing: -.065em;
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-future h2 em {
+    color: var(--tn-orange);
+    font-style: italic;
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-future > p {
+    max-width: 610px;
+    margin: 0 auto;
+    font-size: 14px;
+    line-height: 1.95;
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-future-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 42px;
+    padding-top: 18px;
+    border-top: 1px solid var(--tn-line);
+    color: #7A838D;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .12em;
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-future-line span:nth-child(2) {
+    color: var(--tn-orange);
+    font-size: 16px;
+}
+
+/* ---------- 08. Final CTA ---------- */
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-story-cta {
+    width: 100%;
+    margin: 0 0 90px;
+    padding: clamp(75px, 9vw, 120px) 40px;
+    border-radius: 3px;
+    background: var(--tn-peach);
+    text-align: center;
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-cta-content {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-story-cta h2 {
+    margin: 0 0 22px;
+    font-size: clamp(42px, 5vw, 70px);
+    line-height: 1.02;
+    letter-spacing: -.065em;
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-story-cta h2 em {
+    color: var(--tn-orange);
+    font-style: italic;
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-story-cta p {
+    max-width: 540px;
+    margin: 0 auto 28px;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-button-light {
+    background: var(--tn-ink);
+    border-color: var(--tn-ink);
+    color: #fff !important;
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-button-light:hover {
+    background: var(--tn-orange);
+    border-color: var(--tn-orange);
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-cta-tagline {
+    margin-top: 32px;
+    color: #626B76;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .12em;
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-cta-tagline span {
+    color: var(--tn-orange);
+}
+
+/* ---------- 09. Tablet ---------- */
+
+@media (max-width: 1100px) {
+    #primary.tasnafi-editorial-page.tasnafi-core-page .tn-value-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #primary.tasnafi-editorial-page.tasnafi-core-page .tn-value-card {
+        min-height: 260px;
+    }
+
+    #primary.tasnafi-editorial-page.tasnafi-core-page .tn-story-hero-inner {
+        gap: 42px;
+    }
+}
 
 @media (max-width: 767px) {
-    #primary.tasnafi-editorial-page.tasnafi-core-page
-    .tasnafi-core-container {
+    #primary.tasnafi-editorial-page.tasnafi-core-page .tasnafi-core-container {
         width: calc(100% - 36px) !important;
+    }
+
+    #primary.tasnafi-editorial-page.tasnafi-core-page .tasnafi-core-heading {
+        margin-bottom: 24px !important;
+        padding-top: 38px !important;
+    }
+
+    #primary.tasnafi-editorial-page.tasnafi-core-page .tasnafi-core-heading h1 {
+        font-size: 36px !important;
+    }
+
+    #primary.tasnafi-editorial-page.tasnafi-core-page .tn-story-hero {
+        padding: 55px 0 22px;
+    }
+
+    #primary.tasnafi-editorial-page.tasnafi-core-page .tn-story-hero-inner,
+    #primary.tasnafi-editorial-page.tasnafi-core-page .tn-story-intro,
+    #primary.tasnafi-editorial-page.tasnafi-core-page .tn-purpose-inner,
+    #primary.tasnafi-editorial-page.tasnafi-core-page .tn-promise {
+        grid-template-columns: 1fr;
+    }
+
+    #primary.tasnafi-editorial-page.tasnafi-core-page .tn-story-hero-inner {
+        gap: 36px;
+    }
+
+    #primary.tasnafi-editorial-page.tasnafi-core-page .tn-story-hero-copy h1 {
+        font-size: clamp(54px, 14vw, 78px);
+    }
+
+    #primary.tasnafi-editorial-page.tasnafi-core-page .tn-story-hero-visual {
+        padding-right: 18px;
+        padding-bottom: 22px;
+    }
+
+    #primary.tasnafi-editorial-page.tasnafi-core-page .tn-story-hero-visual > img {
+        height: 360px;
+    }
+
+    #primary.tasnafi-editorial-page.tasnafi-core-page .tn-round-stamp {
+        width: 72px;
+        height: 72px;
+        font-size: 8px;
+    }
+
+    #primary.tasnafi-editorial-page.tasnafi-core-page .tn-hero-bottom {
+        grid-template-columns: 1fr 1fr;
+        row-gap: 10px;
+        margin-top: 30px;
+        font-size: 8px;
+    }
+
+    #primary.tasnafi-editorial-page.tasnafi-core-page .tn-hero-bottom span:nth-child(2) {
+        text-align: right;
+    }
+
+    #primary.tasnafi-editorial-page.tasnafi-core-page .tn-hero-bottom span:last-child {
+        grid-column: 1 / -1;
+        text-align: left;
+    }
+
+    #primary.tasnafi-editorial-page.tasnafi-core-page .tn-story-intro {
+        gap: 38px;
+        padding: 75px 0;
+    }
+
+    #primary.tasnafi-editorial-page.tasnafi-core-page .tn-intro-image img {
+        height: 360px;
+    }
+
+    #primary.tasnafi-editorial-page.tasnafi-core-page .tn-intro-copy h2,
+    #primary.tasnafi-editorial-page.tasnafi-core-page .tn-section-heading h2,
+    #primary.tasnafi-editorial-page.tasnafi-core-page .tn-promise-copy h2 {
+        font-size: 42px;
+    }
+
+    #primary.tasnafi-editorial-page.tasnafi-core-page .tn-purpose {
+        padding: 70px 0;
+    }
+
+    #primary.tasnafi-editorial-page.tasnafi-core-page .tn-purpose-decoration {
+        grid-column: 1;
+    }
+
+    #primary.tasnafi-editorial-page.tasnafi-core-page .tn-values {
+        padding: 75px 0;
+    }
+
+    #primary.tasnafi-editorial-page.tasnafi-core-page .tn-section-heading {
+        display: block;
+        margin-bottom: 32px;
+    }
+
+    #primary.tasnafi-editorial-page.tasnafi-core-page .tn-section-heading > p {
+        margin-top: 18px;
+    }
+
+    #primary.tasnafi-editorial-page.tasnafi-core-page .tn-value-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    #primary.tasnafi-editorial-page.tasnafi-core-page .tn-value-card {
+        min-height: 235px;
+        padding: 27px;
+    }
+
+    #primary.tasnafi-editorial-page.tasnafi-core-page .tn-promise {
+        gap: 36px;
+        padding: 70px 0;
+    }
+
+    #primary.tasnafi-editorial-page.tasnafi-core-page .tn-promise-image img {
+        height: 340px;
+    }
+
+    #primary.tasnafi-editorial-page.tasnafi-core-page .tn-future {
+        padding: 80px 0;
+    }
+
+    #primary.tasnafi-editorial-page.tasnafi-core-page .tn-future-line {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    #primary.tasnafi-editorial-page.tasnafi-core-page .tn-story-cta {
+        margin-bottom: 50px;
+        padding: 70px 20px;
+    }
+
+    #primary.tasnafi-editorial-page.tasnafi-core-page .tn-story-cta h2 {
+        font-size: 42px;
+    }
+}
+
+@media (max-width: 480px) {
+    #primary.tasnafi-editorial-page.tasnafi-core-page .tasnafi-core-container {
+        width: calc(100% - 32px) !important;
+    }
+
+    #primary.tasnafi-editorial-page.tasnafi-core-page .tn-story-hero-visual > img {
+        height: 290px;
+    }
+
+    #primary.tasnafi-editorial-page.tasnafi-core-page .tn-intro-copy h2,
+    #primary.tasnafi-editorial-page.tasnafi-core-page .tn-section-heading h2,
+    #primary.tasnafi-editorial-page.tasnafi-core-page .tn-promise-copy h2,
+    #primary.tasnafi-editorial-page.tasnafi-core-page .tn-story-cta h2 {
+        font-size: 36px;
+    }
+
+    #primary.tasnafi-editorial-page.tasnafi-core-page .tn-value-card {
+        min-height: 220px;
+    }
+
+    #primary.tasnafi-editorial-page.tasnafi-core-page .tn-future h2 {
+        font-size: 40px;
+    }
+}
+
+/* ---------- 10. Accessibility ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    #primary.tasnafi-editorial-page.tasnafi-core-page .tn-story *,
+    #primary.tasnafi-editorial-page.tasnafi-core-page .tn-story *::before,
+    #primary.tasnafi-editorial-page.tasnafi-core-page .tn-story *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
     }
 }
