@@ -6,7 +6,18 @@
 <?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?>>
-<?php wp_body_open(); $tasnafi_cms = function_exists('tasnafi_cms_options') ? tasnafi_cms_options() : array(); ?>
+<?php
+// Preserve integrations hooked to wp_body_open(), but strip accidental literal
+// escaped newline sequences that some integrations may print as visible text.
+ob_start();
+wp_body_open();
+$tasnafi_body_open_output = ob_get_clean();
+if (is_string($tasnafi_body_open_output) && $tasnafi_body_open_output !== '') {
+    $tasnafi_body_open_output = preg_replace('/(?:\\\\[rn]){2,}/', '', $tasnafi_body_open_output);
+    echo $tasnafi_body_open_output; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- trusted WordPress hook output.
+}
+$tasnafi_cms = function_exists('tasnafi_cms_options') ? tasnafi_cms_options() : array();
+?>
 <?php if (!empty($tasnafi_cms['header_announcement_enabled'])) : ?>
 <div class="tasnafi-topbar"><div class="container tasnafi-topbar-inner">
   <p class="tasnafi-shipping-announcement"><?php echo esc_html($tasnafi_cms['header_announcement_text'] ?? 'Free shipping on orders over $75'); ?></p>
