@@ -1,784 +1,225 @@
 
 /* =========================================================
-   TASNAFI — CONTENT PAGES
-   Pages: Our Story / Success Story / FAQ / Contact
-   Design: Premium Editorial
-   Version: 2.0.0
+   TASNAFI — OUR SUCCESS STORY
+   FINAL LAYOUT CORRECTION
    ========================================================= */
 
+/* 01. Remove WordPress parent width restriction */
 
-/* ---------------------------------------------------------
-   01. DESIGN TOKENS & BASE
---------------------------------------------------------- */
+body:has(.tn-story) .site-main,
+body:has(.tn-story) main,
+body:has(.tn-story) .site-content,
+body:has(.tn-story) .content-area,
+body:has(.tn-story) article,
+body:has(.tn-story) .entry-content,
+body:has(.tn-story) .wp-block-post-content {
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
 
-.tn-story,
-.tn-faq,
-.tn-contact {
-    --tn-ink: #0B1320;
-    --tn-orange: #FF5A00;
-    --tn-cream: #FFF8F2;
-    --tn-peach: #FFF1E8;
-    --tn-copy: #4A5362;
-    --tn-muted: #7B8490;
-    --tn-line: #F0DED0;
-    --tn-white: #FFFFFF;
+/* 02. Story page full width */
 
-    color: var(--tn-ink);
-    font-family: Inter, Arial, sans-serif;
-    width: 100%;
+.tn-story {
+    display: block;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 auto !important;
     overflow: clip;
 }
 
-.tn-story *,
-.tn-faq *,
-.tn-contact * {
-    box-sizing: border-box;
-}
-
-.tn-story img,
-.tn-faq img,
-.tn-contact img {
-    display: block;
-    max-width: 100%;
-    height: auto;
-}
-
-.tn-story a,
-.tn-faq a,
-.tn-contact a {
-    text-decoration: none;
-}
-
-.tn-story p,
-.tn-faq p,
-.tn-contact p {
-    color: var(--tn-copy);
-}
-
-.tn-story h1,
-.tn-story h2,
-.tn-story h3,
-.tn-faq h1,
-.tn-faq h2,
-.tn-faq h3,
-.tn-contact h1,
-.tn-contact h2,
-.tn-contact h3 {
-    color: var(--tn-ink);
-    letter-spacing: -0.045em;
-}
-
-
-/* ---------------------------------------------------------
-   02. COMMON CONTENT WIDTH
---------------------------------------------------------- */
+/* 03. Main content width */
 
 .tn-story-hero-inner,
 .tn-story-intro,
 .tn-story-section-inner,
 .tn-values,
 .tn-story-promise-inner,
-.tn-story-cta-inner,
-.tn-faq-inner,
-.tn-contact-inner {
-    width: min(1400px, calc(100% - 128px));
-    margin-left: auto;
-    margin-right: auto;
+.tn-story-cta-inner {
+    width: min(1400px, calc(100% - 128px)) !important;
+    max-width: 1400px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
 }
 
-
-/* ---------------------------------------------------------
-   03. TYPOGRAPHY & EYEBROW
---------------------------------------------------------- */
-
-.tn-story-eyebrow,
-.tn-faq-eyebrow,
-.tn-contact-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    margin: 0 0 20px;
-    color: var(--tn-orange);
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.16em;
-    line-height: 1.5;
-    text-transform: uppercase;
-}
-
-.tn-story-eyebrow::before,
-.tn-faq-eyebrow::before,
-.tn-contact-eyebrow::before {
-    content: "";
-    display: inline-block;
-    width: 24px;
-    height: 2px;
-    background: var(--tn-orange);
-}
-
-.tn-story-lead,
-.tn-section-lead {
-    max-width: 680px;
-    margin: 0 auto;
-    color: var(--tn-copy);
-    font-size: 16px;
-    line-height: 1.9;
-}
-
-
-/* ---------------------------------------------------------
-   04. STORY HERO
---------------------------------------------------------- */
+/* 04. Hero layout */
 
 .tn-story-hero {
-    position: relative;
-    display: flex;
-    align-items: center;
-    min-height: 650px;
-    padding: 90px 0;
-    background: var(--tn-cream);
-    overflow: hidden;
+    width: 100%;
+    min-height: 620px;
+    padding: 85px 0;
+    background: #FFF8F2;
 }
 
 .tn-story-hero-inner {
-    display: grid;
-    grid-template-columns: 0.95fr 1.05fr;
+    display: grid !important;
+    grid-template-columns: 0.9fr 1.1fr;
     align-items: center;
-    gap: 7%;
+    gap: 70px;
 }
 
 .tn-story-hero-content {
-    position: relative;
-    z-index: 2;
+    max-width: 620px;
 }
 
 .tn-story-hero h1 {
-    max-width: 650px;
-    margin: 0 0 28px;
-    font-size: clamp(52px, 6vw, 86px);
-    font-weight: 800;
-    line-height: 1.02;
+    font-size: clamp(58px, 6vw, 88px);
+    line-height: 0.98;
     letter-spacing: -0.075em;
-}
-
-.tn-story-hero h1 span {
-    color: var(--tn-orange);
-}
-
-.tn-story-hero-content > p:not(.tn-story-eyebrow) {
-    max-width: 510px;
-    margin: 0 0 32px;
-    font-size: 16px;
-    line-height: 1.9;
-}
-
-.tn-story-hero-image {
-    position: relative;
-    min-height: 500px;
 }
 
 .tn-story-hero-image img {
     width: 100%;
     height: 540px;
     object-fit: cover;
-    border-radius: 32px;
+    border-radius: 28px;
 }
 
-.tn-story-hero-image::after {
-    content: "";
-    position: absolute;
-    width: 110px;
-    height: 110px;
-    right: -22px;
-    bottom: -22px;
-    z-index: -1;
-    border-radius: 50%;
-    background: var(--tn-orange);
-    opacity: 0.16;
-}
-
-.tn-story-hero-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    min-height: 54px;
-    padding: 0 28px;
-    border: 2px solid var(--tn-orange);
-    border-radius: 999px;
-    background: transparent;
-    color: var(--tn-ink);
-    font-size: 13px;
-    font-weight: 800;
-    transition: all 0.25s ease;
-}
-
-.tn-story-hero-button:hover {
-    background: var(--tn-orange);
-    color: #fff;
-    transform: translateY(-3px);
-}
-
-
-/* ---------------------------------------------------------
-   05. STORY INTRO
---------------------------------------------------------- */
+/* 05. Intro section */
 
 .tn-story-intro {
-    padding-top: 145px;
-    padding-bottom: 135px;
+    padding-top: 125px;
+    padding-bottom: 120px;
     text-align: center;
 }
 
 .tn-story-intro h2 {
     max-width: 1150px;
-    margin: 0 auto 28px;
-    font-size: clamp(42px, 5.4vw, 76px);
-    font-weight: 800;
-    line-height: 1.08;
-    letter-spacing: -0.065em;
-}
-
-.tn-story-intro h2 span {
-    color: var(--tn-orange);
+    margin: 0 auto 25px;
+    font-size: clamp(48px, 5.5vw, 76px);
+    line-height: 1.05;
 }
 
 .tn-story-intro .tn-story-lead {
-    max-width: 650px;
+    max-width: 680px;
+    margin-left: auto;
+    margin-right: auto;
 }
 
-
-/* ---------------------------------------------------------
-   06. STORY CONTENT SECTIONS
---------------------------------------------------------- */
+/* 06. Purpose and story sections */
 
 .tn-story-section {
-    padding: 110px 0;
-}
-
-.tn-story-section:nth-of-type(even) {
-    background: var(--tn-cream);
+    padding: 100px 0;
 }
 
 .tn-story-section-inner {
-    display: grid;
+    display: grid !important;
     grid-template-columns: 1fr 1fr;
     align-items: center;
-    gap: 9%;
+    gap: 90px;
 }
 
 .tn-story-section-content {
-    max-width: 590px;
-}
-
-.tn-story-section-content h2 {
-    margin: 0 0 25px;
-    font-size: clamp(36px, 4vw, 58px);
-    font-weight: 800;
-    line-height: 1.1;
-    letter-spacing: -0.06em;
-}
-
-.tn-story-section-content h2 span {
-    color: var(--tn-orange);
-}
-
-.tn-story-section-content p {
-    margin: 0 0 18px;
-    font-size: 15px;
-    line-height: 1.95;
+    max-width: 620px;
 }
 
 .tn-story-section-image img {
     width: 100%;
     height: 480px;
     object-fit: cover;
-    border-radius: 28px;
 }
 
-
-/* ---------------------------------------------------------
-   07. STORY VALUES
---------------------------------------------------------- */
+/* 07. Values — desktop 2 column */
 
 .tn-values {
-    padding-top: 125px;
-    padding-bottom: 130px;
-}
-
-.tn-values-heading {
-    max-width: 760px;
-    margin-bottom: 65px;
-}
-
-.tn-values-heading h2 {
-    margin: 0 0 20px;
-    font-size: clamp(40px, 5vw, 68px);
-    font-weight: 800;
-    line-height: 1.08;
-    letter-spacing: -0.065em;
-}
-
-.tn-values-heading h2 span {
-    color: var(--tn-orange);
-}
-
-.tn-values-heading p {
-    max-width: 570px;
-    font-size: 15px;
-    line-height: 1.9;
+    padding-top: 100px;
+    padding-bottom: 120px;
 }
 
 .tn-values-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 18px;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
 }
 
 .tn-value-card {
-    min-height: 275px;
-    padding: 34px 27px;
-    border: 1px solid var(--tn-line);
-    border-radius: 24px;
-    background: #fff;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.tn-value-card:hover {
-    transform: translateY(-7px);
-    box-shadow: 0 18px 45px rgba(11, 19, 32, 0.07);
-}
-
-.tn-value-number {
-    display: block;
-    margin-bottom: 42px;
-    color: var(--tn-orange);
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 0.12em;
+    min-height: 230px;
+    padding: 38px;
+    border: 1px solid #F0DED0;
+    border-radius: 22px;
+    background: #FFFFFF;
 }
 
 .tn-value-card h3 {
-    margin: 0 0 15px;
-    font-size: 20px;
-    font-weight: 800;
-    line-height: 1.3;
-    letter-spacing: -0.04em;
+    font-size: 23px;
+    line-height: 1.25;
 }
 
 .tn-value-card p {
-    margin: 0;
-    font-size: 13px;
+    max-width: 440px;
+    font-size: 14px;
     line-height: 1.85;
 }
 
-
-/* ---------------------------------------------------------
-   08. OUR PROMISE
---------------------------------------------------------- */
+/* 08. Promise section */
 
 .tn-story-promise {
+    width: 100%;
     padding: 110px 0;
-    background: var(--tn-ink);
-    color: #fff;
+    background: #0B1320;
 }
 
 .tn-story-promise-inner {
-    display: grid;
+    display: grid !important;
     grid-template-columns: 1fr 1fr;
     align-items: center;
-    gap: 9%;
-}
-
-.tn-story-promise h2 {
-    max-width: 650px;
-    margin: 0 0 25px;
-    color: #fff;
-    font-size: clamp(40px, 5vw, 68px);
-    font-weight: 800;
-    line-height: 1.08;
-    letter-spacing: -0.065em;
-}
-
-.tn-story-promise h2 span {
-    color: var(--tn-orange);
-}
-
-.tn-story-promise p {
-    max-width: 560px;
-    color: rgba(255, 255, 255, 0.72);
-    font-size: 15px;
-    line-height: 1.95;
+    gap: 80px;
 }
 
 .tn-story-promise-image img {
     width: 100%;
-    height: 450px;
+    height: 470px;
     object-fit: cover;
-    border-radius: 28px;
 }
 
-
-/* ---------------------------------------------------------
-   09. STORY CTA
---------------------------------------------------------- */
+/* 09. Final CTA */
 
 .tn-story-cta {
-    padding: 120px 0;
-    background: var(--tn-peach);
+    width: min(1400px, calc(100% - 80px));
+    max-width: 1400px;
+    margin: 80px auto !important;
+    padding: 110px 50px;
+    border-radius: 28px;
+    background: #FFF1E8;
     text-align: center;
 }
 
 .tn-story-cta h2 {
-    max-width: 850px;
-    margin: 0 auto 22px;
-    font-size: clamp(40px, 5vw, 68px);
-    font-weight: 800;
+    max-width: 900px;
+    margin: 0 auto 25px;
+    font-size: clamp(46px, 5vw, 70px);
     line-height: 1.08;
-    letter-spacing: -0.06em;
 }
 
-.tn-story-cta h2 span {
-    color: var(--tn-orange);
-}
+/* 10. Tablet */
 
-.tn-story-cta p {
-    max-width: 570px;
-    margin: 0 auto 30px;
-    font-size: 15px;
-    line-height: 1.9;
-}
-
-.tn-story-cta-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 54px;
-    padding: 0 32px;
-    border-radius: 999px;
-    background: var(--tn-ink);
-    color: #fff !important;
-    font-size: 13px;
-    font-weight: 800;
-    transition: all 0.25s ease;
-}
-
-.tn-story-cta-button:hover {
-    background: var(--tn-orange);
-    transform: translateY(-3px);
-}
-
-
-/* ---------------------------------------------------------
-   10. FAQ PAGE
---------------------------------------------------------- */
-
-.tn-faq {
-    padding-bottom: 110px;
-}
-
-.tn-faq-hero {
-    padding: 115px 0 100px;
-    background: var(--tn-cream);
-    text-align: center;
-}
-
-.tn-faq-hero h1 {
-    max-width: 850px;
-    margin: 0 auto 22px;
-    font-size: clamp(46px, 6vw, 78px);
-    font-weight: 800;
-    line-height: 1.05;
-    letter-spacing: -0.07em;
-}
-
-.tn-faq-hero h1 span {
-    color: var(--tn-orange);
-}
-
-.tn-faq-hero p {
-    max-width: 580px;
-    margin: 0 auto;
-    font-size: 15px;
-    line-height: 1.9;
-}
-
-.tn-faq-inner {
-    padding-top: 75px;
-}
-
-.tn-faq-category {
-    margin-bottom: 55px;
-}
-
-.tn-faq-category h2 {
-    margin: 0 0 25px;
-    font-size: 25px;
-    font-weight: 800;
-    letter-spacing: -0.04em;
-}
-
-.tn-faq-item {
-    margin-bottom: 12px;
-    padding: 23px 28px;
-    border: 1px solid var(--tn-line);
-    border-radius: 16px;
-    background: #fff;
-}
-
-.tn-faq-item summary {
-    position: relative;
-    padding-right: 35px;
-    color: var(--tn-ink);
-    cursor: pointer;
-    list-style: none;
-    font-size: 15px;
-    font-weight: 750;
-    line-height: 1.6;
-}
-
-.tn-faq-item summary::-webkit-details-marker {
-    display: none;
-}
-
-.tn-faq-item summary::after {
-    content: "+";
-    position: absolute;
-    top: 50%;
-    right: 0;
-    color: var(--tn-orange);
-    font-size: 25px;
-    font-weight: 400;
-    transform: translateY(-50%);
-}
-
-.tn-faq-item[open] summary::after {
-    content: "−";
-}
-
-.tn-faq-answer {
-    padding-top: 15px;
-}
-
-.tn-faq-answer p {
-    margin: 0;
-    font-size: 14px;
-    line-height: 1.9;
-}
-
-
-/* ---------------------------------------------------------
-   11. CONTACT PAGE
---------------------------------------------------------- */
-
-.tn-contact-hero {
-    padding: 110px 0 90px;
-    background: var(--tn-cream);
-    text-align: center;
-}
-
-.tn-contact-hero h1 {
-    max-width: 850px;
-    margin: 0 auto 22px;
-    font-size: clamp(46px, 6vw, 78px);
-    font-weight: 800;
-    line-height: 1.05;
-    letter-spacing: -0.07em;
-}
-
-.tn-contact-hero h1 span {
-    color: var(--tn-orange);
-}
-
-.tn-contact-hero p {
-    max-width: 600px;
-    margin: 0 auto;
-    font-size: 15px;
-    line-height: 1.9;
-}
-
-.tn-contact-inner {
-    display: grid;
-    grid-template-columns: 0.8fr 1.2fr;
-    gap: 8%;
-    padding-top: 85px;
-    padding-bottom: 100px;
-}
-
-.tn-contact-info h2,
-.tn-contact-form-wrap h2 {
-    margin: 0 0 20px;
-    font-size: clamp(30px, 3vw, 42px);
-    font-weight: 800;
-    line-height: 1.15;
-    letter-spacing: -0.055em;
-}
-
-.tn-contact-info > p,
-.tn-contact-form-wrap > p {
-    font-size: 14px;
-    line-height: 1.9;
-}
-
-.tn-contact-detail {
-    display: flex;
-    gap: 16px;
-    margin-top: 30px;
-}
-
-.tn-contact-detail-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex: 0 0 46px;
-    width: 46px;
-    height: 46px;
-    border-radius: 50%;
-    background: var(--tn-peach);
-    color: var(--tn-orange);
-    font-size: 18px;
-}
-
-.tn-contact-detail h3 {
-    margin: 0 0 6px;
-    font-size: 14px;
-    font-weight: 800;
-}
-
-.tn-contact-detail p,
-.tn-contact-detail a {
-    margin: 0;
-    color: var(--tn-copy);
-    font-size: 13px;
-    line-height: 1.8;
-}
-
-.tn-contact-form-wrap {
-    padding: 42px;
-    border: 1px solid var(--tn-line);
-    border-radius: 26px;
-    background: #fff;
-    box-shadow: 0 15px 45px rgba(11, 19, 32, 0.04);
-}
-
-.tn-contact-form-wrap input,
-.tn-contact-form-wrap textarea,
-.tn-contact-form-wrap select {
-    width: 100%;
-    min-height: 52px;
-    padding: 14px 16px;
-    border: 1px solid var(--tn-line);
-    border-radius: 10px;
-    background: #fff;
-    color: var(--tn-ink);
-    font-family: inherit;
-    font-size: 14px;
-    outline: none;
-    transition: border-color 0.2s ease;
-}
-
-.tn-contact-form-wrap textarea {
-    min-height: 150px;
-    resize: vertical;
-}
-
-.tn-contact-form-wrap input:focus,
-.tn-contact-form-wrap textarea:focus,
-.tn-contact-form-wrap select:focus {
-    border-color: var(--tn-orange);
-}
-
-.tn-contact-form-wrap button,
-.tn-contact-form-wrap input[type="submit"] {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 52px;
-    padding: 0 30px;
-    border: 0;
-    border-radius: 999px;
-    background: var(--tn-ink);
-    color: #fff;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 800;
-    cursor: pointer;
-    transition: all 0.25s ease;
-}
-
-.tn-contact-form-wrap button:hover,
-.tn-contact-form-wrap input[type="submit"]:hover {
-    background: var(--tn-orange);
-}
-
-
-/* ---------------------------------------------------------
-   12. SHARED BUTTON & LINK INTERACTIONS
---------------------------------------------------------- */
-
-.tn-story a,
-.tn-faq a,
-.tn-contact a,
-.tn-story button,
-.tn-contact button {
-    transition: color 0.25s ease, background 0.25s ease,
-                border-color 0.25s ease, transform 0.25s ease;
-}
-
-.tn-story a:focus-visible,
-.tn-faq a:focus-visible,
-.tn-contact a:focus-visible,
-.tn-story button:focus-visible,
-.tn-contact button:focus-visible,
-.tn-faq summary:focus-visible {
-    outline: 2px solid var(--tn-orange);
-    outline-offset: 4px;
-}
-
-
-/* ---------------------------------------------------------
-   13. TABLET RESPONSIVE
---------------------------------------------------------- */
-
-@media (max-width: 1100px) {
+@media (max-width: 1024px) {
 
     .tn-story-hero-inner,
     .tn-story-intro,
     .tn-story-section-inner,
     .tn-values,
-    .tn-story-promise-inner,
-    .tn-story-cta-inner,
-    .tn-faq-inner,
-    .tn-contact-inner {
-        width: min(100% - 80px, 1400px);
+    .tn-story-promise-inner {
+        width: calc(100% - 64px) !important;
     }
 
-    .tn-story-hero {
-        min-height: 560px;
-    }
-
-    .tn-story-hero-image img {
-        height: 450px;
-    }
-
-    .tn-values-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    .tn-story-hero-inner {
+        gap: 35px;
     }
 
     .tn-story-section-inner,
     .tn-story-promise-inner {
-        gap: 6%;
+        gap: 40px;
     }
 
-    .tn-contact-inner {
-        gap: 5%;
+    .tn-story-hero-image img {
+        height: 420px;
     }
+
 }
 
-
-/* ---------------------------------------------------------
-   14. MOBILE RESPONSIVE
---------------------------------------------------------- */
+/* 11. Mobile */
 
 @media (max-width: 767px) {
 
@@ -786,190 +227,81 @@
     .tn-story-intro,
     .tn-story-section-inner,
     .tn-values,
-    .tn-story-promise-inner,
-    .tn-story-cta-inner,
-    .tn-faq-inner,
-    .tn-contact-inner {
-        width: calc(100% - 40px);
+    .tn-story-promise-inner {
+        width: calc(100% - 40px) !important;
     }
 
     .tn-story-hero {
         min-height: auto;
-        padding: 70px 0 55px;
+        padding: 65px 0;
     }
 
-    .tn-story-hero-inner {
-        grid-template-columns: 1fr;
-        gap: 38px;
-    }
-
-    .tn-story-hero h1 {
-        font-size: clamp(43px, 11vw, 62px);
-        line-height: 1.04;
-    }
-
-    .tn-story-hero-content > p:not(.tn-story-eyebrow) {
-        font-size: 14px;
-    }
-
-    .tn-story-hero-image {
-        min-height: auto;
-    }
-
-    .tn-story-hero-image img {
-        height: 360px;
-        border-radius: 22px;
-    }
-
-    .tn-story-intro {
-        padding-top: 85px;
-        padding-bottom: 80px;
-    }
-
-    .tn-story-intro h2 {
-        font-size: clamp(36px, 9vw, 50px);
-    }
-
-    .tn-story-lead,
-    .tn-section-lead {
-        font-size: 14px;
-    }
-
-    .tn-story-section {
-        padding: 75px 0;
-    }
-
+    .tn-story-hero-inner,
     .tn-story-section-inner,
     .tn-story-promise-inner {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr !important;
         gap: 35px;
     }
 
-    .tn-story-section-content h2,
-    .tn-story-promise h2 {
-        font-size: 40px;
+    .tn-story-hero h1 {
+        font-size: clamp(44px, 11vw, 60px);
     }
 
-    .tn-story-section-content p,
-    .tn-story-promise p {
-        font-size: 14px;
-    }
-
-    .tn-story-section-image img {
+    .tn-story-hero-image img {
         height: 340px;
-        border-radius: 20px;
     }
 
-    .tn-values {
+    .tn-story-intro {
         padding-top: 80px;
-        padding-bottom: 85px;
+        padding-bottom: 75px;
     }
 
-    .tn-values-heading {
-        margin-bottom: 35px;
-    }
-
-    .tn-values-heading h2 {
+    .tn-story-intro h2 {
         font-size: 42px;
     }
 
+    .tn-story-section {
+        padding: 70px 0;
+    }
+
+    .tn-story-section-image img,
+    .tn-story-promise-image img {
+        height: 320px;
+    }
+
+    .tn-values {
+        padding-top: 75px;
+        padding-bottom: 75px;
+    }
+
     .tn-values-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr !important;
         gap: 14px;
     }
 
     .tn-value-card {
         min-height: auto;
-        padding: 27px;
-    }
-
-    .tn-value-number {
-        margin-bottom: 25px;
+        padding: 28px;
     }
 
     .tn-story-promise {
         padding: 75px 0;
     }
 
-    .tn-story-promise-image img {
-        height: 330px;
-        border-radius: 20px;
-    }
-
     .tn-story-cta {
-        padding: 85px 20px;
+        width: calc(100% - 32px);
+        margin: 45px auto !important;
+        padding: 75px 20px;
+        border-radius: 20px;
     }
 
     .tn-story-cta h2 {
-        font-size: 42px;
-    }
-
-    .tn-story-cta p {
-        font-size: 14px;
-    }
-
-    .tn-faq {
-        padding-bottom: 70px;
-    }
-
-    .tn-faq-hero,
-    .tn-contact-hero {
-        padding: 80px 20px 65px;
-    }
-
-    .tn-faq-hero h1,
-    .tn-contact-hero h1 {
-        font-size: 46px;
-    }
-
-    .tn-faq-hero p,
-    .tn-contact-hero p {
-        font-size: 14px;
-    }
-
-    .tn-faq-inner {
-        padding-top: 55px;
-    }
-
-    .tn-faq-category {
-        margin-bottom: 40px;
-    }
-
-    .tn-faq-category h2 {
-        font-size: 22px;
-    }
-
-    .tn-faq-item {
-        padding: 19px;
-        border-radius: 13px;
-    }
-
-    .tn-faq-item summary {
-        font-size: 14px;
-    }
-
-    .tn-faq-answer p {
-        font-size: 13px;
-    }
-
-    .tn-contact-inner {
-        grid-template-columns: 1fr;
-        gap: 45px;
-        padding-top: 60px;
-        padding-bottom: 70px;
-    }
-
-    .tn-contact-form-wrap {
-        padding: 25px 20px;
-        border-radius: 20px;
+        font-size: 40px;
     }
 
 }
 
-
-/* ---------------------------------------------------------
-   15. SMALL MOBILE
---------------------------------------------------------- */
+/* 12. Small mobile */
 
 @media (max-width: 480px) {
 
@@ -977,63 +309,25 @@
     .tn-story-intro,
     .tn-story-section-inner,
     .tn-values,
-    .tn-story-promise-inner,
-    .tn-faq-inner,
-    .tn-contact-inner {
-        width: calc(100% - 32px);
-    }
-
-    .tn-story-hero h1 {
-        font-size: 43px;
+    .tn-story-promise-inner {
+        width: calc(100% - 32px) !important;
     }
 
     .tn-story-hero-image img {
-        height: 290px;
+        height: 280px;
     }
 
-    .tn-story-intro h2,
-    .tn-story-cta h2 {
+    .tn-story-intro h2 {
         font-size: 36px;
     }
 
     .tn-story-section-content h2,
     .tn-story-promise h2 {
-        font-size: 35px;
-    }
-
-    .tn-values-heading h2 {
         font-size: 36px;
     }
 
-    .tn-value-card {
-        padding: 24px;
-    }
-
-    .tn-faq-hero h1,
-    .tn-contact-hero h1 {
-        font-size: 39px;
-    }
-
-    .tn-contact-form-wrap {
-        padding: 22px 16px;
-    }
-
-}
-
-
-/* ---------------------------------------------------------
-   16. REDUCED MOTION ACCESSIBILITY
---------------------------------------------------------- */
-
-@media (prefers-reduced-motion: reduce) {
-
-    .tn-story *,
-    .tn-faq *,
-    .tn-contact * {
-        scroll-behavior: auto !important;
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
+    .tn-story-cta h2 {
+        font-size: 34px;
     }
 
 }
