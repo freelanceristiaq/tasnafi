@@ -331,3 +331,70 @@ body:has(.tn-story) .wp-block-post-content {
     }
 
 }
+
+
+
+/* =========================================================
+   TASNAFI — SUCCESS STORY PAGE TITLE WIDTH FIX
+   ========================================================= */
+
+/* Match page title container with story content */
+
+body:has(.tn-story) .entry-header,
+body:has(.tn-story) .page-header,
+body:has(.tn-story) .entry-title-wrap {
+    width: min(1400px, calc(100% - 128px)) !important;
+    max-width: 1400px !important;
+    margin: 0 auto !important;
+    padding: 55px 0 25px !important;
+    text-align: center !important;
+}
+
+/* Heading itself */
+
+body:has(.tn-story) .entry-title,
+body:has(.tn-story) .page-title,
+body:has(.tn-story) .entry-header h1 {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    text-align: center !important;
+    font-size: clamp(36px, 4vw, 52px) !important;
+    line-height: 1.12 !important;
+    letter-spacing: -0.055em !important;
+    font-weight: 800 !important;
+}
+
+/* Keep hero and page heading aligned */
+
+body:has(.tn-story) .tn-story-hero-inner {
+    width: min(1400px, calc(100% - 128px)) !important;
+    max-width: 1400px !important;
+}
+
+/* Tablet */
+
+@media (max-width: 1024px) {
+    body:has(.tn-story) .entry-header,
+    body:has(.tn-story) .page-header,
+    body:has(.tn-story) .entry-title-wrap {
+        width: calc(100% - 64px) !important;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 767px) {
+    body:has(.tn-story) .entry-header,
+    body:has(.tn-story) .page-header,
+    body:has(.tn-story) .entry-title-wrap {
+        width: calc(100% - 40px) !important;
+        padding: 40px 0 20px !important;
+    }
+
+    body:has(.tn-story) .entry-title,
+    body:has(.tn-story) .page-title {
+        font-size: 34px !important;
+    }
+}
