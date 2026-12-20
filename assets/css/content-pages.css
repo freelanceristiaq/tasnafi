@@ -676,41 +676,53 @@
 }
 
 
-
 /* =========================================================
-   TASNAFI FAQ — PARENT CONTAINER WIDTH FIX
-   Fixes the WordPress 980px wrapper restriction.
-   FAQ page only — no other pages affected.
+   TASNAFI FAQ — FINAL PARENT WIDTH FIX
+   Screenshot confirmed the FAQ page wrapper itself was
+   capped at 980px. This fixes that wrapper on FAQ only.
+   No other page layouts or design styles are changed.
    ========================================================= */
 
 #primary.tasnafi-core-page.tasnafi-faq-page > .tasnafi-core-container,
-#primary.tasnafi-core-page.tasnafi-faq-page .tasnafi-core-container {
+#primary.tasnafi-core-page.tasnafi-faq-page > .container.tasnafi-core-container {
+    display: block !important;
     width: min(1400px, calc(100% - 128px)) !important;
     max-width: 1400px !important;
     margin-left: auto !important;
     margin-right: auto !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    box-sizing: border-box !important;
 }
 
-/* Let FAQ content use the corrected parent width */
+/* FAQ content fills the corrected parent width */
 #primary.tasnafi-core-page.tasnafi-faq-page .tn-faq {
     width: 100% !important;
     max-width: 1400px !important;
     margin-left: auto !important;
     margin-right: auto !important;
+    box-sizing: border-box !important;
 }
 
-/* Tablet */
+/* Keep FAQ heading aligned with the corrected parent */
+#primary.tasnafi-core-page.tasnafi-faq-page .tasnafi-core-heading {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box !important;
+}
+
 @media (max-width: 900px) {
     #primary.tasnafi-core-page.tasnafi-faq-page > .tasnafi-core-container,
-    #primary.tasnafi-core-page.tasnafi-faq-page .tasnafi-core-container {
+    #primary.tasnafi-core-page.tasnafi-faq-page > .container.tasnafi-core-container {
         width: calc(100% - 48px) !important;
     }
 }
 
-/* Mobile */
 @media (max-width: 640px) {
     #primary.tasnafi-core-page.tasnafi-faq-page > .tasnafi-core-container,
-    #primary.tasnafi-core-page.tasnafi-faq-page .tasnafi-core-container {
+    #primary.tasnafi-core-page.tasnafi-faq-page > .container.tasnafi-core-container {
         width: calc(100% - 32px) !important;
     }
 }
