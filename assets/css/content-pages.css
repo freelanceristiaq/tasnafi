@@ -676,3 +676,41 @@
 }
 
 
+
+/* =========================================================
+   TASNAFI FAQ — PARENT CONTAINER WIDTH FIX
+   Fixes the WordPress 980px wrapper restriction.
+   FAQ page only — no other pages affected.
+   ========================================================= */
+
+#primary.tasnafi-core-page.tasnafi-faq-page > .tasnafi-core-container,
+#primary.tasnafi-core-page.tasnafi-faq-page .tasnafi-core-container {
+    width: min(1400px, calc(100% - 128px)) !important;
+    max-width: 1400px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+/* Let FAQ content use the corrected parent width */
+#primary.tasnafi-core-page.tasnafi-faq-page .tn-faq {
+    width: 100% !important;
+    max-width: 1400px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    #primary.tasnafi-core-page.tasnafi-faq-page > .tasnafi-core-container,
+    #primary.tasnafi-core-page.tasnafi-faq-page .tasnafi-core-container {
+        width: calc(100% - 48px) !important;
+    }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+    #primary.tasnafi-core-page.tasnafi-faq-page > .tasnafi-core-container,
+    #primary.tasnafi-core-page.tasnafi-faq-page .tasnafi-core-container {
+        width: calc(100% - 32px) !important;
+    }
+}
