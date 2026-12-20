@@ -364,3 +364,8 @@
     grid-column: 1 / -1;
     margin: 0 0 4px;
 }
+
+.tasnafi-core-page {
+    padding: 64px 0 88px;
+    background: #fff4ed;
+}
