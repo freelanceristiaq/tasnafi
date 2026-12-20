@@ -6,7 +6,7 @@
 
 /* ---------- 01. Page frame and title ---------- */
 #primary.tasnafi-editorial-page.tasnafi-core-page .tasnafi-core-container {
-    width: min(1440px, calc(100% - 64px)) !important;
+    width: min(1440px, calc(100% - 0px)) !important;
     max-width: 1440px !important;
     margin-inline: auto !important;
     padding-inline: 0 !important;
@@ -365,7 +365,3 @@
     margin: 0 0 4px;
 }
 
-.tasnafi-core-page {
-    padding: 64px 0 88px;
-    background: #fff4ed;
-}
