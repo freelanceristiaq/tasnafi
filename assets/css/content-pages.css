@@ -366,6 +366,7 @@
 
 
 
+
 /* =========================================================
    TASNAFI FAQ — DESIGN OVERRIDE
    Append this AFTER all existing FAQ/content page CSS.
@@ -380,7 +381,7 @@
     --faq-orange-dark: #D94F00;
     --faq-cream: #FFF4ED;
     --faq-line: #E9E2DC;
-    width: min(1400px, calc(100% - 80px)) !important;
+    width: min(1400px, calc(100% - 128px)) !important;
     max-width: 1400px !important;
     margin: 0 auto !important;
     padding: 76px 0 104px !important;
@@ -659,7 +660,7 @@
     .tn-faq .tn-faq-group-heading { position: static; }
 }
 @media (max-width: 640px) {
-    .tn-faq { width: calc(100% - 36px) !important; padding: 48px 0 68px !important; }
+    .tn-faq { width: calc(100% - 32px) !important; padding: 48px 0 68px !important; }
     .tn-faq .tn-faq-intro { padding-bottom: 34px; }
     .tn-faq .tn-faq-intro h2 { font-size: 38px !important; }
     .tn-faq .tn-faq-nav { gap: 8px; padding: 22px 0 46px; }
