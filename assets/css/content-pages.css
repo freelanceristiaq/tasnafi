@@ -1762,3 +1762,125 @@
         font-size: 34px !important;
     }
 }
+
+
+/* =========================================================
+   TASNAFI — PROFESSIONAL REFINEMENT LAYER
+   Visual polish only. No markup, class names or behaviour changed.
+   Keep this block last in the file.
+   ========================================================= */
+
+/* Design tokens: readable copy and accessible orange for small text */
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-story {
+    --tn-copy: #4F5864;
+    --tn-orange-text: #C74200;
+    --tn-radius: 28px;
+    --tn-shadow: 0 18px 44px rgba(16, 27, 42, .08);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+/* Typography rhythm */
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-story h1,
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-story h2,
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-story h3 { text-wrap: balance; }
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-story p { text-wrap: pretty; }
+
+/* Small orange labels: use the accessible text orange */
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-eyebrow,
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-purpose-decoration,
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-value-number { color: var(--tn-orange-text); }
+#primary.tasnafi-editorial-page.tasnafi-core-page .tasnafi-core-heading .tasnafi-core-eyebrow { color: var(--tn-orange-text) !important; }
+#primary.tasnafi-editorial-page.tasnafi-core-page .tasnafi-core-heading::before { color: #5E5852; }
+
+/* Buttons: consistent size, touch target, motion and focus */
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-button,
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-button-light {
+    min-height: 48px;
+    transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease, color .2s ease;
+}
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-button:hover,
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-button-light:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px rgba(16, 27, 42, .16);
+}
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-button:active,
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-button-light:active { transform: translateY(0); box-shadow: none; }
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-story a:focus-visible,
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-button:focus-visible,
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-button-light:focus-visible {
+    outline: 3px solid #FF5A00;
+    outline-offset: 3px;
+    border-radius: 999px;
+}
+
+/* Cards and images: soft depth and a calm hover */
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-value-card {
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-value-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--tn-shadow);
+}
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-intro-image img,
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-promise-image img,
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-story-hero-visual img {
+    border-radius: var(--tn-radius);
+}
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-story ::selection { background: #FFD9C7; color: #101B2A; }
+
+@media (prefers-reduced-motion: reduce) {
+    #primary.tasnafi-editorial-page.tasnafi-core-page .tn-button:hover,
+    #primary.tasnafi-editorial-page.tasnafi-core-page .tn-button-light:hover,
+    #primary.tasnafi-editorial-page.tasnafi-core-page .tn-value-card:hover { transform: none; }
+}
+
+/* Readability: no text below 11px; tighter, easier headline tracking */
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tasnafi-core-heading .tasnafi-core-eyebrow { font-size: 12px; }
+#primary.tasnafi-editorial-page.tasnafi-core-page .tasnafi-core-heading h1 { letter-spacing: -.04em; }
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-eyebrow { font-size: 12px; }
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-story-hero-copy h1 { letter-spacing: -.04em; }
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-button { font-size: 12px; }
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-image-note span { font-size: 11px; }
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-round-stamp { font-size: 11px; }
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-hero-bottom { font-size: 11px; }
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-photo-caption { font-size: 11px; }
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-intro-copy h2 { letter-spacing: -.04em; }
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-intro-copy p { line-height: 1.85; }
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-purpose-inner h2 { letter-spacing: -.04em; }
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-purpose-inner > p { line-height: 1.85; }
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-purpose-decoration { font-size: 12px; }
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-section-heading h2 { letter-spacing: -.04em; }
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-value-number { font-size: 12px; }
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-promise-copy h2 { letter-spacing: -.04em; }
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-future h2 { letter-spacing: -.04em; }
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-future > p { line-height: 1.85; }
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-future-line { font-size: 11px; }
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-story-cta h2 { letter-spacing: -.04em; }
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-cta-tagline { font-size: 11px; }
+#primary.tasnafi-editorial-page.tasnafi-core-page .tasnafi-core-heading .tasnafi-core-eyebrow { font-size: 12px !important; }
+#primary.tasnafi-editorial-page.tasnafi-core-page .tasnafi-core-heading h1 { letter-spacing: -.04em !important; }
+#primary.tasnafi-editorial-page.tasnafi-core-page .tasnafi-core-heading::before { font-size: 11px; }
+
+@media (max-width: 767px) {
+    #primary.tasnafi-editorial-page.tasnafi-core-page .tn-round-stamp { font-size: 10px; }
+    #primary.tasnafi-editorial-page.tasnafi-core-page .tn-hero-bottom { font-size: 10px; }
+    #primary.tasnafi-editorial-page.tasnafi-core-page .tasnafi-core-heading::before { font-size: 10px; }
+    #primary.tasnafi-editorial-page.tasnafi-core-page .tasnafi-core-heading .tasnafi-core-eyebrow { font-size: 11px !important; }
+}
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-button { font-size: 13px; }
+
+/* Stamp and footer line of the hero: legible size and contrast */
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-round-stamp {
+    width: 96px;
+    height: 96px;
+    background: #C74200;
+    letter-spacing: .05em;
+    box-shadow: 0 10px 24px rgba(199, 66, 0, .28);
+}
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-hero-bottom { color: #5A636D; letter-spacing: .08em; }
+@media (max-width: 767px) {
+    #primary.tasnafi-editorial-page.tasnafi-core-page .tn-round-stamp { width: 84px; height: 84px; }
+}
