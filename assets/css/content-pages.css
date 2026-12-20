@@ -3,7 +3,6 @@
    Professional editorial layout (replaces content-pages.css for this page)
    Brand: orange #FF5A00, ink #0B1320, soft peach, Inter via theme.
    ========================================================= */
-
 /* ---------- 01. Page frame and title ---------- */
 #primary.tasnafi-editorial-page.tasnafi-core-page .tasnafi-core-container {
     width: min(1440px, calc(100% - 0px)) !important;
