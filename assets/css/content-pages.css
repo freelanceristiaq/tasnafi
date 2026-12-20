@@ -380,8 +380,8 @@
     --faq-orange-dark: #D94F00;
     --faq-cream: #FFF4ED;
     --faq-line: #E9E2DC;
-    width: min(1240px, calc(100% - 80px)) !important;
-    max-width: 1240px !important;
+    width: min(1400px, calc(100% - 80px)) !important;
+    max-width: 1400px !important;
     margin: 0 auto !important;
     padding: 76px 0 104px !important;
     color: var(--faq-ink) !important;
@@ -427,9 +427,9 @@
     border-bottom: 1px solid var(--faq-line);
     text-align: left !important;
 }
-.tn-faq .tn-faq-intro-copy { max-width: 760px; }
+.tn-faq .tn-faq-intro-copy { max-width: 8500px; }
 .tn-faq .tn-faq-intro h2 {
-    max-width: 760px;
+    max-width: 850px;
     margin: 0 0 20px !important;
     font-size: clamp(40px, 5vw, 68px) !important;
 }
@@ -676,20 +676,3 @@
 }
 
 
-.tn-faq {
-    width: min(1400px, calc(100% - 128px)) !important;
-    max-width: 1400px !important;
-    margin: 0 auto !important;
-}
-
-@media (max-width: 850px) {
-    .tn-faq {
-        width: calc(100% - 48px) !important;
-    }
-}
-
-@media (max-width: 600px) {
-    .tn-faq {
-        width: calc(100% - 32px) !important;
-    }
-}
