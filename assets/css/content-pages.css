@@ -674,3 +674,22 @@
 @media (prefers-reduced-motion: reduce) {
     .tn-faq *, .tn-faq *::before, .tn-faq *::after { transition-duration: .01ms !important; }
 }
+
+
+.tn-faq {
+    width: min(1400px, calc(100% - 128px)) !important;
+    max-width: 1400px !important;
+    margin: 0 auto !important;
+}
+
+@media (max-width: 850px) {
+    .tn-faq {
+        width: calc(100% - 48px) !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .tn-faq {
+        width: calc(100% - 32px) !important;
+    }
+}
