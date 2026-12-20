@@ -28,7 +28,6 @@ get_header(); ?>
       $items = new WP_Query(array('post_type'=>'tasnafi_faq','post_status'=>'publish','posts_per_page'=>-1,'orderby'=>array('menu_order'=>'ASC','date'=>'ASC')));
       if ($items->have_posts()) : ?><section class="tasnafi-faq-group">
         <?php while ($items->have_posts()) : $items->the_post(); ?><details class="tasnafi-faq-item"><summary><?php the_title(); ?></summary><div class="tasnafi-faq-answer"><?php the_content(); ?></div></details><?php endwhile; ?>
-      </section><?php else : ?><p class="tasnafi-empty-note"><?php esc_html_e('FAQs are being prepared. Please contact our team if you need assistance.', 'tasnafi'); ?></p><?php endif; wp_reset_postdata();
     endif; ?>
   </div>
 </main>
