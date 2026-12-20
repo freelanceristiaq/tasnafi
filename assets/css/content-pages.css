@@ -356,3 +356,11 @@
     .tn-cta-content { border-radius: 28px; }
     .tn-button { width: 100%; }
 }
+
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-purpose-inner {
+    align-items: start;
+}
+#primary.tasnafi-editorial-page.tasnafi-core-page .tn-purpose-inner > p:first-child {
+    grid-column: 1 / -1;
+    margin: 0 0 4px;
+}
