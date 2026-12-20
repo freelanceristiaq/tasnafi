@@ -3,7 +3,6 @@
  * Template Name: TASNAFI FAQ
  * Template Post Type: page
  */
-
 if (!defined('ABSPATH')) {
     exit;
 }
