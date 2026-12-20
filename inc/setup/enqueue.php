@@ -221,3 +221,39 @@ function tasnafi_content_pages_assets() {
     }
 }
 add_action('wp_enqueue_scripts', 'tasnafi_content_pages_assets', 30);
+
+
+
+/* =========================================================
+ * TASNAFI POLICY PAGES — CSS ENQUEUE
+ * Shipping Information, Returns & Refunds,
+ * Privacy Policy, Terms & Conditions
+ * ========================================================= */
+
+function tasnafi_policy_pages_assets() {
+
+    if ( ! is_page( array(
+        'shipping-information',
+        'returns-refunds',
+        'privacy-policy',
+        'terms-and-conditions'
+    ) ) ) {
+        return;
+    }
+
+    $css_file = get_template_directory() . '/assets/css/policy-pages.css';
+    $css_url  = get_template_directory_uri() . '/assets/css/policy-pages.css';
+
+    if ( file_exists( $css_file ) ) {
+
+        wp_enqueue_style(
+            'tasnafi-policy-pages',
+            $css_url,
+            array(),
+            filemtime( $css_file )
+        );
+
+    }
+}
+
+add_action( 'wp_enqueue_scripts', 'tasnafi_policy_pages_assets', 30 );
