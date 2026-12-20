@@ -1,0 +1,289 @@
+/* =========================================================
+   TASNAFI — POLICY PAGES
+   Shared design for Shipping, Returns, Privacy and Terms.
+   Brand: Navy #0B1F37 | Orange #FF6A00 | Cream #FFF4ED
+   ========================================================= */
+
+#primary.tasnafi-policy-template,
+#primary.tasnafi-policy-template * {
+    box-sizing: border-box;
+}
+
+#primary.tasnafi-policy-template {
+    --tn-policy-ink: #0B1F37;
+    --tn-policy-copy: #626D7B;
+    --tn-policy-orange: #E85B18;
+    --tn-policy-cream: #FFF4ED;
+    --tn-policy-line: #EAE2DC;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    color: var(--tn-policy-ink);
+}
+
+/* Full-width branded heading band */
+.tn-policy-hero {
+    width: 100%;
+    margin: 0;
+    padding: 58px 24px 66px;
+    background: #FFF4ED;
+    text-align: center;
+}
+.tn-policy-hero-inner {
+    width: min(1400px, 100%);
+    margin: 0 auto;
+}
+.tn-policy-breadcrumb {
+    display: inline-flex;
+    min-height: 36px;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin: 0 0 25px;
+    padding: 0 17px;
+    border: 1px solid rgba(11,31,55,.12);
+    border-radius: 999px;
+    background: rgba(255,255,255,.72);
+    color: #697381;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .11em;
+    line-height: 1;
+    text-transform: uppercase;
+}
+.tn-policy-breadcrumb a {
+    color: inherit;
+    text-decoration: none;
+}
+.tn-policy-breadcrumb a:hover { color: var(--tn-policy-orange); }
+.tn-policy-breadcrumb span:last-child { color: var(--tn-policy-ink); }
+.tn-policy-eyebrow {
+    display: block;
+    margin: 0 0 12px;
+    color: #C64B13;
+    font-size: 11px;
+    font-weight: 850;
+    letter-spacing: .2em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+.tn-policy-hero h1 {
+    max-width: 1100px;
+    margin: 0 auto !important;
+    color: var(--tn-policy-ink) !important;
+    font-size: clamp(38px, 4.6vw, 60px) !important;
+    font-weight: 850 !important;
+    line-height: 1.04 !important;
+    letter-spacing: -.055em !important;
+    text-align: center !important;
+    text-wrap: balance;
+}
+.tn-policy-rule {
+    display: block;
+    width: 52px;
+    height: 3px;
+    margin: 22px auto 0;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #FF6A00, #F6A078);
+}
+
+/* Main content width and two-column editorial layout */
+.tn-policy-shell {
+    width: min(1400px, calc(100% - 128px));
+    margin: 0 auto;
+    padding: 76px 0 110px;
+}
+.tn-policy-layout {
+    display: grid;
+    grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(48px, 7vw, 108px);
+}
+.tn-policy-aside {
+    position: sticky;
+    top: 110px;
+}
+.tn-policy-aside-label {
+    display: block;
+    margin: 0 0 17px;
+    color: var(--tn-policy-orange);
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: .17em;
+}
+.tn-policy-toc {
+    display: grid;
+    gap: 3px;
+    padding: 0 0 25px;
+    border-bottom: 1px solid var(--tn-policy-line);
+}
+.tn-policy-toc a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 8px;
+    color: #536071;
+    font-size: 13px;
+    font-weight: 650;
+    line-height: 1.45;
+    text-decoration: none;
+    transition: .2s ease;
+}
+.tn-policy-toc a:hover {
+    background: #FFF4ED;
+    color: var(--tn-policy-orange);
+}
+.tn-policy-aside-note {
+    margin-top: 25px;
+    padding: 22px;
+    border: 1px solid var(--tn-policy-line);
+    border-radius: 16px;
+    background: #FFFAF6;
+}
+.tn-policy-aside-note > span {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    margin-bottom: 16px;
+    place-items: center;
+    border-radius: 50%;
+    background: #FCE4D6;
+    color: var(--tn-policy-orange);
+    font-size: 19px;
+}
+.tn-policy-aside-note strong {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--tn-policy-ink);
+    font-size: 14px;
+}
+.tn-policy-aside-note p {
+    margin: 0 0 13px;
+    color: var(--tn-policy-copy);
+    font-size: 12px;
+    line-height: 1.7;
+}
+.tn-policy-aside-note a {
+    color: var(--tn-policy-orange);
+    font-size: 11px;
+    font-weight: 850;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+}
+
+/* Policy article */
+.tn-policy-content {
+    min-width: 0;
+    color: var(--tn-policy-copy);
+    font-size: 15px;
+    line-height: 1.85;
+}
+.tn-policy-content > p:first-child {
+    margin-top: 0;
+    color: #465365;
+    font-size: 18px;
+    line-height: 1.8;
+}
+.tn-policy-content h2 {
+    margin: 52px 0 17px !important;
+    padding-top: 25px;
+    border-top: 1px solid var(--tn-policy-line);
+    color: var(--tn-policy-ink) !important;
+    font-size: clamp(25px, 2.5vw, 34px) !important;
+    font-weight: 820 !important;
+    line-height: 1.15 !important;
+    letter-spacing: -.04em !important;
+    scroll-margin-top: 120px;
+}
+.tn-policy-content h2:first-of-type {
+    margin-top: 34px !important;
+}
+.tn-policy-content h3 {
+    margin: 25px 0 9px !important;
+    color: var(--tn-policy-ink) !important;
+    font-size: 18px !important;
+    font-weight: 780 !important;
+    line-height: 1.35 !important;
+}
+.tn-policy-content p {
+    margin: 0 0 17px !important;
+    color: var(--tn-policy-copy) !important;
+    font-size: 15px !important;
+    line-height: 1.85 !important;
+}
+.tn-policy-content ul,
+.tn-policy-content ol {
+    margin: 12px 0 22px !important;
+    padding-left: 23px !important;
+}
+.tn-policy-content li {
+    margin: 0 0 9px;
+    padding-left: 4px;
+    color: var(--tn-policy-copy);
+    font-size: 15px;
+    line-height: 1.75;
+}
+.tn-policy-content li::marker { color: var(--tn-policy-orange); }
+.tn-policy-content a {
+    color: #C64B13;
+    font-weight: 700;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+.tn-policy-content strong { color: var(--tn-policy-ink); font-weight: 780; }
+.tn-policy-content .tn-policy-callout {
+    margin: 28px 0;
+    padding: 23px 25px;
+    border-left: 3px solid var(--tn-policy-orange);
+    border-radius: 0 12px 12px 0;
+    background: #FFF4ED;
+}
+.tn-policy-content .tn-policy-callout p:last-child { margin-bottom: 0 !important; }
+.tn-policy-content .tn-policy-updated {
+    display: inline-flex;
+    margin-top: 12px;
+    padding: 8px 13px;
+    border: 1px solid var(--tn-policy-line);
+    border-radius: 999px;
+    color: #687383;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* Small-screen layout */
+@media (max-width: 900px) {
+    .tn-policy-shell {
+        width: calc(100% - 48px);
+        padding: 58px 0 80px;
+    }
+    .tn-policy-layout {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+    .tn-policy-aside { position: static; }
+    .tn-policy-toc {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+        padding-bottom: 20px;
+    }
+    .tn-policy-toc a {
+        border: 1px solid var(--tn-policy-line);
+        border-radius: 999px;
+        background: #fff;
+        padding: 8px 13px;
+        font-size: 11px;
+    }
+    .tn-policy-aside-note { display: none; }
+}
+@media (max-width: 600px) {
+    .tn-policy-hero { padding: 42px 18px 48px; }
+    .tn-policy-breadcrumb { margin-bottom: 20px; font-size: 9px; }
+    .tn-policy-hero h1 { font-size: clamp(32px, 9vw, 42px) !important; }
+    .tn-policy-shell { width: calc(100% - 32px); padding: 42px 0 65px; }
+    .tn-policy-content { font-size: 14px; }
+    .tn-policy-content > p:first-child { font-size: 16px; }
+    .tn-policy-content h2 { margin-top: 38px !important; font-size: 26px !important; }
+    .tn-policy-content p, .tn-policy-content li { font-size: 14px !important; }
+    .tn-policy-content .tn-policy-callout { padding: 18px; }
+}
