@@ -16,16 +16,14 @@ concurrency:
 
 jobs:
   deploy:
-    name: Deploy TASNAFI to Live Website
+    name: Deploy TASNAFI to tasnafi.com
     runs-on: ubuntu-latest
 
     steps:
-      # 1. Checkout repository
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # 2. Validate theme files
-      - name: Validate TASNAFI theme
+      - name: Validate theme files
         shell: bash
         run: |
           set -euo pipefail
@@ -39,7 +37,6 @@ jobs:
 
           echo "TASNAFI theme validation successful."
 
-      # 3. Validate GitHub secrets
       - name: Validate deployment secrets
         env:
           CPANEL_HOST: ${{ secrets.CPANEL_HOST }}
@@ -53,10 +50,7 @@ jobs:
           test -n "$CPANEL_USER"
           test -n "$SSH_KEY"
 
-          echo "All required secrets are available."
-
-      # 4. Configure SSH
-      - name: Configure cPanel SSH
+      - name: Configure SSH
         env:
           CPANEL_HOST: ${{ secrets.CPANEL_HOST }}
           CPANEL_USER: ${{ secrets.CPANEL_USER }}
@@ -90,44 +84,135 @@ jobs:
 
           chmod 600 "$HOME/.ssh/config"
 
-          echo "SSH configuration completed."
-
-      # 5. Test SSH connection
-      - name: Test cPanel SSH
+      - name: Test SSH connection
         shell: bash
         run: |
           set -euo pipefail
 
-          ssh tasnafi-cpanel \
-            "whoami && hostname -f"
+          ssh tasnafi-cpanel "whoami && hostname"
 
-          echo "SSH connection successful."
-
-      # 6. Deploy directly to ACTIVE theme
-      - name: Deploy TASNAFI Live Theme
+      - name: Verify TASNAFI WordPress installation
         shell: bash
         run: |
           set -euo pipefail
 
-          echo "Deploying TASNAFI to active theme directory..."
+          ssh tasnafi-cpanel '
+            set -eu
+
+            WP_ROOT="/home/istiaq360/tasnafi.com"
+            TARGET="$WP_ROOT/wp-content/themes/tasnafi-main"
+
+            test -f "$WP_ROOT/wp-config.php"
+            test -f "$WP_ROOT/wp-load.php"
+            test -f "$TARGET/style.css"
+
+            ACTIVE_THEME=$(wp --path="$WP_ROOT" option get stylesheet)
+
+            if [ "$ACTIVE_THEME" != "tasnafi-main" ]; then
+              echo "ERROR: Unexpected active theme: $ACTIVE_THEME"
+              exit 1
+            fi
+
+            echo "Correct TASNAFI WordPress installation verified."
+          '
+
+      - name: Create deployment archive
+        shell: bash
+        run: |
+          set -euo pipefail
 
           tar \
             --exclude='./.git' \
             --exclude='./.github' \
             --exclude='./.gitignore' \
-            -czf - . \
-          | ssh tasnafi-cpanel \
-            "mkdir -p /home/freelan1/public_html/tasnafi/wp-content/themes/tasnafi-complete && tar -xzf - -C /home/freelan1/public_html/tasnafi/wp-content/themes/tasnafi-complete"
+            -czf "$RUNNER_TEMP/tasnafi-theme.tar.gz" \
+            -C "$GITHUB_WORKSPACE" .
 
-          echo "TASNAFI live deployment completed."
+          test -s "$RUNNER_TEMP/tasnafi-theme.tar.gz"
 
-      # 7. Verify live deployment
-      - name: Verify TASNAFI Live Theme
+      - name: Upload deployment archive
         shell: bash
         run: |
           set -euo pipefail
 
-          ssh tasnafi-cpanel \
-            "test -f /home/freelan1/public_html/tasnafi/wp-content/themes/tasnafi-complete/style.css && test -f /home/freelan1/public_html/tasnafi/wp-content/themes/tasnafi-complete/functions.php && test -f /home/freelan1/public_html/tasnafi/wp-content/themes/tasnafi-complete/front-page.php && echo 'TASNAFI LIVE THEME VERIFIED SUCCESSFULLY.'"
+          REMOTE_ARCHIVE="/home/istiaq360/tmp/tasnafi-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.tar.gz"
 
-          echo "All deployment steps completed successfully."
+          scp "$RUNNER_TEMP/tasnafi-theme.tar.gz" \
+            "tasnafi-cpanel:$REMOTE_ARCHIVE"
+
+          echo "Deployment archive uploaded."
+
+      - name: Backup and deploy TASNAFI theme
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          REMOTE_ARCHIVE="/home/istiaq360/tmp/tasnafi-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.tar.gz"
+
+          ssh tasnafi-cpanel "REMOTE_ARCHIVE='$REMOTE_ARCHIVE' bash -s" <<'REMOTE'
+          set -euo pipefail
+
+          WP_ROOT="/home/istiaq360/tasnafi.com"
+          TARGET="$WP_ROOT/wp-content/themes/tasnafi-main"
+          BACKUP_DIR="/home/istiaq360/wordpress-backups/tasnafi-theme"
+
+          mkdir -p "$BACKUP_DIR"
+
+          test -f "$WP_ROOT/wp-config.php"
+          test -f "$TARGET/style.css"
+          test -s "$REMOTE_ARCHIVE"
+
+          ACTIVE_THEME=$(wp --path="$WP_ROOT" option get stylesheet)
+
+          if [ "$ACTIVE_THEME" != "tasnafi-main" ]; then
+            echo "Active theme validation failed."
+            exit 1
+          fi
+
+          BACKUP="$BACKUP_DIR/tasnafi-main-$(date +%Y%m%d-%H%M%S).tar.gz"
+
+          tar -czf "$BACKUP" \
+            -C "$(dirname "$TARGET")" \
+            "$(basename "$TARGET")"
+
+          echo "Backup created: $BACKUP"
+
+          rollback() {
+            echo "Deployment verification failed. Restoring backup..."
+
+            rm -rf "$TARGET"
+            tar -xzf "$BACKUP" -C "$(dirname "$TARGET")"
+
+            echo "Previous theme restored."
+          }
+
+          if ! tar -xzf "$REMOTE_ARCHIVE" -C "$TARGET"; then
+            rollback
+            exit 1
+          fi
+
+          if ! test -f "$TARGET/style.css" ||
+             ! test -f "$TARGET/functions.php" ||
+             ! test -f "$TARGET/front-page.php"; then
+            rollback
+            exit 1
+          fi
+
+          rm -f "$REMOTE_ARCHIVE"
+
+          echo "TASNAFI deployment completed successfully."
+          echo "Backup: $BACKUP"
+          REMOTE
+
+      - name: Verify final deployment
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          ssh tasnafi-cpanel '
+            test -f /home/istiaq360/tasnafi.com/wp-content/themes/tasnafi-main/style.css
+            test -f /home/istiaq360/tasnafi.com/wp-content/themes/tasnafi-main/functions.php
+            test -f /home/istiaq360/tasnafi.com/wp-content/themes/tasnafi-main/front-page.php
+
+            echo "TASNAFI LIVE THEME VERIFIED SUCCESSFULLY."
+          '
