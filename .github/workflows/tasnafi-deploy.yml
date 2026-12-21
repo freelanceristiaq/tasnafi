@@ -254,4 +254,3 @@ jobs:
           chmod 600 "$HOME/.ssh/config"
 
           echo "Secure SSH configuration completed."
-
