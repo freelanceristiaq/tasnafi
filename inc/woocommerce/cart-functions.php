@@ -237,7 +237,7 @@ function tasnafi_ajax_update_mini_cart_item() {
         : '';
 
     $quantity = isset($_POST['quantity'])
-        ? absint($_POST['quantity'])
+        ? absint(wp_unslash($_POST['quantity']))
         : 1;
 
     $cart = WC()->cart;
@@ -250,6 +250,22 @@ function tasnafi_ajax_update_mini_cart_item() {
     if ($quantity < 1) {
         $cart->remove_cart_item($cart_key);
     } else {
+        // Respect the product's maximum purchase quantity (stock, sold-individually, limits).
+        $cart_item = $cart_contents[$cart_key];
+        $max_qty   = (isset($cart_item['data']) && is_object($cart_item['data']) && method_exists($cart_item['data'], 'get_max_purchase_quantity'))
+            ? (int) $cart_item['data']->get_max_purchase_quantity()
+            : -1;
+        if ($max_qty > 0 && $quantity > $max_qty) {
+            wp_send_json_error(array('message' => sprintf(
+                /* translators: %d: maximum quantity available */
+                __('Only %d available for this item.', 'tasnafi'),
+                $max_qty
+            )));
+        }
+        // Same validation filter WooCommerce applies on the cart page.
+        if (!apply_filters('woocommerce_update_cart_validation', true, $cart_key, $cart_item, $quantity)) {
+            wp_send_json_error(array('message' => __('This quantity cannot be set for this item.', 'tasnafi')));
+        }
         $cart->set_quantity($cart_key, $quantity, true);
     }
 
