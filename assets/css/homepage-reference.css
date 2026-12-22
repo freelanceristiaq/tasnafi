@@ -189,7 +189,7 @@ body.home .tasnafi-home .ts-source-hero-clip {
 body.home .tasnafi-home .ts-source-hero-zoom {
   position: absolute;
   inset: 0;
-  transform: scale(1.12);
+  transform: scale(1);
 }
 body.home .tasnafi-home .ts-source-hero-zoom img {
   display: block;
@@ -577,7 +577,7 @@ body.home .tasnafi-home .ts-source-hero-progress {
   body.home .tasnafi-home .ts-source-hero-sticky { position: relative; top: auto; }
   body.home .tasnafi-home .ts-source-hero-finale { display: none !important; }
   body.home .tasnafi-home .ts-source-hero-clip { clip-path: inset(8% 4% 12% 52% round 220px 60px 60px 60px); }
-  body.home .tasnafi-home .ts-source-hero-zoom { transform: scale(1.12); }
+  body.home .tasnafi-home .ts-source-hero-zoom { transform: scale(1); }
   body.home .tasnafi-home .ts-source-hero-shade,
   body.home .tasnafi-home .ts-source-hero-line-one,
   body.home .tasnafi-home .ts-source-hero-line-two,
