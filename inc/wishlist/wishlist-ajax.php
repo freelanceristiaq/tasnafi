@@ -2,11 +2,15 @@
 if (!defined('ABSPATH')) { exit; }
 
 function tasnafi_wishlist_ajax_response($success, $message = '') {
-    wp_send_json_success(array(
+    $payload = array(
         'count'   => tasnafi_wishlist_count(),
         'ids'     => tasnafi_get_wishlist_ids(),
         'message' => $message,
-    ), $success ? 200 : 400);
+    );
+    if ($success) {
+        wp_send_json_success($payload);
+    }
+    wp_send_json_error($payload, 400);
 }
 
 function tasnafi_wishlist_ajax_toggle() {
