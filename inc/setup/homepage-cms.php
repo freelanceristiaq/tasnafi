@@ -232,7 +232,7 @@ function tasnafi_cms_text($label,$key,$value,$type='text') {
 function tasnafi_cms_image($label,$key,$value) {
     $id='tasnafi-cms-'.sanitize_html_class(str_replace(array('][','[',']'),' - ',$key)); $preview=$id.'-preview'; $url=$value?wp_get_attachment_image_url($value,'medium'):'';
     echo '<tr><th scope="row">'.esc_html($label).'</th><td><input type="hidden" id="'.esc_attr($id).'" name="tasnafi_cms_options['.esc_attr($key).']" value="'.esc_attr($value).'">';
-    echo '<img id="'.esc_attr($preview).'" src="'.esc_url($url).'" style="display:'.($url?'block':'none').';max-width:220px;max-height:120px;object-fit:cover;margin-bottom:8px">';
+    echo '<img alt="" id="'.esc_attr($preview).'" src="'.esc_url($url).'" style="display:'.($url?'block':'none').';max-width:220px;max-height:120px;object-fit:cover;margin-bottom:8px">';
     echo '<button class="button tasnafi-cms-pick" data-id="'.esc_attr($id).'" data-preview="'.esc_attr($preview).'">Choose image</button> ';
     echo '<button class="button tasnafi-cms-clear" data-id="'.esc_attr($id).'" data-preview="'.esc_attr($preview).'">Remove</button></td></tr>';
 }
