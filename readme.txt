@@ -1,5 +1,5 @@
 TASNAFI Complete WordPress Theme
-Version: 1.5.3
+Version: 1.7.1
 
 INSTALLATION
 1. In WordPress, go to Appearance > Themes > Add New > Upload Theme.
@@ -114,3 +114,16 @@ PHASE 1 — CORE BRAND PAGES (v1.6.0)
 - Adds Our Story, FAQs and Contact to the fallback primary navigation and adds FAQ to the footer support links.
 - Does not modify the approved homepage layout or country homepage routing.
 \n= 1.7.0 =\n* Added WordPress Dashboard CMS for Our Story, FAQ and Contact pages.\n* Added FAQ custom post type and FAQ categories.\n* Added editable contact form recipient and message settings.\n* Preserved existing TASNAFI homepage and country routing.\n
+
+CHANGELOG 1.7.1 - AUDIT, BUG FIXES AND HARDENING
+- Fixed: Delivery Information and Returns & Refunds panels are now registered on the product page (they were removed instead of added).
+- Fixed: product trust row links to the real /shipping-information/ and /returns-refunds/ pages; links are omitted if a page is missing or unpublished.
+- Fixed: the theme no longer fatals when WooCommerce is inactive (safe fallbacks for is_product(), is_shop(), etc.).
+- Cleaned: cart/checkout CSS and JS are registered once (inc/setup/enqueue.php); cart JS loads on the cart page only.
+- Cleaned: policy, Our Story/FAQ/Contact and dashboard CSS load only on their own pages; policy CSS depends on tasnafi-main.
+- Hardened: mini-cart quantity respects stock/maximum purchase quantity and WooCommerce validation; wishlist failures return real error responses.
+- Country routing: crawlers are never redirected by IP; geolocation no longer falls back to the web server's own IP (filter: tasnafi_country_geolocation_fallback).
+- Accessibility: skip-to-content link; main landmark ids on search and 404 pages.
+- Performance: removed ~140 KB of exact-duplicate rules from main.css (cascade-neutral), preconnect hints for Google Fonts, working asset cache-busting.
+- Removed unreferenced placeholder files and dead homepage prototype assets.
+- Deployment: GitHub Actions workflow now validates, backs up, stages, health-checks and can roll back.
