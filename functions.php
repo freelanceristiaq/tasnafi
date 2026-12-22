@@ -7,9 +7,10 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('TASNAFI_VERSION', '1.7.0');
+define('TASNAFI_VERSION', '1.7.1');
 
 $tasnafi_includes = array(
+    '/inc/helpers/woocommerce-fallbacks.php',
     '/inc/setup/theme-setup.php',
     '/inc/setup/customizer.php',
     '/inc/setup/homepage-cms.php',
