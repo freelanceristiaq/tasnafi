@@ -129,14 +129,22 @@ function tasnafi_product_stock_note() {
 add_action('woocommerce_before_add_to_cart_button', 'tasnafi_product_stock_note', 5);
 
 function tasnafi_purchase_trust_row() {
-    if (!is_product()) return;
-    $shipping_url = function_exists('wc_get_page_permalink') ? wc_get_page_permalink('myaccount') : home_url('/shipping-information/');
-    $returns_url = home_url('/returns-refunds/');
+    if (!function_exists('is_product') || !is_product()) return;
+    // Real page permalinks; a link is shown only when the page exists and is published.
+    $shipping_url = tasnafi_get_page_url_by_path('shipping-information');
+    $returns_url  = tasnafi_get_page_url_by_path('returns-refunds');
+
     echo '<div class="tasnafi-purchase-trust">';
-    echo '<div><span class="trust-icon">◇</span><span><strong>' . esc_html__('Secure checkout', 'tasnafi') . '</strong><small>' . esc_html__('Payment options at checkout', 'tasnafi') . '</small></span></div>';
-    echo '<div><span class="trust-icon">↗</span><span><strong>' . esc_html__('Delivery information', 'tasnafi') . '</strong><small>' . esc_html__('Shipping options at checkout', 'tasnafi') . '</small></span></div>';
-    if (get_page_by_path('returns-refunds')) {
-        echo '<div><span class="trust-icon">↻</span><span><strong>' . esc_html__('Easy returns', 'tasnafi') . '</strong><small><a href="' . esc_url($returns_url) . '">' . esc_html__('View returns policy', 'tasnafi') . '</a></small></span></div>';
+    echo '<div><span class="trust-icon" aria-hidden="true">◇</span><span><strong>' . esc_html__('Secure checkout', 'tasnafi') . '</strong><small>' . esc_html__('Payment options at checkout', 'tasnafi') . '</small></span></div>';
+    echo '<div><span class="trust-icon" aria-hidden="true">↗</span><span><strong>' . esc_html__('Delivery information', 'tasnafi') . '</strong><small>';
+    if ($shipping_url !== '') {
+        echo '<a href="' . esc_url($shipping_url) . '">' . esc_html__('View shipping information', 'tasnafi') . '</a>';
+    } else {
+        echo esc_html__('Shipping options at checkout', 'tasnafi');
+    }
+    echo '</small></span></div>';
+    if ($returns_url !== '') {
+        echo '<div><span class="trust-icon" aria-hidden="true">↻</span><span><strong>' . esc_html__('Easy returns', 'tasnafi') . '</strong><small><a href="' . esc_url($returns_url) . '">' . esc_html__('View returns policy', 'tasnafi') . '</a></small></span></div>';
     }
     echo '</div>';
 }
@@ -191,7 +199,7 @@ function tasnafi_product_tabs_reviews_count($tabs) {
 add_filter('woocommerce_product_tabs', 'tasnafi_product_tabs_reviews_count', 50);
 
 function tasnafi_description_product_features($content) {
-    if (!is_product() || !is_main_query() || !in_the_loop()) return $content;
+    if (!function_exists('is_product') || !is_product() || !is_main_query() || !in_the_loop()) return $content;
     $features = get_post_meta(get_the_ID(), '_tasnafi_features', true);
     if (!$features) return $content;
     $items = preg_split('/\r\n|\r|\n/', $features);
@@ -207,7 +215,7 @@ function tasnafi_description_product_features($content) {
 add_filter('the_content', 'tasnafi_description_product_features', 20);
 
 function tasnafi_product_gallery_classes($classes) {
-    if (is_product()) $classes[] = 'tasnafi-premium-product';
+    if (function_exists('is_product') && is_product()) $classes[] = 'tasnafi-premium-product';
     return $classes;
 }
 add_filter('body_class', 'tasnafi_product_gallery_classes');
