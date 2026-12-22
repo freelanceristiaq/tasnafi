@@ -60,29 +60,6 @@ function tasnafi_assets() {
         }
     }
 
-    // Cart and checkout presentation assets.
-    if (function_exists('is_cart') && (is_cart() || is_checkout())) {
-        $tasnafi_cart_css = get_template_directory() . '/assets/css/cart-checkout.css';
-        if (file_exists($tasnafi_cart_css)) {
-            wp_enqueue_style(
-                'tasnafi-cart-checkout',
-                get_template_directory_uri() . '/assets/css/cart-checkout.css',
-                array('tasnafi-main'),
-                (string) filemtime($tasnafi_cart_css)
-            );
-        }
-        $tasnafi_cart_js = get_template_directory() . '/assets/js/cart-checkout.js';
-        if (file_exists($tasnafi_cart_js)) {
-            wp_enqueue_script(
-                'tasnafi-cart-checkout',
-                get_template_directory_uri() . '/assets/js/cart-checkout.js',
-                array('jquery'),
-                (string) filemtime($tasnafi_cart_js),
-                true
-            );
-        }
-    }
-
     // Reference redesign styles must load on the global homepage AND
     // TASNAFI's custom country homepage routes (/us/, /uk/, /ca/, /au/).
     // Country routes render front-page.php via template_include, but are not
@@ -119,26 +96,54 @@ function tasnafi_assets() {
 }
 add_action('wp_enqueue_scripts', 'tasnafi_assets');
 
-/** Checkout-only layout enhancement; keeps the native WooCommerce submit flow. */
-function tasnafi_checkout_layout_assets() {
-    if (!function_exists('is_checkout') || !is_checkout() || is_order_received_page()) {
+/**
+ * Cache-busting version for a theme file: its modification time, or the theme
+ * version when the file cannot be read.
+ */
+function tasnafi_asset_ver($relative_path) {
+    $path = get_template_directory() . $relative_path;
+    return file_exists($path) ? (string) filemtime($path) : TASNAFI_VERSION;
+}
+
+/**
+ * Cart and checkout assets - the single place these are registered and loaded.
+ *
+ * - cart-checkout.css : cart, checkout and order-received pages
+ * - cart-checkout.js  : cart page only (quantity +/- buttons; delegated events,
+ *                       so it keeps working after WooCommerce refreshes the cart via AJAX)
+ * - checkout-layout.js: checkout page only, not the order-received page
+ *
+ * Native WooCommerce cart, checkout and AJAX scripts are never replaced.
+ */
+function tasnafi_cart_checkout_assets() {
+    if (!function_exists('is_cart') || !function_exists('is_checkout')) {
+        return;
+    }
+    $is_cart     = is_cart();
+    $is_checkout = is_checkout();
+    if (!$is_cart && !$is_checkout) {
         return;
     }
 
-    $file_path = get_template_directory() . '/assets/js/checkout-layout.js';
-    $file_uri  = get_template_directory_uri() . '/assets/js/checkout-layout.js';
+    $uri = get_template_directory_uri();
+    $dir = get_template_directory();
 
-    if (file_exists($file_path)) {
-        wp_enqueue_script(
-            'tasnafi-checkout-layout',
-            $file_uri,
-            array(),
-            (string) filemtime($file_path),
-            true
-        );
+    if (file_exists($dir . '/assets/css/cart-checkout.css')) {
+        wp_register_style('tasnafi-cart-checkout', $uri . '/assets/css/cart-checkout.css', array('tasnafi-main'), tasnafi_asset_ver('/assets/css/cart-checkout.css'));
+        wp_enqueue_style('tasnafi-cart-checkout');
+    }
+
+    if ($is_cart && file_exists($dir . '/assets/js/cart-checkout.js')) {
+        wp_register_script('tasnafi-cart-checkout', $uri . '/assets/js/cart-checkout.js', array('jquery'), tasnafi_asset_ver('/assets/js/cart-checkout.js'), true);
+        wp_enqueue_script('tasnafi-cart-checkout');
+    }
+
+    if ($is_checkout && !is_order_received_page() && file_exists($dir . '/assets/js/checkout-layout.js')) {
+        wp_register_script('tasnafi-checkout-layout', $uri . '/assets/js/checkout-layout.js', array(), tasnafi_asset_ver('/assets/js/checkout-layout.js'), true);
+        wp_enqueue_script('tasnafi-checkout-layout');
     }
 }
-add_action('wp_enqueue_scripts', 'tasnafi_checkout_layout_assets', 40);
+add_action('wp_enqueue_scripts', 'tasnafi_cart_checkout_assets', 40);
 
 /**
  * Variation swatches are implemented in assets/js/main.js.
@@ -182,78 +187,69 @@ function tasnafi_navigation_ui_assets() {
 add_action('wp_enqueue_scripts', 'tasnafi_navigation_ui_assets', 60);
 
 
+/**
+ * Pages that use the dashboard-managed editorial layout (Our Story, FAQ, Contact),
+ * matched by slug or by assigned page template.
+ */
+function tasnafi_is_core_content_page() {
+    if (!is_page()) {
+        return false;
+    }
+    return is_page(array('our-story', 'our-success-story', 'faq', 'contact'))
+        || is_page_template(array('page-our-story.php', 'page-faq.php', 'page-contact.php', 'page-templates/page-faq.php', 'page-templates/page-contact.php'));
+}
+
+/** Policy pages: Shipping Information, Returns & Refunds, Privacy Policy, Terms & Conditions. */
+function tasnafi_is_policy_page() {
+    if (!is_page()) {
+        return false;
+    }
+    return is_page(array('shipping-information', 'returns-refunds', 'privacy-policy', 'terms-and-conditions'))
+        || is_page_template('page-policy.php');
+}
+
 /** Dashboard-managed Our Story, FAQ and Contact page presentation. */
 function tasnafi_dashboard_cms_assets() {
-    if (!is_page()) { return; }
-    $path = get_template_directory() . '/assets/css/dashboard-cms.css';
-    if (file_exists($path)) {
-        wp_enqueue_style('tasnafi-dashboard-cms', get_template_directory_uri() . '/assets/css/dashboard-cms.css', array('tasnafi-main'), (string) filemtime($path));
+    if (!tasnafi_is_core_content_page()) {
+        return;
+    }
+    if (file_exists(get_template_directory() . '/assets/css/dashboard-cms.css')) {
+        wp_enqueue_style('tasnafi-dashboard-cms', get_template_directory_uri() . '/assets/css/dashboard-cms.css', array('tasnafi-main'), tasnafi_asset_ver('/assets/css/dashboard-cms.css'));
     }
 }
 add_action('wp_enqueue_scripts', 'tasnafi_dashboard_cms_assets', 70);
 
-
-
-/**
- * TASNAFI Content Pages CSS
- * Our Story and FAQ pages
- */
+/** Our Story and FAQ editorial styling. */
 function tasnafi_content_pages_assets() {
-
-    if (is_page(array(
-        'our-story',
-        'our-success-story',
-        'faq'
-    ))) {
-
-        $css_path = get_template_directory() . '/assets/css/content-pages.css';
-
-        if (file_exists($css_path)) {
-
-            wp_enqueue_style(
-                'tasnafi-content-pages',
-                get_template_directory_uri() . '/assets/css/content-pages.css',
-                array('tasnafi-main'),
-                filemtime($css_path)
-            );
-
-        }
+    if (!is_page(array('our-story', 'our-success-story', 'faq')) && !is_page_template(array('page-faq.php', 'page-templates/page-faq.php'))) {
+        return;
+    }
+    if (file_exists(get_template_directory() . '/assets/css/content-pages.css')) {
+        wp_enqueue_style('tasnafi-content-pages', get_template_directory_uri() . '/assets/css/content-pages.css', array('tasnafi-main'), tasnafi_asset_ver('/assets/css/content-pages.css'));
     }
 }
 add_action('wp_enqueue_scripts', 'tasnafi_content_pages_assets', 30);
 
-
-
-/* =========================================================
- * TASNAFI POLICY PAGES — CSS ENQUEUE
- * Shipping Information, Returns & Refunds,
- * Privacy Policy, Terms & Conditions
- * ========================================================= */
-
+/**
+ * Policy pages CSS. Depends on tasnafi-main so it always prints after the
+ * core theme styles, and is versioned by file modification time.
+ */
 function tasnafi_policy_pages_assets() {
-
-    if ( ! is_page( array(
-        'shipping-information',
-        'returns-refunds',
-        'privacy-policy',
-        'terms-and-conditions'
-    ) ) ) {
+    if (!tasnafi_is_policy_page()) {
         return;
     }
-
-    $css_file = get_template_directory() . '/assets/css/policy-pages.css';
-    $css_url  = get_template_directory_uri() . '/assets/css/policy-pages.css';
-
-    if ( file_exists( $css_file ) ) {
-
-        wp_enqueue_style(
-            'tasnafi-policy-pages',
-            $css_url,
-            array(),
-            filemtime( $css_file )
-        );
-
+    if (file_exists(get_template_directory() . '/assets/css/policy-pages.css')) {
+        wp_enqueue_style('tasnafi-policy-pages', get_template_directory_uri() . '/assets/css/policy-pages.css', array('tasnafi-main'), tasnafi_asset_ver('/assets/css/policy-pages.css'));
     }
 }
+add_action('wp_enqueue_scripts', 'tasnafi_policy_pages_assets', 30);
 
-add_action( 'wp_enqueue_scripts', 'tasnafi_policy_pages_assets', 30 );
+/** Connect early to the Google Fonts hosts the theme already uses (no visual change, faster first paint). */
+function tasnafi_resource_hints($urls, $relation_type) {
+    if ('preconnect' === $relation_type) {
+        $urls[] = 'https://fonts.googleapis.com';
+        $urls[] = array('href' => 'https://fonts.gstatic.com', 'crossorigin' => 'anonymous');
+    }
+    return $urls;
+}
+add_filter('wp_resource_hints', 'tasnafi_resource_hints', 10, 2);
