@@ -19,7 +19,7 @@ $category_data = $cms['categories'];
     <div class="ts-source-hero-sticky">
       <div class="ts-source-hero-clip">
         <div class="ts-source-hero-zoom">
-          <img src="<?php echo esc_url($hero_url); ?>" alt="<?php echo esc_attr($cms["hero_alt"]); ?>" loading="eager" fetchpriority="high">
+          <img src="<?php echo esc_url($hero_url); ?>" alt="<?php echo esc_attr($cms["hero_alt"]); ?>" loading="eager" fetchpriority="high" decoding="async">
         </div>
         <div class="ts-source-hero-shade"></div>
       </div>
