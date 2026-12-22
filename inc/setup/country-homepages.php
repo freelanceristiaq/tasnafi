@@ -27,16 +27,24 @@ function tasnafi_country_current() {
  */
 function tasnafi_country_detect_from_ip() {
     if (!class_exists('WC_Geolocation')) { return ''; }
-    $geo = WC_Geolocation::geolocate_ip('', true, false);
+    // $fallback = false: never route visitors by the web server's own IP when their country is unknown.
+    $geo = WC_Geolocation::geolocate_ip('', (bool) apply_filters('tasnafi_country_geolocation_fallback', false), false);
     if (!is_array($geo) || empty($geo['country'])) { return ''; }
     $country = strtoupper(sanitize_text_field($geo['country']));
     $map = array('US'=>'us', 'GB'=>'uk', 'CA'=>'ca', 'AU'=>'au');
     return isset($map[$country]) ? $map[$country] : '';
 }
 
+/** Search-engine crawlers are never redirected by IP, so the global homepage stays indexable. */
+function tasnafi_country_is_crawler() {
+    $ua = isset($_SERVER['HTTP_USER_AGENT']) ? sanitize_text_field(wp_unslash($_SERVER['HTTP_USER_AGENT'])) : '';
+    return $ua !== '' && (bool) preg_match('/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|mediapartners/i', $ua);
+}
+
 function tasnafi_country_auto_redirect() {
     if (is_admin() || wp_doing_ajax() || (defined('REST_REQUEST') && REST_REQUEST) || (defined('DOING_CRON') && DOING_CRON)) { return; }
     if (is_user_logged_in() && current_user_can('manage_options')) { return; }
+    if (tasnafi_country_is_crawler()) { return; }
     if (!isset($_SERVER['REQUEST_URI'])) { return; }
     $path = trim((string) wp_parse_url(wp_unslash($_SERVER['REQUEST_URI']), PHP_URL_PATH), '/');
     // Auto-detect only on the global root homepage, never override an explicit market URL.
