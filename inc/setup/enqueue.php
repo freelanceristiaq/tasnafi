@@ -2,6 +2,39 @@
 if (!defined('ABSPATH')) { exit; }
 
 /**
+ * Prioritize the homepage hero image so it is requested before the browser
+ * discovers the image element during HTML parsing. This is limited to the
+ * homepage and TASNAFI country-home routes.
+ */
+function tasnafi_preload_home_hero_image() {
+    $is_country_home = function_exists('tasnafi_country_current') && (bool) tasnafi_country_current();
+    if (!is_front_page() && !$is_country_home) {
+        return;
+    }
+
+    if (!function_exists('tasnafi_cms_options')) {
+        return;
+    }
+
+    $cms = tasnafi_cms_options();
+    $hero_id = !empty($cms['hero_image_id']) ? absint($cms['hero_image_id']) : absint(get_theme_mod('tasnafi_hero_image_id', 0));
+    $hero_url = $hero_id ? wp_get_attachment_image_url($hero_id, 'full') : get_theme_mod('tasnafi_hero_image', '');
+
+    if (!$hero_url) {
+        $hero_url = get_template_directory_uri() . '/assets/images/tasnafi-home-hero.png';
+    }
+
+    if ($hero_url) {
+        printf(
+            '<link rel="preload" as="image" href="%s" fetchpriority="high">' . "\n",
+            esc_url($hero_url)
+        );
+    }
+}
+add_action('wp_head', 'tasnafi_preload_home_hero_image', 1);
+
+
+/**
  * Theme styles/scripts and product variation swatch assets.
  */
 
