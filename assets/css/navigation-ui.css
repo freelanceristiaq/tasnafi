@@ -894,3 +894,16 @@ body.menu-open { overflow: hidden; }
         font-size: clamp(100px, 28vw, 170px) !important;
     }
 }
+
+
+/* TASNAFI mobile header: add breathing room after the hamburger button. */
+@media (max-width: 650px) {
+    .site-header.tasnafi-premium-header .header-inner {
+        padding-right: 8px;
+    }
+
+    .site-header.tasnafi-premium-header .menu-toggle {
+        margin-right: 4px;
+        flex: 0 0 42px;
+    }
+}
