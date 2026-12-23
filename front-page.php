@@ -95,8 +95,44 @@ $category_data = $cms['categories'];
   <section class="ts-favorites ts-section-pad">
     <div class="ts-section-head ts-rise"><div><p class="ts-eyebrow"><?php echo esc_html($cms["favorites_eyebrow"]); ?></p><h2><?php echo esc_html($cms["favorites_title"]); ?></h2></div><a class="ts-text-link" href="<?php echo esc_url($shop_url); ?>"><?php echo esc_html($cms["favorites_link"]); ?> <span>↗</span></a></div>
     <?php if (class_exists('WooCommerce')) : ?>
-      <?php $shortcode = sprintf('[products limit="%d" columns="4" category="%s" orderby="date" order="DESC" visibility="visible"]', max(1,min(24,absint($cms['favorites_limit']))), esc_attr($cms['favorites_category']));
-      echo do_shortcode($shortcode); ?>
+      <?php
+      $favorites_limit = max(1, min(24, absint($cms['favorites_limit'])));
+      $favorites_category = sanitize_title($cms['favorites_category'] ?? '');
+      $favorites_shortcode = sprintf(
+          '[products limit="%d" columns="4" category="%s" orderby="date" order="DESC" visibility="visible"]',
+          $favorites_limit,
+          esc_attr($favorites_category)
+      );
+      $favorites_html = do_shortcode($favorites_shortcode);
+
+      /*
+       * If the configured category has no matching catalog-visible products,
+       * fall back to published products so the section does not remain empty
+       * when products exist under another category (or no category).
+       */
+      if (trim(wp_strip_all_tags($favorites_html)) === '') {
+          $favorites_product_ids = wc_get_products(array(
+              'status'  => 'publish',
+              'limit'   => $favorites_limit,
+              'orderby' => 'date',
+              'order'   => 'DESC',
+              'return'  => 'ids',
+          ));
+
+          if (!empty($favorites_product_ids)) {
+              $favorites_ids = implode(',', array_map('absint', $favorites_product_ids));
+              $favorites_html = do_shortcode(
+                  sprintf('[products limit="%d" columns="4" ids="%s" orderby="post__in"]', $favorites_limit, esc_attr($favorites_ids))
+              );
+          }
+      }
+
+      if (trim($favorites_html) !== '') {
+          echo $favorites_html; // WooCommerce generates the product markup.
+      } else {
+          echo '<p class="ts-favorites-empty">' . esc_html__('Our little favorites are coming soon.', 'tasnafi') . '</p>';
+      }
+      ?>
     <?php else : ?><p>Our products will be available here soon.</p><?php endif; ?>
   </section>
 
